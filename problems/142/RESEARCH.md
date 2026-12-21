@@ -39,3 +39,7 @@ The C++ search enumerated 3-AP-free sets through n=69 before I stopped the run t
 The comparison loses a factor d(n/(log n)^A)/d(n), with integer rounding. Its logarithm is small on average over dyadic indices. Monotonicity and a square-root budget on accumulated declines cannot force it to be small everywhere. For example, as an abstract sequence take b_j=floor(sqrt(j)) and d_j=exp(−b_j). Its increments obey the same nonnegativity and cumulative bound, yet the window crossing each square loses at least a factor e. This illustrates the limitation of the averaging step alone. It makes no claim that these are extremal densities. Even an all-scale counting equivalence would require an independent estimate of F to yield an explicit formula.
 
 **Next step.** Try to control the density drop at an exceptional scale by exploiting compatibility of near-extremal restrictions in different prime directions. A testable target is a uniform o(1) bound for log(d(floor(n/(log n)^A))/d(n)). The product estimate alone gives O(sqrt(log log n)). Alternatively, quantify how many covering edges can simultaneously have differences divisible by every small prime, to avoid the polylogarithmic scale change.
+
+## 2026-12-21 · Counting submission
+
+[Submitted revision](https://github.com/davidautentico/erdos_problems_from_jaen/tree/77030d6e425054f60e4c5d8559267edbcf222b90/problems/142). Erdős Problem a Day acknowledged receipt under `dq5mu5`, category partial, signed David Rosa with AI disclosure. Awaiting verdict.
