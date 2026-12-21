@@ -104,3 +104,19 @@ Para cada base, incluso permitiendo c positivo distinto de D(a) con mcd(a,cb)=1,
 ### Bloqueo y próximo paso
 
 La estimación es uniforme por base. No se puede sumar sin más sobre todas las bases ni deducir inexistencia del límite superior. En particular una clase compatible puede contener un único candidato. Para un ciclo, cada p|A da una base a=A/p diferente con la misma B. Estudiar la compatibilidad simultánea de estas representaciones usando c=D(a) y no solo mcd(a,c)=1. Comprobar primero qué congruencias son ya consecuencias automáticas de D(A)=B. El objetivo pendiente sigue siendo descartar t=0.
+
+## Octava investigación · Retiradas simultáneas
+
+[Pruebas](simultaneous.md) y [ensayo](test_simultaneous.py). Se contrastaron la forma de pares de [Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la ecuación twotest de [Ye y Tao](https://github.com/yeezy888/erdos307-lean/blob/v1.0.0/paper/Ye_Tao_Erdos307_EN.tex). Estos últimos combinan dos módulos de eliminación mediante su mcd para otro problema de terminación. No se encontró una refutación completa ni se asegura prioridad.
+
+Si D(A)=B, al retirar p de A y escribir B=bu, el error de la ecuación de la séptima investigación es exactamente D(A/p)·(D(B)−A). Las igualdades no son independientes. En cambio, sin suponer el ciclo, el módulo c_p=D(A/p) divide D(A)D(B)−AB exactamente cuando D(B)≡pB mod c_p. Dos módulos comparten como máximo un divisor de la diferencia de los primos. Orientando por el lado más numeroso, bajo las hipótesis de simultaneous.md se obtienen tres criterios.
+
+* Tres pruebas fuera de los tres mayores primos bastan en general.
+* Dos fuera del mayor bastan cuando D(A)=B.
+* Si D(AB)=A²+B² y los lados son coprimos, una fuera de los dos mayores recupera el defecto entero completo. Un divisor del módulo superior a k(k+1)p² ya distingue el cero.
+
+Dos rondas de revisión adversarial por un segundo agente GPT-6 concluyeron sin objeciones. El ensayo comprueba las desigualdades y aporta un falso positivo concreto para una sola prueba sin las hipótesis de cuadrados. Los valores formales del ensayo de recuperación de t no representan ciclos.
+
+### Bloqueo y próximo paso
+
+El mcm grande obliga a que varias congruencias simultáneas impliquen la igualdad, pero no obliga a que alguna falle. No se ha excluido t=0. Estudiar si se puede forzar un desacuerdo en un divisor pequeño de c_p mediante la distribución de las clases de los primos del lado B. Para ℓ primo divisor de c_p, la prueba necesaria se reduce a s(B)≡p mod ℓ cuando ℓ no divide B. Si ℓ divide B la prueba falla automáticamente por coprimalidad. Si se parte de D(A)=B, este último caso ya está descartado por mcd(c_p,D(A))=1. Evitar confundir esta consecuencia automática con una obstrucción nueva.
