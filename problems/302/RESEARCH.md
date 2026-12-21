@@ -48,3 +48,7 @@ Revisé el [estado publicado por Khanukov](https://github.com/khanukov/erdos302)
 ### Revisión y bloqueo
 
 Un árbitro automático independiente revisó las tres secciones, incluidas las hipótesis de las dos referencias, y no dejó objeciones abiertas. No se ha certificado prioridad ni se dispone de revisión humana. La serie sigue requiriendo cálculos de independencia en componentes arbitrariamente grandes. El próximo paso es estudiar el cambio del óptimo al introducir una terna dentro de una componente grande. Se pueden comparar condiciones de frontera libres y fijadas a distancia creciente de la terna y medir en qué proporción coinciden las dos decisiones. La ausencia de una cota para esa discrepancia impide ahora cerrar el cálculo.
+
+### Segundo envío
+
+Erdős Problem a Day confirmó la recepción de la [nota sobre componentes](https://github.com/davidautentico/erdos_problems_from_jaen/blob/dfa1da5f88979e80faf03ba1197ffab982b938f3/problems/302/proofs/components.md) como avance parcial con identificador `42ts33`. Firmado como David Rosa con uso de IA declarado. Pendiente de evaluación.
