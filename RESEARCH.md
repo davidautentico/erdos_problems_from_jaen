@@ -47,3 +47,18 @@ La obstrucción persiste incluso si queda un único p en cada clase. Para un can
 ### Actualización sobre la monotonía
 
 Resuelto el subproblema de monotonía planteado arriba. Si p,q son los primos mínimos de A,B, orientar para que p(B/A)² ≤ q, lo que siempre es posible por simetría. Entonces G(br)/G(b)>r²/(q+r)≥r/2 en cada arista del retículo de divisores de B. El descenso termina exactamente en G(1)=a. No conserva la igualdad de las sumas. Persiste el bloqueo de producir un ciclo menor. Como siguiente paso, investigar si se pueden reemplazar varios factores retirados por bloques de menor producto con cambios de signo opuesto en las sumas, recuperando el cierre. La unicidad de la regla de Bonfioli excluye sustituir solo un primo por lado manteniendo los dos núcleos.
+
+## Cuarta investigación · Eliminaciones con repartición completa
+
+[Prueba](support.md) y [ensayos](test_support.py). Se revisaron el [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la [gran criba cuadrática de Heath-Brown, reproducida en (10)](https://arxiv.org/pdf/2505.09637#page=3). No se localizó una solución completa. Se permiten cambios de lado de cualquier número de primos tras eliminar uno.
+
+* La condición de los dos cuadrados por sí sola obliga a que haya como máximo una eliminación admisible. El grafo de soportes es un bosque. El orden de adición se recupera mediante símbolos de Legendre y la gran criba acota la cantidad de primos pequeños a lo largo de cada camino. La suma de recíprocos de los primos añadidos converge uniformemente en el sentido de la cota de cola de support.md.
+* El intento de excluir dos pasos consecutivos mediante los factores BC−AF y AC−BF falló. Si F es par, C+F y C−F coinciden módulo 4. Sí se deduce que todo vértice interno es múltiplo de 6 y que añadir 2 produce una componente de dos vértices.
+* Los bloques eliminables compuestos exclusivamente por un número impar de primos impares se intersecan dos a dos. La prueba usa reciprocidad cuadrática. No cubre sustituciones con primos ajenos al soporte.
+* python3 test_support.py probó 3472 soportes pares de dos a seis primos entre los primeros quince. En 254 quedó exactamente un candidato local, en los demás ninguno. También se comprobaron 15015 identidades algebraicas. El resultado matemático no depende de la enumeración.
+
+### Bloqueo y próximo paso
+
+La unicidad de la eliminación no implica su existencia. En particular una raíz del bosque puede satisfacer ambas condiciones de cuadrado sin que se haya demostrado que cumple las dos ecuaciones originales. Estudiar si las ecuaciones individuales D(A)=B y D(B)=A excluyen una raíz sin predecesores. Para cada primo p de AB, la condición local exige que p sea residuo cuadrático en todos los demás primos impares. Si ninguno pasa, hay que explicar por qué esa configuración es imposible o cambiar a sustituciones que introduzcan factores nuevos. La restricción de intersección permite priorizar bloques impares, pero no garantiza el cierre.
+
+La revisión adversarial de otro agente GPT-6 cubrió el argumento principal y ambas extensiones sin objeciones abiertas.

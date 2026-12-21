@@ -41,3 +41,5 @@ A separate GPT-6 agent reviewed the argument and code adversarially.
 See also [Sparsity of individual members and unrestricted square conditions](cycles.md), an independent partial result for arbitrary support size.
 
 [Removing primes and counting completions](descent.md) gives a power saving for every fixed bound on the number of primes on one side.
+
+[Uniqueness and order of prime deletions](support.md) studies descent with arbitrary repartition of the remaining primes.
