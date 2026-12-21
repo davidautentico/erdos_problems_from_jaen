@@ -49,3 +49,18 @@ python3 problems/302/code/local.py
 ```
 
 This checks all insertions through N = 48 against an exact cover search, verifies the path examples and evaluates small coefficients.
+
+## Boundary compression
+
+The [fourth note](proofs/boundary.md) reduces a loose path to one or two edges with an exact offset. It also bounds the size of a separator in the graph joining all pairs from reciprocal triples. This gives a polynomial-space exact algorithm for each finite instance with running time
+$$
+ 2^{O(N/(\log N)^{1/320})}.
+$$
+The limiting density remains open. The asymptotic guarantee does not imply a practical speedup at small sizes.
+
+```sh
+python3 problems/302/code/boundary.py
+python3 problems/302/code/check_boundary.py
+```
+
+The first script checks exponents, pinned paths and exact optima. The second compares the depth-two rule against exact elimination for every insertion at primitive levels 2 and 3 through N = 48.

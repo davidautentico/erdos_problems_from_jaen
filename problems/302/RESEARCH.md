@@ -74,3 +74,25 @@ The coefficients no longer call a global extremum solver, but the recursive tree
 ### Third submission
 
 Erdős Problem a Day acknowledged the [local insertion note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/044f26ca888ce501896b5c30f80ea5f6cd112495/problems/302/proofs/local.md) as partial submission `e6exv3`, signed David Rosa with AI assistance disclosed. External evaluation pending.
+
+## Boundary compression and pair separators
+
+The [status page](https://erdosproblems.ai/wiki/problems/unit_fractions/E0302) and [Khanukov's repository](https://github.com/khanukov/erdos302) still describe partial density bounds. For background on equivalence under gluing see [Jansen and Wulms](https://drops.dagstuhl.de/storage/00lipics/lipics-vol063-ipec2016/LIPIcs.IPEC.2016.17/LIPIcs.IPEC.2016.17.pdf). The [fourth note](proofs/boundary.md) derives the small tables directly. No priority claim is made for boundary dynamic programming.
+
+### From paths to branching
+
+A loose path of m triples with endpoint cover bits a,b costs max(0,ceil((m-a-b)/2)) internally. Its parity and a constant offset suffice even when the bits are pinned. A general two-terminal piece has at most six normalized responses if extra boundary purchases are allowed. The relaxation is unsafe when some terminal is forbidden, so the solver keeps exact tables.
+
+Path compression alone leaves branching components. A single hit on each large primitive triple also fails to separate the residual constraints when a hit vertex is assigned cover bit zero. Instead the new sieve counts pairs of unmarked endpoints. After fixing the resulting boundary, no pair from a large primitive triple survives together. A maximal matching makes the existence estimate algorithmic. Combining it with the small-prime decomposition gives separators of size O(N/(log K)^(1/320)) leaving components of size at most K. This yields a subexponential exact algorithm for f(N) in polynomial space.
+
+### Experiments and review
+
+The first implementation added whole oversized components and was too slow in the test range. I stopped that run. The current [solver](code/boundary.py) removes redundant matching endpoints and splits oversized blocks one high-degree vertex at a time. It checks all four pinned states for paths of lengths 1 to 40 and agrees with independent cover search for every N from 2 to 48. [The insertion experiment](code/check_boundary.py) counts each (N, insertion) separately. At level 2 the depth-two test abstained on 27 of 176 insertions, including 26 losses. At level 3 it abstained on 65 of 133, including 12 losses. Exact elimination resolved all 92 abstentions. These are finite checks.
+
+An independent GPT-6 reviewer verified the proof and recommended making the single event per prime explicit. This is now in section 2. On code review the reviewer identified a consumed generator when edges were supplied as an iterator. The solver and separator now materialize the edges and regression tests include the six-vertex counterexample. No human review is claimed.
+
+### Remaining obstacle and next step
+
+The separator is small relative to N but can still have unbounded absolute size. The current proof gives no useful evaluation of the limiting density. The next experiment is to eliminate each interior block into a cost function on just its adjacent boundary vertices, record the number of distinct variables per resulting function, and test whether the graph joining variables in a common function itself admits a much smaller separator. Independent treatment of the boundary bits would lose correlations.
+
+The reviewer confirmed the generator fix, checked 132 further iterator cases and reviewed the 309 insertion comparisons. The final automated verdict had no outstanding objections.
