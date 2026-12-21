@@ -15,3 +15,7 @@ La búsqueda exhaustiva dio W(4)=12, W(6)=28 y W(8)=52. Son controles del modelo
 **Bloqueo.** Con k fijo, dividir un intervalo largo en bloques de longitud W solo da una densidad superior constante 1−k/W, salvo el resto. Al volver a dividir, las restricciones pueden contar las mismas eliminaciones. La prueba necesita que haya como máximo k−1 eliminaciones y pierde el control de la paridad cuando hay muchos bloques malos.
 
 **Siguiente paso.** Para precisar el umbral, clasificar el caso de una sola lista disjunta cuando t≥g+2. Fuera de su ampliación quedan dos tramos de paridad constante. Determinar qué clases de paso p pueden cubrir simultáneamente dadas las dos cotas de los extremos. Para la equivalencia a k fijo sigue faltando un argumento que conecte escalas.
+
+## 2026-12-21 · Envío
+
+[Versión enviada](https://github.com/davidautentico/erdos_problems_from_jaen/tree/91c92e5670273412cee5cfba0da3673c8ea0036a/problems/142). El formulario confirmó la recepción con identificador `j6nvfu`, categoría parcial, firma David Rosa y declaración de uso de IA. Pendiente de dictamen.
