@@ -17,3 +17,17 @@ Sigue abierta la existencia. Para salir del intervalo finito, fijar los 59 primo
 ## Comprobación final
 
 A escala 10^14 se visitaron 7 496 707 398 soportes, exactamente el total de Python, sin supervivientes. Como la cobertura está demostrada, la igualdad de recuentos descarta pruebas sobrantes en esta ejecución. La revisión adversarial de otro agente GPT-6 examinó la aritmética, la cobertura, las máscaras y la dependencia externa.
+
+## Segunda investigación · 21 de diciembre de 2026
+
+[Pruebas](cycles.md) y [comprobaciones](test_cycles.py). Resultado parcial independiente del cómputo de 61 primos. Se revisó el [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) en particular thm:a9, cor:a9rate y los sectores de dos primos. No encontré una solución completa ni estas dos conclusiones en las fuentes consultadas.
+
+* Al retirar un primo p de A y otro q de B quedan a,b. Con D la derivada aritmética, las ecuaciones lineales dan Δ=ab−D(a)D(b)>0, p=(b²+aD(b))/Δ y q=(a²+bD(a))/Δ. Esto elimina las dos incógnitas para una partición fija. No impide que Δ sea pequeño ni controla todos los núcleos posibles. Los caracteres del producto no eliminan la necesidad de determinar la partición.
+* Cambio de estrategia. La separación entre racionales obliga a que aparezca un primo intermedio salvo en un conjunto excepcional cuantificado. La congruencia del compañero módulo q² permite demostrar la convergencia de la serie de recíprocos de los miembros de todas las soluciones. La unicidad del compañero es esencial.
+* Vía independiente. La condición D(m)±2m cuadrado se vuelve lineal en un factor primo grande. El segundo momento da un resultado sin hipótesis de ausencia de cuadrados en m. En el signo menos la anulación del coeficiente produce las familias r^(2r)p. Son ajenas a las soluciones por contener cuadrados.
+* Experimento reproducible con python3 test_cycles.py hasta 200 000. Se verificaron los núcleos 16 y 729, 1550 miembros de las familias, 222 cuadrados adicionales del signo menos, 253 del signo más y 1861 clases locales no vacías. Los ensayos locales no presuponen soluciones. Ningún recuento finito interviene en las pruebas.
+* Revisión adversarial por agente independiente GPT-6 superada. Se precisaron el conjunto contado, la base del logaritmo y el dominio del umbral H.
+
+### Bloqueo y próximo paso
+
+La convergencia permite incluso infinitos miembros muy separados. El conteo por clases deja el término 1 por cada núcleo cuando el intervalo es más corto que el módulo. Además el argumento de separación admite excepciones con partes pequeñas grandes. Para abordar la existencia hay que excluir también candidatos aislados. Investigar si las divisibilidades simultáneas de ambos numeradores por Δ, junto con que los cocientes sean primos mayores que los factores respectivos de a,b, imponen un descenso a un núcleo menor. No hay tal descenso demostrado.

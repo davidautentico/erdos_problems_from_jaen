@@ -37,3 +37,5 @@ Both programs count 7,496,707,398 supports at the stated precision. The final C+
     7496707398 visited, 0 survivors
 
 A separate GPT-6 agent reviewed the argument and code adversarially.
+
+See also [Sparsity of individual members and unrestricted square conditions](cycles.md), an independent partial result for arbitrary support size.
