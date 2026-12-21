@@ -1,41 +1,41 @@
-# Erdős 302 · Sumas de dos fracciones unitarias
+# Erdős 302 · Sums of two unit fractions
 
-[Índice general](../../README.md) · [Enunciado original](https://www.erdosproblems.com/302) · [Diario de investigación](RESEARCH.md)
+[Index](../../README.md) · [Original statement](https://www.erdosproblems.com/302) · [Research log](RESEARCH.md)
 
-## Enunciado
+## Statement
 
-Estimar el tamaño máximo $f(N)$ de un subconjunto de $\{1,\ldots,N\}$ sin tres elementos distintos $a,b,c$ tales que
+Estimate the maximum size $f(N)$ of a subset of $\{1,\ldots,N\}$ with no three distinct elements $a,b,c$ satisfying
 $$
  1/a=1/b+1/c.
 $$
-En particular, ¿es $f(N)=(1/2+o(1))N$? Cambie ya refutó esa posibilidad con los impares hasta $N/4$ y los enteros mayores que $N/2$. La [versión formal](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/302.lean) pide determinar el valor límite.
+In particular, is $f(N)=(1/2+o(1))N$? Cambie disproved this using the odd integers up to $N/4$ and all integers above $N/2$. The [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/302.lean) asks for the limiting value.
 
-## Estado y resultados
+## Status and results
 
-**Resultado parcial.** La [nota en inglés](proofs/rate.md) propone para $N\ge2$ la estimación
+**Partial result.** The [first note](proofs/rate.md) proposes the following estimate for $N\ge2$.
 $$
  \left|\frac{f(N)}N-\alpha\right|\le e^{300}\lceil\log_2 N\rceil^{-1/150}.
 $$
-La existencia de $\alpha$ ya se conocía. La nota incluye una serie racional con error prescrito. Incluso el primer término requiere enumerar familias de un tamaño inabordable. La estimación no estrecha el intervalo numérico conocido de la densidad óptima.
+Existence of $\alpha$ was known. The note gives a rational series with prescribed error. Even the first term requires an infeasible enumeration. The estimate leaves the known numerical interval for the optimal density unchanged.
 
-## Reproducción
+## Reproduction
 
-Desde la raíz, con Python 3.9 o posterior y sin dependencias externas
+Run from the root with Python 3.9 or later and no external dependencies.
 
 ```sh
 python3 problems/302/code/check.py
 python3 problems/302/code/greedy.py
 ```
 
-El primer programa acota logaritmos con aritmética racional y contrasta dos formas de contar para $1\le N\le48$. El segundo ensaya empaquetados voraces y muestra el corte, el sentido de recorrido y la cota finita. La demostración asintótica es analítica.
+The first program bounds logarithms with rational arithmetic and compares two counts for $1\le N\le48$. The second tests greedy packings and reports the cutoff, traversal direction and finite bound. The asymptotic proof is analytic.
 
-## Componentes conexas
+## Connected components
 
-La [segunda nota](proofs/components.md) obtiene una serie de términos no negativos para el déficit de densidad, una cota inferior para el error de truncación y una prueba de que las componentes de tamaño acotado tienen masa asintótica nula al crecer el corte. El valor óptimo sigue abierto.
+The [second note](proofs/components.md) gives a nonnegative series for the density deficit, a lower bound on truncation error and a proof that bounded components have vanishing asymptotic mass as the cutoff grows. The optimal value remains open.
 
 ```sh
 python3 problems/302/code/components.py
 python3 problems/302/code/weights.py
 ```
 
-El primer programa calcula tamaños de componentes y verifica un empaquetado de ternas. El segundo enumera patrones y calcula pesos racionales. Las columnas indican el corte, el tamaño máximo, la masa incluida y la pérdida de densidad aportada al aumentar el corte en una unidad.
+The first program computes component sizes and verifies a triple packing. The second enumerates patterns and computes rational weights. Columns show the cutoff, maximum size, included mass and incremental density loss.

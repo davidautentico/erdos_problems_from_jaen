@@ -1,21 +1,21 @@
-# Diario del 142
+# Research log for #142
 
-## 2026-12-21 · Selección y alcance
+## 2026-12-21 · Selection and scope
 
-Contrasté [el catálogo](https://erdosproblemaday.com/problem/142) con [teorth](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) (142 abierto, actualización 2025-08-31). Descarté el [813](https://erdosproblemaday.com/problem/813) por la comprobación en Lean de la parte superior publicada el 19 de diciembre. Elegí el 142 por la posibilidad de verificar umbrales finitos. No hay una clasificación objetiva de dificultad. La [formalización](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean) distingue la equivalencia asintótica de las cotas superiores. La ficha recoge avances de octubre de 2026 en cotas superiores de la familia 159 de OpenAI. No encontré una equivalencia completa.
+I checked [the tracker](https://erdosproblemaday.com/problem/142) against [teorth](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) (#142 open, last updated 2025-08-31). I set aside [#813](https://erdosproblemaday.com/problem/813) after the 19 December report of Lean verification of the upper bound. I chose #142 because finite thresholds are testable. There is no objective ranking of difficulty. The [formalization](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean) distinguishes asymptotic equivalence from upper bounds. The tracker reports progress on upper bounds in OpenAI family 159 in October 2026. I found no complete equivalence.
 
-## 2026-12-21 · Intentos y revisión
+## 2026-12-21 · Diagonal approach and review
 
-Partí de múltiplos de un primo p próximo a k para cortar progresiones de paso menor que p. El paso p permite progresiones paralelas que evitan esos múltiplos. Al invertir el argumento, los puntos eliminados deben ocupar varias clases distintas módulo p. Busqué resultados sobre «mixed van der Waerden numbers», k=r y cotas para compuestos. La referencia de comparación es [Maran et al., 2018, tabla 1](https://doi.org/10.1216/RMJ-2018-48-3-885). La búsqueda no certifica prioridad.
+Multiples of a prime p near k hit progressions of step less than p. Step p allows parallel progressions avoiding those multiples. Reversing the argument forces the deleted points to occupy several residue classes modulo p. I searched for mixed van der Waerden numbers with k=r and bounds for composite k. The comparison uses [Maran et al., 2018, Table 1](https://doi.org/10.1216/RMJ-2018-48-3-885). Priority remains unverified.
 
-La primera cuenta reservaba k/2 de déficit adicional al detectar un hueco compuesto. El subagente de revisión observó que solo daba t ≤ k/2+g−1, insuficiente para el objetivo intermedio (k+g)/2 cuando g>2. Sustituí esa estimación por bloques disjuntos de coste k. El revisor propuso también usar paridad en vez de contar cambios de residuo. Revisó la versión corregida, incluidos los extremos y t>p, sin objeciones pendientes. Es revisión interna con IA. Véase la [prueba](proofs/diagonal.md).
+The first estimate reserved k/2 extra deficit upon encountering a composite gap. The reviewer observed that this gave only t ≤ k/2+g−1, insufficient for the intermediate target (k+g)/2 when g>2. I replaced it with disjoint blocks of cost k. The reviewer also suggested parity in place of counting residue changes. Internal AI review found no remaining objections after checking the revised argument, including endpoints and t>p. See the [proof](proofs/diagonal.md).
 
-La búsqueda exhaustiva dio W(4)=12, W(6)=28 y W(8)=52. Son controles del modelo fuera de la hipótesis del teorema. Para los compuestos admisibles hasta 1002 se comprobó la comparación aritmética, sin enumerar sus conjuntos.
+Exhaustive search gave W(4)=12, W(6)=28 and W(8)=52. These check the model outside the theorem's hypotheses. For eligible composite arguments up to 1002, the arithmetic comparison was checked without enumerating sets.
 
-**Bloqueo.** Con k fijo, dividir un intervalo largo en bloques de longitud W solo da una densidad superior constante 1−k/W, salvo el resto. Al volver a dividir, las restricciones pueden contar las mismas eliminaciones. La prueba necesita que haya como máximo k−1 eliminaciones y pierde el control de la paridad cuando hay muchos bloques malos.
+**Obstacle.** For fixed k, partitioning into intervals of length W gives only the constant upper density 1−k/W up to a remainder. Repartitioning may count the same deletions. The proof assumes at most k−1 deletions and loses parity control with many bad blocks.
 
-**Siguiente paso.** Para precisar el umbral, clasificar el caso de una sola lista disjunta cuando t≥g+2. Fuera de su ampliación quedan dos tramos de paridad constante. Determinar qué clases de paso p pueden cubrir simultáneamente dadas las dos cotas de los extremos. Para la equivalencia a k fijo sigue faltando un argumento que conecte escalas.
+**Next diagonal step.** Classify the case of one disjoint list when t≥g+2. Outside its expansion there are two constant-parity stretches. Determine which step-p classes they can cover simultaneously under the endpoint constraints. Fixed k requires a link between scales.
 
-## 2026-12-21 · Envío
+## 2026-12-21 · Submission
 
-[Versión enviada](https://github.com/davidautentico/erdos_problems_from_jaen/tree/91c92e5670273412cee5cfba0da3673c8ea0036a/problems/142). El formulario confirmó la recepción con identificador `j6nvfu`, categoría parcial, firma David Rosa y declaración de uso de IA. Pendiente de dictamen.
+[Submitted revision](https://github.com/davidautentico/erdos_problems_from_jaen/tree/91c92e5670273412cee5cfba0da3673c8ea0036a/problems/142). Receipt `j6nvfu`, partial result, signed David Rosa with AI disclosure. Awaiting verdict.
