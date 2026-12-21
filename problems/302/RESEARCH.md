@@ -33,3 +33,18 @@ Un subagente de GPT-6 recibió la nota sin el razonamiento previo y emitió un d
 ## Envío del 21 de diciembre de 2026
 
 [Versión enviada](https://github.com/davidautentico/erdos_problems_from_jaen/tree/62106023dcc5ca945e94cbb9741843f60dbaaa8c/problems/302). Erdős Problem a Day confirmó la recepción con identificador `kh2gmh`. Categoría `partial`, firmado como David Rosa, con uso de IA declarado. Queda en cola de evaluación.
+
+## 21 de diciembre de 2026 · Componentes conexas
+
+Revisé el [estado publicado por Khanukov](https://github.com/khanukov/erdos302) y la [ficha de antecedentes](https://erdosproblems.ai/wiki/problems/unit_fractions/E0302). No encontré una determinación de la densidad óptima. El segundo dictamen automático de la nota anterior también llegó sin objeciones.
+
+### Intentos y resultados
+
+1. Intenté limitar el tamaño de las componentes dentro de cada bloque liso. Para corte R fijo, el peso que queda por encima de K tiende a cero. [weights.py](code/weights.py) enumera patrones conexos normalizados por el máximo común divisor y calcula su peso racional por inclusión y exclusión. Al pasar de R−1 a R solo se suma la pérdida de independencia dentro de cada componente nueva. La serie para el déficit tiene términos no negativos. Para R = 2 y K = 3, la masa acumulada es 13/18 y la contribución al déficit es 1/36.
+2. El control de tamaños falla uniformemente. A partir del [teorema de Maier y Tenenbaum](https://dms.umontreal.ca/~koukoulo/documents/slides/Divisors-NTWS.pdf#page=6), casi todo vértice tiene tantos vecinos menores como se prefije al crecer el corte. El paso a ventanas finitas usa la distribución ponderada por la función zeta. No se deduce que todos esos vértices pertenezcan a una misma componente.
+3. Tampoco basta resolver exactamente algún corte fijo. Las progresiones aritméticas de tres primos del [teorema de Green y Tao](https://arxiv.org/abs/math/0606088) generan ternas disjuntas sobre vértices antes aislados. La caída de densidad entre R y su cuadrado es al menos una constante positiva por (log R)^(-3) para R suficientemente grande.
+4. [components.py](code/components.py) mide componentes en grafos finitos y comprueba el empaquetado. Para N = 1000000 y R = 7 se verifican siete ternas disjuntas con los primos 47, 59 y 71. Es una comprobación finita. La [demostración](proofs/components.md) no depende de estos experimentos.
+
+### Revisión y bloqueo
+
+Un árbitro automático independiente revisó las tres secciones, incluidas las hipótesis de las dos referencias, y no dejó objeciones abiertas. No se ha certificado prioridad ni se dispone de revisión humana. La serie sigue requiriendo cálculos de independencia en componentes arbitrariamente grandes. El próximo paso es estudiar el cambio del óptimo al introducir una terna dentro de una componente grande. Se pueden comparar condiciones de frontera libres y fijadas a distancia creciente de la terna y medir en qué proporción coinciden las dos decisiones. La ausencia de una cota para esa discrepancia impide ahora cerrar el cálculo.

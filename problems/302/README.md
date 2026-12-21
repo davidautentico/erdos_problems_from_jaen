@@ -28,3 +28,14 @@ python3 problems/302/code/greedy.py
 ```
 
 El primer programa acota logaritmos con aritmética racional y contrasta dos formas de contar para $1\le N\le48$. El segundo ensaya empaquetados voraces y muestra el corte, el sentido de recorrido y la cota finita. La demostración asintótica es analítica.
+
+## Componentes conexas
+
+La [segunda nota](proofs/components.md) obtiene una serie de términos no negativos para el déficit de densidad, una cota inferior para el error de truncación y una prueba de que las componentes de tamaño acotado tienen masa asintótica nula al crecer el corte. El valor óptimo sigue abierto.
+
+```sh
+python3 problems/302/code/components.py
+python3 problems/302/code/weights.py
+```
+
+El primer programa calcula tamaños de componentes y verifica un empaquetado de ternas. El segundo enumera patrones y calcula pesos racionales. Las columnas indican el corte, el tamaño máximo, la masa incluida y la pérdida de densidad aportada al aumentar el corte en una unidad.
