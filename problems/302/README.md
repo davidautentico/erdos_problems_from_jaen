@@ -39,3 +39,13 @@ python3 problems/302/code/weights.py
 ```
 
 The first program computes component sizes and verifies a triple packing. The second enumerates patterns and computes rational weights. Columns show the cutoff, maximum size, included mass and incremental density loss.
+
+## Local insertion decisions
+
+The [third note](proofs/local.md) gives a recursive criterion for a triple to reduce the optimum, a rational series obtained from local Boolean tests, and an error bound for limiting the depth. Even the first primitive type produces arbitrarily long chains with alternating decisions. The lower bound on unavoidable errors applies to normalized neighborhoods without absolute integer labels. The series has prohibitive cost and the numerical optimum remains open.
+
+```sh
+python3 problems/302/code/local.py
+```
+
+This checks all insertions through N = 48 against an exact cover search, verifies the path examples and evaluates small coefficients.

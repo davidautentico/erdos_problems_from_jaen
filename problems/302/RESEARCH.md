@@ -52,3 +52,21 @@ Un árbitro automático independiente revisó las tres secciones, incluidas las 
 ### Segundo envío
 
 Erdős Problem a Day confirmó la recepción de la [nota sobre componentes](https://github.com/davidautentico/erdos_problems_from_jaen/blob/dfa1da5f88979e80faf03ba1197ffab982b938f3/problems/302/proofs/components.md) como avance parcial con identificador `42ts33`. Firmado como David Rosa con uso de IA declarado. Pendiente de evaluación.
+
+## Local insertion tests
+
+I checked [Khanukov's latest upper-bound materials](https://github.com/khanukov/erdos302) and the related [walk-tree method of Song, Yin and Zhao](https://drops.dagstuhl.de/storage/00lipics/lipics-vol060-approx-random2016/LIPIcs.APPROX-RANDOM.2016.46/LIPIcs.APPROX-RANDOM.2016.46.pdf). No priority claim is made for recursive conditioning.
+
+### Approach and obstruction
+
+A new triple costs one iff each endpoint belongs to every current optimum. Removing a queried vertex and adding its link constraints one by one reduces forcing to Boolean queries on smaller neighborhoods. Testing the links independently against the same base graph would miss interactions, so the recurrence retains all earlier links. [The proof](proofs/local.md) counts only certified losses. Their missing total is bounded by the mass of large components plus the previous truncation bound. This avoids requiring a small number of undecided queries.
+
+A uniform fixed radius cannot work for the specified normalized observations. For the first type and dilations prime to 3, the decision alternates with the exponent of 2. At every fixed depth k, the two long-chain parities have the same normalized view. Even the better binary guess makes asymptotically at least 2^(-k)/27 errors per ambient vertex. Integer labels resolve this example. The full class contributes exactly 2/27 to the deficit.
+
+### Tests and review
+
+[local.py](code/local.py) checked 421 insertions for N from 6 to 48 against an independent cover recursion, including persistence of the decisions. It checked the path threshold up to 14 predecessors. The rational computation gives B(2,1) = 1/18 and B(2,3) = 7/96. These finite checks are not used in the proof. An independent GPT-6 reviewer found no mathematical objections and suggested explicitly proving strict positivity. Section 4 now exhibits a positive class of new decisions at every step of the series. No human review is claimed.
+
+### Remaining obstacle
+
+The coefficients no longer call a global extremum solver, but the recursive tree can still be prohibitively large. The error inherited from the primitive cutoff prevents a useful numerical determination of the density. A concrete next experiment is to contract maximal paths with two internal overlaps, retaining the Boolean response to each boundary state. Then measure the remaining undecided loss on the first two primitive levels, allowing absolute divisibility labels. At a branching vertex one must retain joint constraints between the ends of the contracted paths.
