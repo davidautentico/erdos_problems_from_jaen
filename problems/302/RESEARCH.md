@@ -96,3 +96,7 @@ An independent GPT-6 reviewer verified the proof and recommended making the sing
 The separator is small relative to N but can still have unbounded absolute size. The current proof gives no useful evaluation of the limiting density. The next experiment is to eliminate each interior block into a cost function on just its adjacent boundary vertices, record the number of distinct variables per resulting function, and test whether the graph joining variables in a common function itself admits a much smaller separator. Independent treatment of the boundary bits would lose correlations.
 
 The reviewer confirmed the generator fix, checked 132 further iterator cases and reviewed the 309 insertion comparisons. The final automated verdict had no outstanding objections.
+
+### Fourth submission
+
+Erdős Problem a Day acknowledged the [boundary note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/f76910ae1d75a2982f713aec9458ba4896f4a31b/problems/302/proofs/boundary.md) as partial submission `5zybhb`, signed David Rosa with AI assistance disclosed. External evaluation pending.
