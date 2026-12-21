@@ -85,7 +85,7 @@ The logarithm of the product is O(Z^(1/4) log log H) by the prime reciprocal sum
 
 The proposed contribution is the two applications of the whole-divisor congruence at different scales and the resulting counting theorem. No prior finite exclusions or numerical assumptions enter the proof. OpenAI Codex (GPT-6) developed the argument. No personal verification by David Rosa is claimed.
 
-A second GPT-6 agent reviewed the argument adversarially. Run `python3 test_descent.py` for finite local checks, including the example above.
+A second GPT-6 agent reviewed the argument adversarially. From [the code directory](../code/), run `python3 test_descent.py` for finite local checks, including the example above.
 
 ## Strict descent in one orientation
 

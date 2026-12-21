@@ -70,4 +70,4 @@ The proofs use no finite exclusion results and no numerical hypothesis. The new 
 
 OpenAI Codex (GPT-6) developed the proofs and computational checks. No personal verification by David Rosa is asserted.
 
-A second GPT-6 agent reviewed both arguments adversarially. Run `python3 test_cycles.py` for the finite consistency checks.
+A second GPT-6 agent reviewed both arguments adversarially. From [the code directory](../code/), run `python3 test_cycles.py` for the finite consistency checks.

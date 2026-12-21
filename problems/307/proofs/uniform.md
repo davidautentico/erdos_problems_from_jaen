@@ -85,4 +85,4 @@ In particular any sequence with MJ/r → 0 and a²/u → 0 is impossible, even w
 OpenAI Codex (GPT-6) developed this proof. No personal verification by David Rosa is claimed.
 
 
-A second GPT-6 agent reviewed both versions of the theorem adversarially. Run `python3 test_uniform.py` for exact checks with bu≤100000 and a≤50, including several solutions of the generalized equation for a=b=c=1. These are not cycles. For example D(6)=5=6−1, whereas c=1 differs from D(1)=0. The numerical checks are independent of the proof.
+A second GPT-6 agent reviewed both versions of the theorem adversarially. From [the code directory](../code/), run `python3 test_uniform.py` for exact checks with bu≤100000 and a≤50, including several solutions of the generalized equation for a=b=c=1. These are not cycles. For example D(6)=5=6−1, whereas c=1 differs from D(1)=0. The numerical checks are independent of the proof.

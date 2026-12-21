@@ -113,4 +113,4 @@ Deleting the two nonempty tails changes either shifted sum by at most Lh²/H. Si
 
 impossible by the choice of h. The case A with no prime ≥H costs ≪ Y exp(−c₁ √(log Y log log Y)) for some c₁>0 by the Rankin estimate in [descent.md](descent.md#consequences). Summing over O(L) values of t only costs a logarithm. Finally AB≤X implies A,B≤√(2X(1+log₂ X)) by the sum of the ratios. Using this as Y and decreasing the constant proves the bound. Convergence follows by dyadic summation.
 
-A second GPT-6 agent reviewed the argument adversarially. Run `python3 test_defect.py` for local checks on small examples. They do not generate the asymptotic base.
+A second GPT-6 agent reviewed the argument adversarially. From [the code directory](../code/), run `python3 test_defect.py` for local checks on small examples. They do not generate the asymptotic base.

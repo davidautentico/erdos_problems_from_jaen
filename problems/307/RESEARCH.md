@@ -1,12 +1,16 @@
-# Estado de la investigación · 21 de diciembre de 2026
+# Erdős 307 · Diario del 21 de diciembre de 2026
+
+[Índice del problema](README.md) · [Última investigación](#retiradas-simultáneas)
+
+Las entradas siguen el orden cronológico. Ejecuta los comandos de este diario desde [code/](code/).
 
 El [tablero](https://erdosproblemaday.com/) y la [base comunitaria](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) incluyen el [307](https://www.erdosproblems.com/307) como verificable. Elegí la pregunta de Barbeau sobre dos conjuntos finitos de primos cuyas sumas de recíprocos tengan producto uno. El 848 se descartó por el resultado asintótico de Sawhney y la dificultad distinta de los casos pequeños.
 
-[Bonfioli, versión 1.78.4](https://github.com/ElVec1o/erdos307), [archivo](https://doi.org/10.5281/zenodo.20684626), excluye tamaños hasta 60 y trata parte del nivel 61. La exclusión de 60 depende de cálculo parcialmente formalizado. No encontré la cota de README.md en las fuentes consultadas. No se garantiza prioridad.
+[Bonfioli, versión 1.78.4](https://github.com/ElVec1o/erdos307), [archivo](https://doi.org/10.5281/zenodo.20684626), excluye tamaños hasta 60 y trata parte del nivel 61. La exclusión de 60 depende de cálculo parcialmente formalizado. No encontré la cota de [product.md](proofs/product.md) en las fuentes consultadas. No se garantiza prioridad.
 
 ## Vías y límites
 
-La desigualdad S(U) ≥ 2 por sí sola no acota el primo máximo en el nivel 61, pues los primeros 60 ya superan 2. Tampoco basta ensayar particiones de un conjunto fijo. En cambio, acotar el producto permite recorrer todos los soportes del intervalo y descartar todas sus particiones con una sola máscara de caracteres cuadráticos. Véanse la demostración y los comandos en README.md.
+La desigualdad S(U) ≥ 2 por sí sola no acota el primo máximo en el nivel 61, pues los primeros 60 ya superan 2. Tampoco basta ensayar particiones de un conjunto fijo. En cambio, acotar el producto permite recorrer todos los soportes del intervalo y descartar todas sus particiones con una sola máscara de caracteres cuadráticos. Véanse la demostración y los comandos en [product.md](proofs/product.md).
 
 A escala 10^12 la criba visitó 7 496 707 399 nodos, uno más que el recuento exacto. El redondeo hacia arriba admite pruebas adicionales. Se aumentó la escala a 10^14 para comprobarlo. La suma decimal de Python es solo informativa. Las comparaciones finales son racionales exactas.
 
@@ -20,7 +24,7 @@ A escala 10^14 se visitaron 7 496 707 398 soportes, exactamente el total de Pyth
 
 ## Segunda investigación · 21 de diciembre de 2026
 
-[Pruebas](cycles.md) y [comprobaciones](test_cycles.py). Resultado parcial independiente del cómputo de 61 primos. Se revisó el [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) en particular thm:a9, cor:a9rate y los sectores de dos primos. No encontré una solución completa ni estas dos conclusiones en las fuentes consultadas.
+[Pruebas](proofs/cycles.md) y [comprobaciones](code/test_cycles.py). Resultado parcial independiente del cómputo de 61 primos. Se revisó el [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) en particular thm:a9, cor:a9rate y los sectores de dos primos. No encontré una solución completa ni estas dos conclusiones en las fuentes consultadas.
 
 * Al retirar un primo p de A y otro q de B quedan a,b. Con D la derivada aritmética, las ecuaciones lineales dan Δ=ab−D(a)D(b)>0, p=(b²+aD(b))/Δ y q=(a²+bD(a))/Δ. Esto elimina las dos incógnitas para una partición fija. No impide que Δ sea pequeño ni controla todos los núcleos posibles. Los caracteres del producto no eliminan la necesidad de determinar la partición.
 * Cambio de estrategia. La separación entre racionales obliga a que aparezca un primo intermedio salvo en un conjunto excepcional cuantificado. La congruencia del compañero módulo q² permite demostrar la convergencia de la serie de recíprocos de los miembros de todas las soluciones. La unicidad del compañero es esencial.
@@ -34,7 +38,7 @@ La convergencia permite incluso infinitos miembros muy separados. El conteo por 
 
 ## Tercera investigación · Descenso y extensiones
 
-[Demostración](descent.md) y [pruebas locales](test_descent.py). El [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) ya contiene las fórmulas del paso anterior (thm:frame), la factorización (prop:divisor) y el cierre con un primo (prop:oneprime). La búsqueda bibliográfica no localizó una resolución completa. La idea de contar usando divisores en un intervalo tiene antecedentes en el estudio de [números de Giuga](https://math.dartmouth.edu/~carlp/giugafinal.pdf).
+[Demostración](proofs/descent.md) y [pruebas locales](code/test_descent.py). El [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) ya contiene las fórmulas del paso anterior (thm:frame), la factorización (prop:divisor) y el cierre con un primo (prop:oneprime). La búsqueda bibliográfica no localizó una resolución completa. La idea de contar usando divisores en un intervalo tiene antecedentes en el estudio de [números de Giuga](https://math.dartmouth.edu/~carlp/giugafinal.pdf).
 
 Al escribir A=ap y c=D(a), el determinante G(b)=ab−cD(b) en divisores b de B pasa de a a a². Retirar un primo no conserva el cierre. La positividad no implica monotonía, como demuestra el ejemplo de descent.md. Tampoco basta contar las factorizaciones al quitar dos primos, porque para cada a podrían quedar demasiados b. Se descartó una primera estimación con exponente 2/5 por este motivo.
 
@@ -50,7 +54,7 @@ Resuelto el subproblema de monotonía planteado arriba. Si p,q son los primos m�
 
 ## Cuarta investigación · Eliminaciones con repartición completa
 
-[Prueba](support.md) y [ensayos](test_support.py). Se revisaron el [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la [gran criba cuadrática de Heath-Brown, reproducida en (10)](https://arxiv.org/pdf/2505.09637#page=3). No se localizó una solución completa. Se permiten cambios de lado de cualquier número de primos tras eliminar uno.
+[Prueba](proofs/support.md) y [ensayos](code/test_support.py). Se revisaron el [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la [gran criba cuadrática de Heath-Brown, reproducida en (10)](https://arxiv.org/pdf/2505.09637#page=3). No se localizó una solución completa. Se permiten cambios de lado de cualquier número de primos tras eliminar uno.
 
 * La condición de los dos cuadrados por sí sola obliga a que haya como máximo una eliminación admisible. El grafo de soportes es un bosque. El orden de adición se recupera mediante símbolos de Legendre y la gran criba acota la cantidad de primos pequeños a lo largo de cada camino. La suma de recíprocos de los primos añadidos converge uniformemente en el sentido de la cota de cola de support.md.
 * El intento de excluir dos pasos consecutivos mediante los factores BC−AF y AC−BF falló. Si F es par, C+F y C−F coinciden módulo 4. Sí se deduce que todo vértice interno es múltiplo de 6 y que añadir 2 produce una componente de dos vértices.
@@ -65,7 +69,7 @@ La revisión adversarial de otro agente GPT-6 cubrió el argumento principal y a
 
 ## Quinta investigación · ¿Qué fuerza la primera eliminación?
 
-[Prueba](roots.md) y [ensayos locales](test_roots.py). Se contrastaron el [problema original](https://www.erdosproblems.com/307), la proposición nolocal del [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la [desigualdad de Heath-Brown, ecuación (10)](https://arxiv.org/pdf/2505.09637#page=3). No se identificó una solución completa ni se garantiza prioridad.
+[Prueba](proofs/roots.md) y [ensayos locales](code/test_roots.py). Se contrastaron el [problema original](https://www.erdosproblems.com/307), la proposición nolocal del [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la [desigualdad de Heath-Brown, ecuación (10)](https://arxiv.org/pdf/2505.09637#page=3). No se identificó una solución completa ni se garantiza prioridad.
 
 Se intentó forzar un divisor propio admisible con las congruencias individuales, la masa y los caracteres cuadráticos. La construcción de roots.md refuta esa implicación para una relajación precisa. Para cualesquiera m, k y tolerancia positiva se obtienen soportes sin descenso por eliminación de ningún bloque, con las dos igualdades aproximadas en error relativo y exactas módulo mR^k, donde R contiene todos los primos salvo 26. Pasan todas las pruebas de cofactor cuadrático en los primos del soporte. Ninguna partición resuelve la ecuación. No son contraejemplos al problema de existencia.
 
@@ -81,7 +85,7 @@ Revisión adversarial independiente por otro agente GPT-6 superada, incluida la 
 
 ## Sexta investigación · El defecto entero
 
-[Pruebas](defect.md) y [ensayos](test_defect.py). La identidad t=(D(A)−B)/A=(A−D(B))/B en el conjunto definido por D(AB)=A²+B² ya es la proposición pairform de [Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex). Véanse también prop:ladder y los ejemplos numéricos posteriores a prop:window. No encontré una solución completa. Se usaron Bombieri–Vinogradov y la [criba lineal de Jurkat–Richert, pp. 5–6](https://www.math.columbia.edu/~avizeff/additive/talk_18.pdf).
+[Pruebas](proofs/defect.md) y [ensayos](code/test_defect.py). La identidad t=(D(A)−B)/A=(A−D(B))/B en el conjunto definido por D(AB)=A²+B² ya es la proposición pairform de [Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex). Véanse también prop:ladder y los ejemplos numéricos posteriores a prop:window. No encontré una solución completa. Se usaron Bombieri–Vinogradov y la [criba lineal de Jurkat–Richert, pp. 5–6](https://www.math.columbia.edu/~avizeff/additive/talk_18.pdf).
 
 * Se intentó separar el cero por un margen de error cuando el primer cociente es cero. No hay tal margen, incluso exigiendo que el denominador reducido del segundo tenga como máximo tres factores primos. La construcción impone D(A)=B y da aproximaciones estrictas D(B)/A→1 por ambos lados sin que ningún subconjunto admita solución. No son ejemplos de t entero compartido.
 * Exigir directamente la primalidad simultánea de p y (a+cp)/b no estaba justificado. Una criba ponderada permite tres factores y controla los cuadrados. La base está elegida para que su masa exceda dos por menos que cualquier término. Su paridad excluye las reparticiones exactas y la finitud de sus particiones conserva esa exclusión ante colas de masa suficientemente pequeña.
@@ -95,7 +99,7 @@ Si D(A)=B, la igualdad D(AB)=A²+B² ya equivale exactamente a D(B)=A. Las aprox
 
 ## Séptima investigación · Control uniforme de la ecuación exacta
 
-[Prueba](uniform.md) y [ensayos](test_uniform.py). Se consultó el [preprint de Ye y Tao del 20 de diciembre](https://zenodo.org/records/25437792) y su [fuente etiquetada](https://github.com/yeezy888/erdos307-lean/blob/v1.0.0/paper/Ye_Tao_Erdos307_EN.tex). El artículo declara abierto el problema. Su estimación global O_ε(X^(8/9+ε)) mejora las estimaciones globales anteriores de este proyecto. Su extensión a sistemas desplazados también es relevante para defect.md. Su teorema sobre la primera derivada exacta deja hasta dos primos excepcionales con ahorro de potencia, frente a los tres de nuestra construcción, que además excluye todos los subconjuntos. No se reivindica prioridad en esas comparaciones.
+[Prueba](proofs/uniform.md) y [ensayos](code/test_uniform.py). Se consultó el [preprint de Ye y Tao del 20 de diciembre](https://zenodo.org/records/25437792) y su [fuente etiquetada](https://github.com/yeezy888/erdos307-lean/blob/v1.0.0/paper/Ye_Tao_Erdos307_EN.tex). El artículo declara abierto el problema. Su estimación global O_ε(X^(8/9+ε)) mejora las estimaciones globales anteriores de este proyecto. Su extensión a sistemas desplazados también es relevante para defect.md. Su teorema sobre la primera derivada exacta deja hasta dos primos excepcionales con ahorro de potencia, frente a los tres de nuestra construcción, que además excluye todos los subconjuntos. No se reivindica prioridad en esas comparaciones.
 
 La ecuación cb D(u)=(ab−cD(b))u−a² implica una clase fija módulo M=cb y otra módulo d² por cada d|u. Se intentó controlar los saltos de divisores solo por la masa. Eso deja un término dependiente de a². Inspirándose en la sección sobre rectas trasladadas de Ye y Tao y las ventanas de divisores de Phillips, se combinó la clase módulo M con la identidad bu=a+cp. Si p es pequeño, queda controlado por la masa de bu y una clase módulo b². Si es grande, se controla a/M. Esto elimina la dependencia de los coeficientes en el conteo local.
 
@@ -105,9 +109,9 @@ Para cada base, incluso permitiendo c positivo distinto de D(a) con mcd(a,cb)=1,
 
 La estimación es uniforme por base. No se puede sumar sin más sobre todas las bases ni deducir inexistencia del límite superior. En particular una clase compatible puede contener un único candidato. Para un ciclo, cada p|A da una base a=A/p diferente con la misma B. Estudiar la compatibilidad simultánea de estas representaciones usando c=D(a) y no solo mcd(a,c)=1. Comprobar primero qué congruencias son ya consecuencias automáticas de D(A)=B. El objetivo pendiente sigue siendo descartar t=0.
 
-## Octava investigación · Retiradas simultáneas
+## Retiradas simultáneas
 
-[Pruebas](simultaneous.md) y [ensayo](test_simultaneous.py). Se contrastaron la forma de pares de [Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la ecuación twotest de [Ye y Tao](https://github.com/yeezy888/erdos307-lean/blob/v1.0.0/paper/Ye_Tao_Erdos307_EN.tex). Estos últimos combinan dos módulos de eliminación mediante su mcd para otro problema de terminación. No se encontró una refutación completa ni se asegura prioridad.
+[Pruebas](proofs/simultaneous.md) y [ensayo](code/test_simultaneous.py). Se contrastaron la forma de pares de [Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la ecuación twotest de [Ye y Tao](https://github.com/yeezy888/erdos307-lean/blob/v1.0.0/paper/Ye_Tao_Erdos307_EN.tex). Estos últimos combinan dos módulos de eliminación mediante su mcd para otro problema de terminación. No se encontró una refutación completa ni se asegura prioridad.
 
 Si D(A)=B, al retirar p de A y escribir B=bu, el error de la ecuación de la séptima investigación es exactamente D(A/p)·(D(B)−A). Las igualdades no son independientes. En cambio, sin suponer el ciclo, el módulo c_p=D(A/p) divide D(A)D(B)−AB exactamente cuando D(B)≡pB mod c_p. Dos módulos comparten como máximo un divisor de la diferencia de los primos. Orientando por el lado más numeroso, bajo las hipótesis de simultaneous.md se obtienen tres criterios.
 

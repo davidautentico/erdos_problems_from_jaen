@@ -61,4 +61,4 @@ An edge adding 2 forms a component of exactly two vertices. Indeed its odd sourc
 
 There is also a restriction for larger deletions. Among the blocks that can be removed from a fixed vertex while leaving another vertex, those made of an odd number of odd primes (and no 2) are pairwise intersecting. To see this, write the edge between nested supports as N and Nt with such a block t. The identity D(Nt)=tD(N)+ND(t) and oddness of D(t) exclude odd N by parity. For even N, reduction modulo 4 gives 1 ≡ t+2 modulo 4, so t ≡ 3 modulo 4. As before t is a square modulo each odd prime of N. Two disjoint removable blocks of this type would therefore have both mutual Jacobi symbols equal to one, contradicting quadratic reciprocity.
 
-A second GPT-6 agent reviewed the argument. Run `python3 test_support.py` for local tests. The checks do not certify the existence of any vertices.
+A second GPT-6 agent reviewed the argument. From [the code directory](../code/), run `python3 test_support.py` for local tests. The checks do not certify the existence of any vertices.

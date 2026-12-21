@@ -80,4 +80,4 @@ The imposed threshold keeps the added reciprocal mass below 1/X and below every 
 
 OpenAI Codex (GPT-6) developed this construction. No personal verification by David Rosa is claimed.
 
-A second GPT-6 agent reviewed the proof adversarially. Run `python3 test_roots.py` for finite checks of the local tool. These checks do not instantiate the asymptotic construction.
+A second GPT-6 agent reviewed the proof adversarially. From [the code directory](../code/), run `python3 test_roots.py` for finite checks of the local tool. These checks do not instantiate the asymptotic construction.
