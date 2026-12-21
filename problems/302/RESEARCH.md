@@ -29,3 +29,7 @@ La serie final tiene un módulo explícito, pero sus sumandos codifican los mism
 ## Revisión adversarial
 
 Un subagente de GPT-6 recibió la nota sin el razonamiento previo y emitió un dictamen favorable sin objeciones. Revisó los dos márgenes numéricos estrechos, el redondeo en la segunda criba y el corolario de inclusión y exclusión. Esta revisión automática no certifica la prioridad del resultado ni sustituye la evaluación humana. Se clasifica como avance parcial.
+
+## Envío del 21 de diciembre de 2026
+
+[Versión enviada](https://github.com/davidautentico/erdos_problems_from_jaen/tree/62106023dcc5ca945e94cbb9741843f60dbaaa8c/problems/302). Erdős Problem a Day confirmó la recepción con identificador `kh2gmh`. Categoría `partial`, firmado como David Rosa, con uso de IA declarado. Queda en cola de evaluación.
