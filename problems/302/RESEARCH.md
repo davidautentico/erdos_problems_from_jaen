@@ -70,3 +70,7 @@ A uniform fixed radius cannot work for the specified normalized observations. Fo
 ### Remaining obstacle
 
 The coefficients no longer call a global extremum solver, but the recursive tree can still be prohibitively large. The error inherited from the primitive cutoff prevents a useful numerical determination of the density. A concrete next experiment is to contract maximal paths with two internal overlaps, retaining the Boolean response to each boundary state. Then measure the remaining undecided loss on the first two primitive levels, allowing absolute divisibility labels. At a branching vertex one must retain joint constraints between the ends of the contracted paths.
+
+### Third submission
+
+Erdős Problem a Day acknowledged the [local insertion note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/044f26ca888ce501896b5c30f80ea5f6cd112495/problems/302/proofs/local.md) as partial submission `e6exv3`, signed David Rosa with AI assistance disclosed. External evaluation pending.
