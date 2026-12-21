@@ -86,3 +86,19 @@ The logarithm of the product is O(Z^(1/4) log log H) by the prime reciprocal sum
 The proposed contribution is the two applications of the whole-divisor congruence at different scales and the resulting counting theorem. No prior finite exclusions or numerical assumptions enter the proof. OpenAI Codex (GPT-6) developed the argument. No personal verification by David Rosa is claimed.
 
 A second GPT-6 agent reviewed the argument adversarially. Run `python3 test_descent.py` for finite local checks, including the example above.
+
+## Strict descent in one orientation
+
+In fact every hypothetical solution admits a choice of side for which removing **any** prime factor of any b dividing B strictly decreases G(b) throughout the divisor lattice of B.
+
+Let p,q be the least primes of A,B respectively. Set t=p(B/A)² and u=q(A/B)². As tu=pq, either t≤q or u≤p. Exchange sides if necessary so t≤q and set a=A/p as above. Then
+
+    cB/a² = t−B/A < q.
+
+For br dividing B with r prime, squarefreeness and the closing equation give
+
+    G(b)/(cb) = a/c−s(b) = a²/(cB)+s(B/b) > 1/q+1/r ≥ 1/(r−1).
+
+The last step uses r≥q≥2. Hence G(br)−G(b)=(r−1)G(b)−cb>0. This proves strict descent upon deletion. In particular every proper nontrivial divisor has a<G(b)<a². The same orientation also bounds every single step by G(br)/G(b)>r²/(q+r)≥r/2.
+
+The endpoint is G(1)=a, not a smaller solution. Indeed s(a)s(b)<1 throughout. Strict descent of the determinant alone therefore gives no infinite descent of cycles.

@@ -43,3 +43,7 @@ En cambio, para cada divisor d de B se obtiene una clase única de p módulo d²
 ### Bloqueo y próximo paso
 
 La obstrucción persiste incluso si queda un único p en cada clase. Para un candidato aislado las congruencias para varios divisores de B son compatibles por construcción. El siguiente paso es estudiar qué se puede demostrar usando simultáneamente G(B)=a² y G(b)>0 en todos los divisores, en particular si la sucesión de valores sobre los prefijos de primos ordenados admite un descenso que conserve el cierre. El contraejemplo sin cierre no zanja esta cuestión.
+
+### Actualización sobre la monotonía
+
+Resuelto el subproblema de monotonía planteado arriba. Si p,q son los primos mínimos de A,B, orientar para que p(B/A)² ≤ q, lo que siempre es posible por simetría. Entonces G(br)/G(b)>r²/(q+r)≥r/2 en cada arista del retículo de divisores de B. El descenso termina exactamente en G(1)=a. No conserva la igualdad de las sumas. Persiste el bloqueo de producir un ciclo menor. Como siguiente paso, investigar si se pueden reemplazar varios factores retirados por bloques de menor producto con cambios de signo opuesto en las sumas, recuperando el cierre. La unicidad de la regla de Bonfioli excluye sustituir solo un primo por lado manteniendo los dos núcleos.
