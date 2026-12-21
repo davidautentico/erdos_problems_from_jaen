@@ -78,3 +78,17 @@ Con python3 test_roots.py pasaron 168 realizaciones locales módulo potencias de
 El resultado no impone las congruencias individuales en los últimos 26 primos. Tampoco asegura que D(N)±2N sean cuadrados enteros. Para un cierre real hay que usar información que falta en esta relajación. Estudiar el defecto entero t=(D(A)−B)/A cuando se cumplen las pruebas de cuadrados con N=AB y D(N)=A²+B². Entonces t=(A−D(B))/B por coprimalidad. Analizar si t=0 se puede excluir en las raíces usando simultáneamente las dos factorizaciones de D(N)±2N. Hasta ahora no hay una prueba de existencia del primer descenso.
 
 Revisión adversarial independiente por otro agente GPT-6 superada, incluida la exclusión de todas las particiones en la última versión.
+
+## Sexta investigación · El defecto entero
+
+[Pruebas](defect.md) y [ensayos](test_defect.py). La identidad t=(D(A)−B)/A=(A−D(B))/B en el conjunto definido por D(AB)=A²+B² ya es la proposición pairform de [Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex). Véanse también prop:ladder y los ejemplos numéricos posteriores a prop:window. No encontré una solución completa. Se usaron Bombieri–Vinogradov y la [criba lineal de Jurkat–Richert, pp. 5–6](https://www.math.columbia.edu/~avizeff/additive/talk_18.pdf).
+
+* Se intentó separar el cero por un margen de error cuando el primer cociente es cero. No hay tal margen, incluso exigiendo que el denominador reducido del segundo tenga como máximo tres factores primos. La construcción impone D(A)=B y da aproximaciones estrictas D(B)/A→1 por ambos lados sin que ningún subconjunto admita solución. No son ejemplos de t entero compartido.
+* Exigir directamente la primalidad simultánea de p y (a+cp)/b no estaba justificado. Una criba ponderada permite tres factores y controla los cuadrados. La base está elegida para que su masa exceda dos por menos que cualquier término. Su paridad excluye las reparticiones exactas y la finitud de sus particiones conserva esa exclusión ante colas de masa suficientemente pequeña.
+* Para la igualdad exacta de ambos cocientes se generalizó el argumento de dos intervalos a todos los signos de c=D(a)−ta. Los dos cocientes de productos dan la cota inferior necesaria cuando se pierde la positividad de c. La suma de 1/√N converge incluso sobre todos los soportes con las dos condiciones de cuadrado.
+* python3 test_defect.py comprueba cinco bases pequeñas, la congruencia, la cancelación del denominador y las desigualdades de la criba. Se corrigieron bases de prueba iniciales que no cumplían la coprimalidad. No es una generación numérica de las familias asintóticas.
+* La revisión adversarial independiente pidió explicitar el producto auxiliar Q y la normalización del término principal en la criba. Se incorporaron y la segunda revisión, incluida la sección 4, terminó sin objeciones abiertas.
+
+### Bloqueo y próximo paso
+
+Si D(A)=B, la igualdad D(AB)=A²+B² ya equivale exactamente a D(B)=A. Las aproximaciones construidas quedan fuera de ese conjunto. Sobre él la estimación de la sección 4 no distingue t=0 de los enteros vecinos. Queda por excluir una solución aislada. Para comparar los dos regímenes, estudiar la ecuación exacta c b D(u)=(ab−cD(b))u−a² obtenida al escribir A=ap, c=D(a), B=bu=a+cp. Para una base fija con ab−cD(b)>0 exige una masa s(u) acotada inferiormente cuando u crece. La criba fuerza precisamente lo contrario. Buscar control uniforme cuando la base también varía, sin suponer que la cola de una solución sea casi prima.

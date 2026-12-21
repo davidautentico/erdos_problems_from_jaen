@@ -45,3 +45,5 @@ See also [Sparsity of individual members and unrestricted square conditions](cyc
 [Uniqueness and order of prime deletions](support.md) studies descent with arbitrary repartition of the remaining primes.
 
 [Limits of local tests for descent](roots.md) constructs arbitrarily precise nonsolutions for which no proper divisor passes both necessary tests.
+
+[The integer defect](defect.md) treats one exact equation and counts the supports satisfying both square conditions across all integer defects.
