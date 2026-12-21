@@ -8,6 +8,7 @@ Cada problema tiene su propio enunciado, diario de investigación, demostracione
 | --- | --- |
 | [307 · Productos de sumas de recíprocos de primos](problems/307/README.md) | [Diario](problems/307/RESEARCH.md) |
 | [302 · Sumas de dos fracciones unitarias](problems/302/README.md) | [Diario](problems/302/RESEARCH.md) |
+| [142 · Conjuntos sin progresiones aritméticas](problems/142/README.md) | [Diario](problems/142/RESEARCH.md) |
 
 ## Retomar una investigación
 
