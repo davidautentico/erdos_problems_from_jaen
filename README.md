@@ -43,3 +43,5 @@ See also [Sparsity of individual members and unrestricted square conditions](cyc
 [Removing primes and counting completions](descent.md) gives a power saving for every fixed bound on the number of primes on one side.
 
 [Uniqueness and order of prime deletions](support.md) studies descent with arbitrary repartition of the remaining primes.
+
+[Limits of local tests for descent](roots.md) constructs arbitrarily precise nonsolutions for which no proper divisor passes both necessary tests.

@@ -62,3 +62,19 @@ Resuelto el subproblema de monotonía planteado arriba. Si p,q son los primos m�
 La unicidad de la eliminación no implica su existencia. En particular una raíz del bosque puede satisfacer ambas condiciones de cuadrado sin que se haya demostrado que cumple las dos ecuaciones originales. Estudiar si las ecuaciones individuales D(A)=B y D(B)=A excluyen una raíz sin predecesores. Para cada primo p de AB, la condición local exige que p sea residuo cuadrático en todos los demás primos impares. Si ninguno pasa, hay que explicar por qué esa configuración es imposible o cambiar a sustituciones que introduzcan factores nuevos. La restricción de intersección permite priorizar bloques impares, pero no garantiza el cierre.
 
 La revisión adversarial de otro agente GPT-6 cubrió el argumento principal y ambas extensiones sin objeciones abiertas.
+
+## Quinta investigación · ¿Qué fuerza la primera eliminación?
+
+[Prueba](roots.md) y [ensayos locales](test_roots.py). Se contrastaron el [problema original](https://www.erdosproblems.com/307), la proposición nolocal del [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) y la [desigualdad de Heath-Brown, ecuación (10)](https://arxiv.org/pdf/2505.09637#page=3). No se identificó una solución completa ni se garantiza prioridad.
+
+Se intentó forzar un divisor propio admisible con las congruencias individuales, la masa y los caracteres cuadráticos. La construcción de roots.md refuta esa implicación para una relajación precisa. Para cualesquiera m, k y tolerancia positiva se obtienen soportes sin descenso por eliminación de ningún bloque, con las dos igualdades aproximadas en error relativo y exactas módulo mR^k, donde R contiene todos los primos salvo 26. Pasan todas las pruebas de cofactor cuadrático en los primos del soporte. Ninguna partición resuelve la ecuación. No son contraejemplos al problema de existencia.
+
+La primera idea de añadir un primo para ajustar la masa ya superior a dos permitía volver a quitarlo. Se sustituyeron los últimos términos por un grupo de masa controlada que fuerza la presencia de toda la base. Los 26 primos adicionales se fuerzan individualmente mediante signos en 26 primos de la base. Se reservaron dos elecciones finales para ajustar el cociente real y excluir particiones exactas mediante la gran criba.
+
+Con python3 test_roots.py pasaron 168 realizaciones locales módulo potencias de primos y las pruebas de sumas de cinco pares para todos los primos 1 módulo 4 entre 29 y 499. El programa no genera los enormes soportes del argumento asintótico. La prueba es independiente de los ensayos.
+
+### Bloqueo y próximo paso
+
+El resultado no impone las congruencias individuales en los últimos 26 primos. Tampoco asegura que D(N)±2N sean cuadrados enteros. Para un cierre real hay que usar información que falta en esta relajación. Estudiar el defecto entero t=(D(A)−B)/A cuando se cumplen las pruebas de cuadrados con N=AB y D(N)=A²+B². Entonces t=(A−D(B))/B por coprimalidad. Analizar si t=0 se puede excluir en las raíces usando simultáneamente las dos factorizaciones de D(N)±2N. Hasta ahora no hay una prueba de existencia del primer descenso.
+
+Revisión adversarial independiente por otro agente GPT-6 superada, incluida la exclusión de todas las particiones en la última versión.
