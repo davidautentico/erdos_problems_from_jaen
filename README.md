@@ -47,3 +47,5 @@ See also [Sparsity of individual members and unrestricted square conditions](cyc
 [Limits of local tests for descent](roots.md) constructs arbitrarily precise nonsolutions for which no proper divisor passes both necessary tests.
 
 [The integer defect](defect.md) treats one exact equation and counts the supports satisfying both square conditions across all integer defects.
+
+[Uniform bounds for exact completions](uniform.md) controls the number of tails per base in arbitrary intervals.
