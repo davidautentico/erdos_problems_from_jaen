@@ -39,3 +39,5 @@ Both programs count 7,496,707,398 supports at the stated precision. The final C+
 A separate GPT-6 agent reviewed the argument and code adversarially.
 
 See also [Sparsity of individual members and unrestricted square conditions](cycles.md), an independent partial result for arbitrary support size.
+
+[Removing primes and counting completions](descent.md) gives a power saving for every fixed bound on the number of primes on one side.

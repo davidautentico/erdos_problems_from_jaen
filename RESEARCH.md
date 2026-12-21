@@ -31,3 +31,15 @@ A escala 10^14 se visitaron 7 496 707 398 soportes, exactamente el total de Pyth
 ### Bloqueo y próximo paso
 
 La convergencia permite incluso infinitos miembros muy separados. El conteo por clases deja el término 1 por cada núcleo cuando el intervalo es más corto que el módulo. Además el argumento de separación admite excepciones con partes pequeñas grandes. Para abordar la existencia hay que excluir también candidatos aislados. Investigar si las divisibilidades simultáneas de ambos numeradores por Δ, junto con que los cocientes sean primos mayores que los factores respectivos de a,b, imponen un descenso a un núcleo menor. No hay tal descenso demostrado.
+
+## Tercera investigación · Descenso y extensiones
+
+[Demostración](descent.md) y [pruebas locales](test_descent.py). El [artículo de Bonfioli](https://github.com/ElVec1o/erdos307/blob/main/paper/erdos307.tex) ya contiene las fórmulas del paso anterior (thm:frame), la factorización (prop:divisor) y el cierre con un primo (prop:oneprime). La búsqueda bibliográfica no localizó una resolución completa. La idea de contar usando divisores en un intervalo tiene antecedentes en el estudio de [números de Giuga](https://math.dartmouth.edu/~carlp/giugafinal.pdf).
+
+Al escribir A=ap y c=D(a), el determinante G(b)=ab−cD(b) en divisores b de B pasa de a a a². Retirar un primo no conserva el cierre. La positividad no implica monotonía, como demuestra el ejemplo de descent.md. Tampoco basta contar las factorizaciones al quitar dos primos, porque para cada a podrían quedar demasiados b. Se descartó una primera estimación con exponente 2/5 por este motivo.
+
+En cambio, para cada divisor d de B se obtiene una clase única de p módulo d² si existe una extensión. Dos extensiones del mismo a satisfacen mcd(B₁,B₂)² | p₁−p₂. Aplicando la congruencia en ambas orientaciones con intervalos asimétricos se demuestra que para k fijo hay O_k(X^(1−1/(4k)) (1+log X)^2) pares hasta X con un lado de a lo sumo k primos. También mejora el resultado sin restricción de cardinalidad. Revisión adversarial independiente superada. El experimento local dio 257 clases únicas y 331 casos incompatibles en 588 ensayos con divisores compuestos. No son soluciones de la ecuación completa.
+
+### Bloqueo y próximo paso
+
+La obstrucción persiste incluso si queda un único p en cada clase. Para un candidato aislado las congruencias para varios divisores de B son compatibles por construcción. El siguiente paso es estudiar qué se puede demostrar usando simultáneamente G(B)=a² y G(b)>0 en todos los divisores, en particular si la sucesión de valores sobre los prefijos de primos ordenados admite un descenso que conserve el cierre. El contraejemplo sin cierre no zanja esta cuestión.
