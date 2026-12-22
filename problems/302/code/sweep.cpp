@@ -16,12 +16,19 @@ Z weight(int v,int a,int b){
 }
 const int X=63000000,M=17800000;
 
+#include "joint_rank.hpp"
+
 int main(int argc,char**argv){
 #ifdef NDEBUG
     return 2;
 #endif
     ios::sync_with_stdio(false);cin.tie(nullptr);
-    if(argc!=3 && argc!=5)return 1;
+    if(argc!=3 && argc!=5 && argc!=6)return 1;
+    JointRank single,joint;
+    if(argc==6){
+        single.load(argv[5],false);
+        joint.load(argv[5],true);
+    }
     ifstream add(argv[1]);
     ofstream samples(argv[2],ios::binary);
     int ap=0,ah=0,av=0;
@@ -45,7 +52,7 @@ int main(int argc,char**argv){
     vector<uint16_t> jump;
     ifstream events;
     vector<int> exact(1782);
-    if(argc==5){
+    if(argc>=5){
         events.open(argv[3]);
         ifstream file(argv[4]);
         jump.assign(X+1,65535);
@@ -69,7 +76,7 @@ int main(int argc,char**argv){
         int l,v;
         while(cin>>l>>r>>v&&l)fill(extra.begin()+l,extra.begin()+r,v);
         vector<int> changes;
-        if(argc==5){
+        if(argc>=5){
             int stage,count;
             events>>stage>>count;
             assert(events && q==stage);
@@ -92,7 +99,7 @@ int main(int argc,char**argv){
                     a=max(a,av);
                     if(!(add>>ap>>ah>>av))ap=0;
                 }
-                if(argc==5){
+                if(argc>=5){
                     while(abs(changes[pos])==i)gain+=changes[pos++]>0?1:-1;
                     assert(gain>=0);
                     a=max({a,up[i]+z+gain,base[i-1]+(jump[i]<=q)});
@@ -120,7 +127,12 @@ int main(int argc,char**argv){
         total+=weight(prev,at,X+1);
         for(int i=1;i<=X;i+=max(1,min(1024,i/1024)))
             samples.write(reinterpret_cast<char*>(&base[i]),4);
-        cout<<q<<" ";show(total);cout<<endl;
+        cout<<q<<" ";show(total);
+        if(argc==6){
+            single.step(q,base);
+            joint.step(q,base);
+        }
+        cout<<endl;
         swap(base,up);
     }
     assert(cin && q==0 && !ap && samples);
