@@ -699,3 +699,12 @@ the current assignment. Search for a minimal incompatible family
 of such inclusions even when each one alone is feasible. A proof
 would need to control these joint conflicts across different
 lower levels or exhibit an assignment satisfying them all.
+
+## 2026-12-22 · Dilation submission
+
+The [proof, experiments and notes at dcfecd5](https://github.com/davidautentico/erdos_problems_from_jaen/tree/dcfecd50d4be66b640be0e6b8dd0843fe20cae5c/problems/287)
+matched the public files byte for byte. After the hourly limit cleared,
+Erdős Problem a Day acknowledged partial submission `mq5wph` signed
+David Rosa. The submission disclosed AI development and review,
+described the average bound and the missing-prime obstruction, and
+included the two unsuccessful small trials. Email review is pending.

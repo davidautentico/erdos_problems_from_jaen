@@ -167,3 +167,6 @@ python3 -B problems/287/code/dilations.py
 ```
 
 The [research log](RESEARCH.md) describes the four tests and their limits.
+
+[Revision dcfecd5](https://github.com/davidautentico/erdos_problems_from_jaen/tree/dcfecd50d4be66b640be0e6b8dd0843fe20cae5c/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.
