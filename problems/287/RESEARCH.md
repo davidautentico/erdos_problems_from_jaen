@@ -969,3 +969,143 @@ acknowledged partial submission `ushd5s` signed David Rosa. It
 described the conditional exact reduction, the sharp modular
 threshold, the finite tests and the missing uniform estimate.
 AI development and review were disclosed. Email review is pending.
+
+## 2026-12-22 · Sparse graphs and changing the high assignment
+
+[Proof](proofs/sparse-repair.md) · [Checker](code/sparse_repair.py)
+
+### What can now be repaired
+
+Use $L=\log M$, $u=\log L$, $F=L^a$, $V=M/F$ and $U=M/F^{12}$.
+The baseline is a compatible assignment on the nondivisors of
+$D=\operatorname{lcm}(1,\ldots,\lfloor V\rfloor)$ in
+$[\lceil M/3\rceil,M]$. Each high row consists of multiples of
+one prime's first power above $V$. At $q=p^f\in(U,V]$, set
+$J=M/q$. A candidate is an interior $qj$ with $p\nmid j$ and
+$P^+(j)>L$. It is clear if both neighbours are present, possible
+if some allowed assignment keeps them both. The set $S$ of
+deficient levels has fewer than $2J/\sqrt u$ clear candidates per
+level in the baseline.
+
+Suppose every deficient level has at least $\delta J$ possible
+candidates for fixed $\delta>0$. Use independent blocks of at
+most $B$ high rows or [local changes](proofs/sparse-repair.md#local-changes-in-large-components)
+to at most $r$ rows with balls of radius $2r-1$ of size at most
+$B$. In the local version count only candidates repairable by
+such changes. For sufficiently large $M$ we get the following
+ranges, each sufficient for exact lifting on the translated grid.
+
+| Number of deficient levels | Bound on $B$ | Additional conditions |
+|---|---|---|
+| $L^C$ | $u^b$ | Fixed $C>0$, $0\le b<1/2$ |
+| $\exp(L^\tau)$ | $L^{(a-1)/10}$ | Some $\tau(a,\delta)>0$ |
+| $M^{1/2-\varepsilon}$ | $L$ | $a$ sufficiently large in terms of $\delta,\varepsilon$ |
+| Unrestricted | $L$ | Modular families of Section 6, $a$ sufficiently large in terms of $\delta$ |
+
+The first result reaches the proposed target of $2J/\sqrt u$ at
+every deficient level while preserving $J/\sqrt u$ elsewhere. The
+others guarantee enough Fourier energy for all corrections.
+The last result allows arbitrary prescribed values of $D$ times
+each row sum modulo one, with all compatible choices allowed
+subject to fixed inclusions. This also covers nonintegral grid
+translates. With all prescriptions zero and a feasible baseline,
+the conclusion includes one. A feasible baseline with those zero
+values is itself eventually excluded under
+[Peng's estimates](https://hexagonmath.org/pdf/2612.00039v1).
+
+### Proof development and failed approaches
+
+* The [older walk](proofs/repairs.md) needed many return edges
+  and a special large prime in the cofactor. For constant row
+  capacity a return can erase the recorded prime. Instead use
+  signed prime factors from both cofactors of $qj\pm1=Qh$.
+  For almost all required contacts their product exceeds $2F$,
+  so containment of label sets would force identical hits. An
+  [Erdős–Rado sunflower](https://mathworld.wolfram.com/SunflowerLemma.html)
+  supplies a private label, with the short induction included
+  in Section 3.
+* At greater walk lengths the signed-label proof runs out of
+  return choices. Split each row by a divisor of the small part
+  of $h$, cancel it on the return, and stop according to the
+  actual product of the cofactor bounds. The endpoint fixes
+  the remaining large primes on both steps up to a height just
+  below $\sqrt M$.
+* Sampling choices independently per block pays twice when a
+  candidate needs two blocks. Activate whole repairs, suppress
+  conflicts and apply a [read-k tail bound](https://arxiv.org/abs/1205.1478)
+  level by level. The proof includes the Hölder argument.
+* For modular rows there is a separate way around the size
+  barrier. Add sites to obtain an inclusion-maximal baseline.
+  Too many omitted cofactors with two medium prime divisors
+  in one stratum would contain a nonempty collection with
+  zero modular contribution by the [small-phase argument](proofs/parity.md#2-a-sharp-density-threshold-for-modular-reciprocal-sums),
+  adapted to prime powers. Only missing neighbours need initiate
+  a change. All requested neighbours still require protection.
+* Without any assumption of independent repairs, peel off high
+  strata with enough unblocked sites and correct them simultaneously.
+  If completion fails, a walk starting at a remaining deficient
+  level reaches at least $F^{2-\varepsilon}$ distinct high rows
+  with omissions at cofactor heights at least $L^2$, for $a$
+  sufficiently large in terms of $\varepsilon$. This is a new
+  sufficient condition for grid completion when fewer rows are
+  affected. It allows arbitrarily many shorter strata.
+* A naive count of one large prime per neighbour in that walk
+  gives representations with potentially unbounded multiplicity.
+  Instead take $l$ primes on each side with product just below
+  the square root of the current cofactor height. A bounded
+  $(2l+1)$st moment on each side turns the representation lower
+  bound into a positive proportion of distinct indices.
+
+### Finite checks and review
+
+Run `python3 -B problems/287/code/sparse_repair.py`. The finite
+test uses $\sqrt M<q\le V$, taking $V$ directly. It compares
+the [row solver](code/rows.py) against exhaustive products of
+row solutions checked using rational arithmetic.
+
+* At 570 all 48 high rows for $V=285$ are singletons and force
+  all seven contacts to fail.
+* At 111 pinning 39 blocks 77 in the selected rows of 13 and 19.
+  Changing both rows frees it from one of the pinned baselines.
+* At 42259 the two neighbours of 38033 are individually possible
+  in the selected rows of 2113 and 2377, but keeping both violates
+  the clause at 19016 and 19017. Each of the other eight contacts
+  can be freed separately. At most five can be freed together.
+* At 10697 the four qualifying contacts with the row of 563
+  can all be freed together. An initial expectation of a conflict
+  here was disproved by enumeration.
+
+A separate Codex subagent independently enumerated the four
+examples and checked the pin counts and minimum changes. It
+reviewed the sparse allocation, stopping rule, activation,
+modular maximality, local witnesses, prime-power lift and the
+moment and path counts adversarially. I specified the small
+prime threshold used in the short walks, distinguished selected
+subsystems from the full high tests, and made the absence of
+extra fixed inclusions explicit for the propagation results.
+No mathematical objections remain in this AI review. Priority
+and external validation are open.
+
+### Mathematical blocker and next step
+
+The modular proof removes the bound on $|S|$, but cannot give
+a positive fraction of possible repairs at a specified deficient
+level. A single pinned solution or separate tests of two neighbours
+cannot supply that premise. The propagated obstruction is much
+smaller than the pool of high rows. Following a link to a new
+stratum only guarantees a cofactor height exceeding $H^\theta$
+for fixed $\theta<1/2$. Iteration can descend to short strata
+where the residue coverage argument ceases to apply. We have
+neither constructed a compatible assignment passing all high
+tests nor excluded it uniformly in the finite interval left by
+Peng. **Problem #287 remains open.**
+
+Next, test whether the strata left by the removal procedure in
+Section 7 can be reduced further using the actual residue needed
+at each stratum. Start with the short strata whose unblocked
+cofactors fail to cover every residue. Enumerate the sets of
+inclusions compatible with each required residue and propagate
+them through the remaining clauses. Look for an invariant on
+the resulting connected components that forces either a
+contradiction or a simultaneous repair. Check against exhaustive
+products before treating any per-row test as a global one.
