@@ -234,3 +234,115 @@ the reviewer. At $M=272$ and $p=17$, the cofactor sets
 $\{6,8,16\}$ and $\{8,10,15,16\}$ both sum reciprocally to $17/48$.
 Each therefore contributes $1/48$ after scaling by $1/17$ and keeps
 the endpoint. A useful switch would need a nonzero difference.
+
+## 2026-12-22 · Multi-site switches
+
+[Grid proof](proofs/switches.md) · [Prescribed omissions](proofs/pruning.md) ·
+[Finite construction](code/switches.py)
+
+### From a row switch to a real interval
+
+The preceding 17-row identity changes the sum by zero. A useful
+nonzero change comes from deleting $pj,pk$ with $j+k=p$.
+The total removed is $1/(jk)$, which can adjust a lower prime
+without disturbing integrality at $p$. I used primes just above
+$\sqrt M$, where a switched site uniquely identifies its prime.
+The pairs are disjoint, and the two parities are separated in space
+to avoid consecutive omissions.
+
+Descending corrections alone stall when the lcm of the remaining
+prime powers drops below the first denominator. I reversed the
+construction. Begin with a consecutive interval of subset sums
+in integer units after clearing an initial modulus of size
+$M$ times a power of $\log M$. Each new prime digit costs some
+width for the required residues. Extra sites replenish that width.
+At the end, many even sites provide a fixed positive interval of
+attainable weights. This gives a grid of spacing $1/D$ with
+$\log D\sim10^{-6} M^{2/3}$. Its translation depends on the
+starting set.
+
+The full family includes even sites next to primes $s$ for which
+the only multiples through $M$ are $s,2s$. These primes must be
+omitted in an exact representation. The grid proof counts
+$\gg M/\log M$ blocked neighbours. Simply insisting that the same
+switches remain legal cannot give exact equality.
+
+### Changing the family
+
+The [extension](proofs/pruning.md) rebuilds the reserves while
+avoiding neighbours of prescribed omissions with a prime factor
+above $M/K$, where $K=(\log\log M)^A$ for any fixed $A>0$.
+Auxiliary congruences protect both neighbours of the early sites.
+For later sites and for the final enlargement there is enough
+slack to discard blocked sites. Endpoints and the absence of two
+consecutive prescribed omissions are necessary. The theorem does
+not assert that omitting all multiples of all these primes is feasible.
+
+### Exact computations
+
+Run `python3 -B problems/287/code/switches.py` from the repository root.
+The finite script starts with $\operatorname{lcm}(1,\ldots,18)$
+and uses the displayed cutoffs for attempted refinements. It keeps
+a consecutive run by bitset subset sums, adds attainable residue
+classes, and reconstructs the adjacent grid points bracketing one.
+It checks both sets independently with Python fractions. The table
+rounds the signed errors for display.
+
+| Maximum | Prime row | Cutoff | Grid denominator bits | Above one | Below one |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10000 | 101 | 65 | 90 | +7.448e-28 | −1.011e-28 |
+| 16600 | 131 | 100 | 136 | +7.307e-42 | −7.036e-42 |
+| 50000 | 227 | 500 | 567 | +1.500e-171 | −2.305e-171 |
+
+At 50000 the upper witness uses nine pairs and contains 30304
+denominators. The lower uses ten pairs and contains 30311.
+An initial cutoff of 500 at 10000 and 16600 spent too much of
+the available interval on residues. Reducing the cutoff restored
+bracketing. The computations test the grid mechanism and omission
+of primes above $M/2$. They do not test arbitrary prescribed masks
+or prove the asymptotic bounds.
+
+### Review and references
+
+An independent Codex subagent checked the proofs, including all
+four ranges of levels, the width induction, the auxiliary congruences
+and the surviving primes. The reviewer spotted that an enlargement
+could delete the left endpoint when $3\nmid M$. I excluded it and
+the boundary site next to the upper prime omissions. The reviewer
+also reconstructed all six examples using integer lcms and checked
+the exact spacing. No substantive objection remains in the reviewed
+scope. Priority and external validation are pending.
+
+* [Bombieri–Vinogradov, Kedlaya's notes](https://kskedlaya.org/18.785/bombieri.pdf)
+  supplies the averaged prime count used for the paired switches.
+  The proof also uses Siegel–Walfisz, Brun–Titchmarsh, Mertens'
+  estimate and the prime number theorem.
+* [Restricted sums in prime fields](https://www.sciencedirect.com/science/article/pii/S0195669813000991)
+  gives the Dias da Silva–Hamidoune bound.
+* [Small values of signed harmonic sums](https://arxiv.org/abs/2605.04694)
+  and [Dense Egyptian Fractions](https://arxiv.org/abs/math/9804045)
+  are related approximation and representation work. The proposed
+  contribution here is the lattice of gap-constrained sums with
+  protected prime rows. Neither new proof uses Peng's estimates.
+
+### Blocker and next step
+
+Every prime in $(M/(2K),M/K]$ survives in the reduced denominator
+of every sum on the grid built by the extension. The starting set
+contains all its multiples. A nonempty reciprocal subsum among the
+at most $2K$ cofactors cannot cancel modulo this prime by the
+factorial bound. The available switches cannot change that residue.
+The surviving primes alone contribute at least
+$(1/2+o(1))M/K$ to the log denominator. This proves an obstruction
+to exact equality throughout this construction even with
+exponentially fine real precision.
+
+Increasing the constant exponent $A$ merely moves this interval.
+For a different strategy, investigate all mandatory omissions at
+once. Start with primes above $2M/\log M$, using the lcm rather
+than the factorial bound to exclude their multiples, and test for
+adjacency directly. If adjacency fails to give a contradiction,
+the next issue is whether the smaller prime rows can be assigned
+jointly without exhausting the available neighbours. The current
+construction gives no such assignment. The finite gap in #287
+and the other possible starting denominators remain unresolved.

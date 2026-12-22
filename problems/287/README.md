@@ -66,3 +66,27 @@ and remaining obstacle.
 [Revision 6a2c6c0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/6a2c6c008877bbf4d84810daf5349983e1d201c9/problems/287)
 was submitted separately as a partial result on 22 December 2026.
 Review is pending.
+
+## Multi-site switches and exponential approximation
+
+The [switch proof](proofs/switches.md) constructs, for every sufficiently
+large composite maximum $M$, sets starting at $\lceil M/3\rceil$ with
+successive gaps at most two and reciprocal sums strictly on either side
+of one, each within $\exp(-cM^{2/3})$ for an absolute $c>0$.
+Deleting $pj$ and $pk$ together when $j+k=p$ changes the sum by
+$1/(jk)$ while preserving cancellation at the prime $p$.
+
+The [extension](proofs/pruning.md) accommodates prescribed omissions
+with very large prime factors. It identifies an interval of primes
+that still divide every reduced denominator in that construction.
+The proof gives a limitation of this method. **Problem #287 remains open.**
+
+Run the [finite experiments](code/switches.py) from the repository root.
+
+```sh
+python3 -B problems/287/code/switches.py
+```
+
+All six reconstructed sums are checked with exact rational arithmetic.
+The parameters for these finite tests differ from those in the
+asymptotic proofs. See the [research log](RESEARCH.md) for the results.
