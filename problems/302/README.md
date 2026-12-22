@@ -10,6 +10,22 @@ $$
 $$
 In particular, is $f(N)=(1/2+o(1))N$? Cambie disproved this using the odd integers up to $N/4$ and all integers above $N/2$. The [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/302.lean) asks for the limiting value.
 
+## External review record · 22 December 2026
+
+Erdős Problem a Day used an AI referee. The verdict badges below describe the extent of those checks. The heading “A verified partial result” is the requested submission category. The site gives no human peer-review certification.
+
+| Note and verdict | Checked | Still unchecked by the site |
+| --- | --- | --- |
+| [Rate · UNVERIFIED](https://erdosproblemaday.com/submission/kh2gmh) | Elementary setup, finite code | Weighted scale sum, second sieve, constants |
+| [Components · UNVERIFIED](https://erdosproblemaday.com/submission/42ts33) | Examples and small weights | All three analytic arguments |
+| [Local decisions · UNVERIFIED](https://erdosproblemaday.com/submission/e6exv3) | Small insertions and coefficients | Error, positivity and parity obstruction |
+| [Separators · UNVERIFIED](https://erdosproblemaday.com/submission/5zybhb) | Small exact instances | Two-hit sieve, separator and runtime |
+| [Prime paths · PARTIAL](https://erdosproblemaday.com/submission/k3awka) | New computation reproduced | Imported ledgers, exact support and other overlaps |
+| [Lower construction · UNVERIFIED](https://erdosproblemaday.com/submission/z4ez3c) | Setup and examples | Martingales and sieve, superseded internally by the next note |
+| [Middle entries · UNVERIFIED](https://erdosproblemaday.com/submission/3mgybz) | Divisor parametrization and examples | Barrier, sieve and constants |
+
+**Correction to the numerical context.** The earlier comparisons missed [Koch's upper bound](https://doi.org/10.5281/zenodo.24447987) of 0.830311602828140 and stronger lower bounds including [Sokolenko](https://doi.org/10.5281/zenodo.25160008) and [Koch v2.0](https://doi.org/10.5281/zenodo.25133152), which reports a limiting density above 0.625481675466. Thus our prime-path, lower and middle notes do not set numerical records. Koch v2.0 also describes a qualitative two-hit removal and bounded-block argument around Theorem 5. No priority claim is made for that strategy. Further refinements with additional assumptions appear in the [Bitmatico reviews](https://erdosproblemaday.com/submission/qa6exv) and [follow-up](https://erdosproblemaday.com/submission/ggaaqh). The external computations have not all been independently replayed here.
+
 ## Status and results
 
 **Partial result.** The [first note](proofs/rate.md) proposes the following estimate for $N\ge2$.
@@ -108,3 +124,13 @@ python3 problems/302/code/middle.py
 ```
 
 The program checks numerical margins with rational arithmetic and compares two exact enumerations of conflicts. It reports the number of additions, triples, distinct middle entries, middles spanning multiple scales, pairs within and across scales, and retained size.
+
+## Odd additions and local stability
+
+The [eighth note](proofs/odd.md) studies the restricted maximum among subsets of the odds and upper half. Forbidding all odd entries in any fixed subinterval of (1/4,1/2) of relative length λ costs at least exp(−37) λ^(5/4) N for all sufficiently large N. Near-optima must also omit a positive proportion of even entries in every fixed upper subinterval. This does not establish a new numerical density record.
+
+```sh
+python3 problems/302/code/odd.py
+```
+
+The finite experiment uses just the interval (N/4,N/3] for additions. It prints candidate counts, conflicting candidates, triples, size without upper deletions, upper deletions and final size.

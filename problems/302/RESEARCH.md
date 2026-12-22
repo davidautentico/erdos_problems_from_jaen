@@ -170,3 +170,19 @@ A separate GPT-6 reviewer checked the probability argument, sieve hypotheses, li
 ### Seventh submission
 
 Erdős Problem a Day acknowledged the [middle-denominator note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/607eb43a83bf40daa0a261fee9c6e2f9d666db5b/problems/302/proofs/middle.md) as partial submission `3mgybz`, signed David Rosa with AI assistance disclosed. External evaluation pending.
+
+## 22 December 2026 · External review corrections
+
+The [verdict table](README.md#external-review-record--22-december-2026) supersedes the pending statuses in the original receipts. Six notes received UNVERIFIED. The prime-path computation received PARTIAL subject to the earlier certificate. The defect submission dad5kd belongs to 307 and is recorded there. No review supplies a full proof check. Two details of the external summaries need care. In components.py the last three fields are isolated vertices, vertices in components of size at most ten, and largest component size. In local.md the operation inserts a triple, not a vertex.
+
+Our previous numerical comparisons omitted stronger preprints. [Koch v2.0](https://doi.org/10.5281/zenodo.25133152) already uses both odd strips and prime-factor filters, and describes qualitative two-hit removal. [Sokolenko](https://doi.org/10.5281/zenodo.25160008) also develops the odd construction. The prime-path improvement relative to Khanukov v0.3.0 remains weaker than [Koch's published preprint bound](https://doi.org/10.5281/zenodo.24447987). These results and further conditional refinements are recorded in the overview. The best known constants were not independently certified here.
+
+## 22 December 2026 · Odd additions and necessary upper omissions
+
+[odd.py](code/odd.py) groups conflicts by smallest entry, then removes upper endpoints that each release at least three single-conflict candidates. At N = 1000000, 7706 of 41667 candidates initially conflict. The construction retains 658961 without upper omissions and 659042 after 37 omissions. All four finite examples beat 51/80. Almost every odd entry in the open strip has a close divisor pair as N grows, so the no-swap gains cannot be extrapolated.
+
+The [local gain note](proofs/odd.md) treats every fixed missing interval. Exposing the largest prime in a close pair bounds the number of possible ratio windows, while a Poisson prefix condition suppresses overlaps. The weighted sieve controls late conflicts. This yields a quantitative improvement for the restricted problem when filling any fixed gap and forces upper omissions throughout near-optimal restricted sets. It does not establish an unrestricted limiting density above 51/80.
+
+An independent GPT-6 reviewer checked the estimates, the use of lower.md, the close-divisor reference and the finite experiment. I clarified the choice of s near one, the finite prime list and the batch implementation. There were no outstanding mathematical objections. This is an automated internal review only.
+
+The main obstacle is estimating the absolute density of the restricted optimum. Next, partition the strip into bins and measure the number of single-conflict candidates released per upper deletion after applying the prefix filter. A useful lower bound would have to control the shared removal cost across bins uniformly in N. The favorable finite ratios alone are insufficient.

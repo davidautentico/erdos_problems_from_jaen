@@ -124,3 +124,7 @@ Dos rondas de revisión adversarial por un segundo agente GPT-6 concluyeron sin 
 ### Bloqueo y próximo paso
 
 El mcm grande obliga a que varias congruencias simultáneas impliquen la igualdad, pero no obliga a que alguna falle. No se ha excluido t=0. Estudiar si se puede forzar un desacuerdo en un divisor pequeño de c_p mediante la distribución de las clases de los primos del lado B. Para ℓ primo divisor de c_p, la prueba necesaria se reduce a s(B)≡p mod ℓ cuando ℓ no divide B. Si ℓ divide B la prueba falla automáticamente por coprimalidad. Si se parte de D(A)=B, este último caso ya está descartado por mcd(c_p,D(A))=1. Evitar confundir esta consecuencia automática con una obstrucción nueva.
+
+## 22 December 2026 · External review of the defect note
+
+[Erdős Problem a Day marked dad5kd UNVERIFIED](https://erdosproblemaday.com/submission/dad5kd). Its AI referee read the base construction and the congruence and ran the finite examples. The weighted linear sieve with its error terms and the convergence argument for the sum of inverse square roots were not independently checked. The verdict identifies no counterexample. Before claiming novelty, compare the near-return arguments in Ye and Tao with the two results separately.
