@@ -935,3 +935,14 @@ class. Try rejecting partially assigned first classes whenever the
 mixed constraints already force more than three hits in the other
 one. The current 90-bit list stops at two hits and is incomplete for
 that question.
+
+## 2026-12-22 · Joint coloring submission
+
+All 13 changed files and 11 supporting files in
+[revision 842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186)
+matched their public GitHub copies byte for byte. At 20:33 UTC
+Erdős Problem a Day returned HTTP 200 and confirmed that
+[3qa62p](https://erdosproblemaday.com/submission/3qa62p) was queued
+as a partial result on #1186 under David Rosa with AI assistance
+disclosed. External assessment and priority remain open. The
+obstruction and the two next experiments above remain current.

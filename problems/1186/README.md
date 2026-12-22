@@ -240,6 +240,14 @@ reconstruction with SciPy.
 
 ## Submissions and review
 
+The [185-term minimum and joint constraints](proofs/joint.md) at
+[revision 842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186)
+were queued as a partial contribution on 22 December 2026 under
+[3qa62p](https://erdosproblemaday.com/submission/3qa62p).
+Two internal AI reviews are documented in the [research log](RESEARCH.md).
+The receipt confirms delivery. External assessment is pending.
+The link becomes active if the site publishes a verdict.
+
 The site queued the [singleton classification and minima through 184](proofs/rare.md)
 at [revision 4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186)
 as a partial result on 22 December 2026 under
