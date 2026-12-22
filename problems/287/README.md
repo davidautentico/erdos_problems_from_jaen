@@ -34,3 +34,8 @@ for the probability margin, enumerate possible independent eight-sets
 up to rotation, verify a toy fourth moment and test a finite variant of
 the tradeoff on 518,732 sets. These checks do not verify the analytic
 estimates. See the [log](RESEARCH.md) for the precise scope.
+
+## Submission
+
+[Revision d99c9fd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d99c9fdd107eba2b83c7e0e07a92a4e8a4e4acf5/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.

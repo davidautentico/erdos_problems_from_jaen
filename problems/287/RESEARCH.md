@@ -88,3 +88,12 @@ threshold many certificates. Next, try to prove a uniform block
 criterion by testing simultaneous modular constraints on the selected
 multiples of smaller primes, allowing cancellation for each prime
 separately but requiring the choices to agree at shared multiples.
+
+## 2026-12-22 · Submission
+
+Published the [proof and checks at d99c9fd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d99c9fdd107eba2b83c7e0e07a92a4e8a4e4acf5/problems/287).
+The public proof matched the local file byte for byte.
+[Erdős Problem a Day](https://erdosproblemaday.com/problem/287) acknowledged
+receipt `3xf8tz` as a partial result submitted by David Rosa. Email review
+is pending. The submission disclosed AI authorship of the argument and
+checks, AI review and the dependence on Peng's estimates.
