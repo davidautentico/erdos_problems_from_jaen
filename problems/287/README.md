@@ -147,3 +147,23 @@ python3 -B problems/287/code/row_sweep.py
 
 [Revision 9165635](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9165635e8c7fefa70f0f6bc66913c3f20f9ba4eb/problems/287)
 was submitted as a partial result on 22 December 2026. Review is pending.
+
+## Varying protecting primes and dilations
+
+The [new grid theorem](proofs/dilations.md) allows arbitrary compatible
+choices on all sites that do not divide the lcm $D$ through
+$V=M/\log^a M$, for any fixed $a>1$. With first denominator
+$\lceil M/3\rceil$, the attainable sums near one contain a translated
+grid of step $1/D_*$ with $D_*\mid D$ and $\log D_*\sim V$.
+The theorem bounds the loss in log modulus and shows that failure
+to reach one after passing the high tests requires a positive
+fraction of the possible neighbours at one lower level to be blocked.
+Even one missing prime can matter. **The full question is unresolved.**
+
+Run the [local experiments](code/dilations.py) with Python 3.10+.
+
+```sh
+python3 -B problems/287/code/dilations.py
+```
+
+The [research log](RESEARCH.md) describes the four tests and their limits.

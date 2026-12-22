@@ -591,3 +591,111 @@ receipt `3m5wn5` as a partial result signed David Rosa. The submission
 included the negative full-system sweep and disclosed AI development,
 collaboration and review. The site confirmed the entry is queued for
 email review.
+
+## 2026-12-22 · Varying the protecting primes and dilation
+
+[Proof](proofs/dilations.md) · [Local checker](code/dilations.py)
+
+### What changed
+
+For a fixed $a>1$ take $L=\log M$, $F=L^a$, $V=M/F$,
+$U=M/F^{12}$ and $D$ the lcm through $V$. Fix the first denominator
+at $\lceil M/3\rceil$. Prescribe arbitrary bits on the nondivisors
+of $D$ in the interval, retaining endpoints and avoiding adjacent
+holes. Put all the divisors in initially and call the sum $s_0$.
+There is one $D_*\mid D$ working simultaneously for every such
+assignment. The attainable sums include
+$(s_0+D_*^{-1}\mathbb Z)\cap[0.99,1.01]$, with
+$$
+\log(D/D_*)\ll_a M\exp(-c_a L/\log L).
+$$
+Thus the log modulus has advanced from the earlier scale $U$ to
+$(1+o(1))V$. This assertion about arbitrary assignments does not
+assume the high modular tests pass.
+
+At $a=12b$, $b>1$, put $K=L^b$. If the high tests pass but exact
+lifting fails, the previous obstruction of order $K^6$ becomes at
+least $\delta_a J$ distinct blocking rows at a single power
+$q\in(U,V]$, $J=M/q\ge K^{12}$. There are at most $2J$ neighbours
+to count. After the long rows have been reconstructed these
+blockers all belong to the previous exceptional set. The obstruction
+also identifies a prime where the denominator of $s_0$ needs
+a missing digit.
+
+### Method and failed shortcuts
+
+* Merely varying the old primes and dilation repeats the same sites.
+  A product of the number of rectangles and the number of rows
+  would count these repetitions. We instead vary the common column
+  class modulo the product of the protecting primes, packing prime
+  columns into groups. Unique protecting factors on both sides
+  recover the ordered pair of protecting primes. The remaining
+  large prime factors of a cofactor allow only boundedly many
+  choices for the dilation and column. The one-hit calculation
+  now works across all rectangles at a level because $q>2F$.
+* The resulting positive fraction permits counting exceptional
+  levels with a growing number of simultaneous divisibility tests.
+  Enumerating all the small cofactors separately would give too
+  many cases. Every relevant neighbour with a large prime factor
+  avoids the entire intermediate prime interval used by the sieve.
+  Proper powers are counted separately.
+* The width calculation uses the [mandatory-omissions proof](proofs/mandatory.md)
+  and its [prime-power extension](proofs/rows.md). For the Fourier
+  argument compare [Chen, Lemma 7.1](https://hexagonmath.org/pdf/2611.01291v1).
+  The sieve input is [Theorem 0.1 in the 2015 arithmetic large sieve
+  notes](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/arithmetic%20large%20sieve%20intro.pdf).
+  Its ambient dimension remains one. The number of excluded classes
+  per prime grows. [Peng's preprint](https://hexagonmath.org/pdf/2612.00039v1)
+  gives the separate eventual obstruction.
+
+### Finite experiments and review
+
+Run `python3 -B problems/287/code/dilations.py`. These toy models
+use $F=120$, $M=qJ$, protectors 5, 7, 11, prime dilations 3, 13,
+19, 23 and two prime columns per packet. Each run tests 168
+rectangles. The first two coverage columns count rectangles whose
+first quarter supplies every residue, before and after removing
+rows touching any high site. The last column also requires at least
+twice as many surviving sites in the remaining quarters combined.
+
+| $q$ | $J$ | Site uses | Distinct sites | Max uses per site | High rows hit | Before | After | With extras |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 289 | 270000000 | 484 | 411 | 4 | 199 | 2 | 1 | 0 |
+| 289 | 2700000000 | 5192 | 4501 | 4 | 1804 | 71 | 34 | 25 |
+| 257 | 270000000 | 566 | 486 | 3 | 200 | 0 | 0 | 0 |
+| 257 | 2700000000 | 5446 | 4740 | 3 | 1883 | 38 | 18 | 13 |
+
+In the smaller trials no rectangle passed both tests. Increasing
+$J$ by a factor of ten gave examples for both a prime and a square.
+The local tests do not verify the grid induction. In particular
+the toy column primes exceed $q$. The checker compares two exact
+subset-sum algorithms and tests high-row classification against
+explicit enumeration at three smaller scales.
+
+A separate Codex subagent reviewed the exponents, packet count,
+multiplicity, growing sieve parameter, initial width and final
+grid. It independently reconstructed all four finite trials with
+CRT, cofactor enumeration, trial division and residue sets. It
+confirmed the use of a weak inequality in the extra-site test.
+No objection remains in this AI review. Priority and independent
+human verification are open.
+
+### Blocker and next step
+
+The new estimate makes the missing log modulus smaller than
+$M/\log^N M$ for every fixed $N$. It does not exclude even one
+missing prime at which $s_0$ has a nonzero residue. The sieve in
+Section 3 averages over $q$. At fixed $q$ its primes exceed the
+entire range of $j$, so the same argument gives no useful uniform
+bound. Moreover, a failure of a particular grid need not preclude
+other choices. There is still no uniform contradiction for the high
+tests throughout the unresolved finite range.
+
+Next, test whether an obstructed level can be repaired by changing
+the high assignment at its contacts. Add the required neighbouring
+inclusions to the exact row solver, distinguishing sites that are
+forced absent in every solution from ones that are absent only in
+the current assignment. Search for a minimal incompatible family
+of such inclusions even when each one alone is feasible. A proof
+would need to control these joint conflicts across different
+lower levels or exhibit an assignment satisfying them all.
