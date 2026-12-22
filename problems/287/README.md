@@ -39,6 +39,16 @@ Write $D(x)$ for the lcm through $x$. Given a rational target $z$ with $D(M)z$ i
 
 At $M=9715$, moving the worst of three levels makes both other clearance scores worse. The four selected rows still have 37,944 joint solutions. Two other primes force consecutive omissions.
 
+### When does the high congruence give an exact sum?
+
+The [single-progression argument](proofs/progressions.md) gives a necessary and sufficient test for sufficiently large $M$ in the interior of the mass range. Let $S$ be the sum of all reciprocals from $m$ to $M$, and fix $\delta>0$. Assume $\delta M\le m\le0.37M$ and $S/2+\delta\le z\le S-\delta$. An allowed set attains $z$ exactly if and only if some allowed set has sum $\sigma$ with
+$$
+ D(M^{11/20})(\sigma-z)\in\mathbb Z.
+$$
+The two sets may differ. The [short-row version](proofs/progressions.md#9-keeping-the-short-rows-and-approaching-the-endpoint-sums) preserves prescribed choices and measures the margins from their actual minimum and maximum sums.
+
+For $m=\lceil M/3\rceil$ this applies to $z=1$. The argument supplies no passing assignment at one and no numerical threshold closing the finite gap.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -60,6 +70,7 @@ python3 -B problems/287/code/mandatory.py
 python3 -B problems/287/code/sparse_repair.py
 python3 -B problems/287/code/residue_components.py
 python3 -B problems/287/code/cutoffs.py
+python3 -B problems/287/code/progressions.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -67,6 +78,8 @@ The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt
 The [residue checker](code/residue_components.py) tests 70,830 target vectors and 417 rational comparisons. It verifies the 13-row contradiction and the exact joint feasibility counts.
 
 The [cutoff checker](code/cutoffs.py) tests all 24 orders on the four selected rows and compares a pruned tree with 3,342 direct rational path tests.
+
+The [progression checker](code/progressions.py) verifies the exponent arithmetic, three centred moments, a small example at $M=8$ and joint divisor counts on 80,980 indices.
 
 ### Earlier experiments
 
@@ -104,4 +117,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with [the limitation of the cutoff count](proofs/cutoffs.md#8-what-would-be-needed-for-equality). A global bound on omitted sites still allows enough of them to block a single level. The [research log](RESEARCH.md) describes the next local counting problem.
+Start with [the high congruence](proofs/progressions.md#1-statement). The [research log](RESEARCH.md) describes the remaining question about the shortest rows and the possible influence of longer ones.

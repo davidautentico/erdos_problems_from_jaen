@@ -1392,3 +1392,124 @@ the transfer rule, path and node bounds, sharpness for certificates
 covering every refinement, the four-row example and the limits of
 the modular test. AI development and adversarial review were
 disclosed. External review is pending.
+
+## 2026-12-22 · Blocking a single progression
+
+[Proof](proofs/progressions.md) · [Checker](code/progressions.py)
+
+### Result
+
+Let $D(x)$ be the lcm through $x$, $S$ the sum of reciprocals
+over $[m,M]$, and $B=D(M^{11/20})$. For sufficiently large $M$
+and $2\le m\le M/2$, the existence of an allowed sum $\sigma$
+with $B(\sigma-z)$ integral implies that the same test can be
+passed at $D(\sqrt M)$ for every target in $z+B^{-1}\mathbb Z$.
+The assignment may change.
+
+For fixed $\delta>0$ with $\delta M\le m\le0.37M$ the same
+hypothesis gives **exact equality** at every target of that coset
+in $[S/2+\delta,S-\delta]$. This includes the target one for
+$m/M$ in any fixed compact subinterval of $(e^{-2},e^{-1})$
+when $\delta$ is chosen small enough. Section 9 preserves
+prescribed bits with a prime-power part above $M/(\log M)^{1200a}$
+for fixed $a\ge1$. Given a passing assignment with those bits,
+it covers the coset between their unconstrained minimum and
+maximum allowed sums with margins $(\log M)^{-5a}$ at both ends.
+These conclusions require no estimate of the number of conflicting
+components in the tested rows.
+
+### How the concentration obstacle changed
+
+The previous target was to force large products on **both**
+neighbours of a single progression. The direct remainder estimate
+fails once the product of the two moduli exceeds the list length.
+I tried counting the exceptional progressions one step earlier.
+Subtracting the conditional mean in each prime variable kills
+moment terms with a vertex of degree one. A spanning forest then
+bounds the contributions from shared primes. Applying the large
+sieve to a power of this separately centred count yields (1).
+The conditional means of the original count need a lower bound,
+which follows by counting pairs of small prime divisors and
+subtracting three times the triple count.
+
+The fourth moment alone led to a cutoff just below $M^{0.52}$.
+Using the sixth and eighth moments as well gives the exponent
+$11/20$. The table in Section 4 bounds the number of previously
+frozen strata of height at least $M^{0.2249}$ by
+$M^{0.4491+o(1)}$. That is too few to block the lists of order
+at least $M^{0.45}/(\log M)^4$ in the final single progression.
+The proof of this step uses a divisor per sign with combined
+modulus of order $M^{0.4498}$, within the length available.
+
+To reach equality the gap between small and polynomial powers
+also needed closing. A single fixed dilation can have all its
+neighbours in a small exceptional set. Instead, (3) bounds the
+exceptional tail by a large negative power of the height. This
+pays for all the neighbours of a nested sequence of dilations.
+The low grid can grow while divisors of the original dilation
+are used at successive stages. For the polynomial range, extra
+prime divisors of the cofactor ensure that all its prime-power
+parts are small enough. The isolated flags and interval enlargement
+then supply the required total mass.
+
+### Checks and references
+
+Run `python3 -B problems/287/code/progressions.py`. The finite
+checks are separate from the asymptotic proof.
+
+* The original two-sided exponent $19/25$ gave 12,727 joint
+  hits among 80,980 indices at the seven scales in Section 10.
+  No uniform estimate at this exponent is claimed.
+* The independent-coordinate calculation matches direct centring
+  over period 1155 for moments four, six and eight. The exponent
+  table is checked using rational arithmetic.
+* At $M=8$, $m=2$, $z=119/120$, the weaker test passes with
+  $2,3,5,6,8$. None of the 13 allowed paths passes the stronger
+  test. This rules out simply removing the large-$M$ condition.
+* [The cutoff proof](proofs/cutoffs.md) supplies the rich cofactor
+  and divisor estimates. For the spacing inequality compare
+  [Montgomery and Vaughan, The large sieve](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf).
+  Section 3 gives its own elementary argument with logarithmic loss.
+* [Rudnick, Theorem 0.1](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/arithmetic%20large%20sieve%20intro.pdf)
+  is used for the last prime of the dilation and the short-row
+  variant. The [initial lists and rectangles](proofs/mandatory.md),
+  [restricted sums](proofs/switches.md#1-extending-an-interval-on-a-lattice)
+  and [flag bounds](proofs/parity.md#4-simultaneous-selection-without-adjacent-deletions)
+  enter the exact construction.
+* [Peng's finite reduction](https://hexagonmath.org/pdf/2612.00039v1)
+  gives a separate eventual exclusion. No part of it is used
+  for the lifting theorem.
+
+### Adversarial review
+
+Two Codex subagents reviewed the proof, with a fresh blind review
+of the full lifting argument. The first reviewer suggested the
+higher-moment improvement and independently reproduced the finite
+counts. Both flagged an ambiguous reference to the uncentred count
+in the conditional-mean bound. The proof now names that function
+explicitly. The revised exponent arithmetic and the extension
+preserving short bits were checked. No objections remain in these
+AI reviews. External verification and priority are open.
+
+### Mathematical blocker and next step
+
+The new count controls the spread of conflicts to long lists.
+It cannot start the construction without a solution of the high
+equations. At target one the shortest prime rows may force a
+pair of consecutive omissions or a joint obstruction even when
+separate row tests pass. No proof forces this on every necessary
+span between the finite certificate and the eventual bound.
+There is no effective overlap of ranges here. **#287 remains open.**
+
+Next, test whether the high congruence can be reduced to the
+short rows plus a set of longer rows independent of the chosen
+short assignment. First treat every short site as a possible
+blocking hole. For a longer stratum count the sites whose
+neighbours escape these contacts, then repeat when a new row is
+retained. Track any row that must be kept only because of the
+last round of contacts. Section 9 bounds the initial exceptional
+set. The difficulty with further rounds is that the proof of (3)
+uses sparsity of actual holes, which need not hold for the union
+of positions omitted in different solutions. Look for an incidence
+bound on that union, or a family forcing it to be large. This
+would isolate what must be excluded in a finite certificate.
