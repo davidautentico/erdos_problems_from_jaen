@@ -31,6 +31,12 @@ Run `python3 problems/142/code/union_check.py` from the repository root. The pro
 
 The [direct proof](proofs/counting-addendum.md) uses the decision tree to replace the external container theorem in the earlier argument. The [counting note](proofs/counting.md) relates $r_k(n)$ to the logarithm of the number of progression-free sets for each fixed $k\ge3$ outside an exceptional set of logarithmic density zero. The [research log](RESEARCH.md) explains the remaining obstacles.
 
+### How large would two entropy drops have to be?
+
+The [blocking and entropy argument](proofs/blocking-entropy.md) reaches the endpoint $n/\ln n$ in the comparison below. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
+
+Run `python3 problems/142/code/blocking_entropy.py` to test (2)–(3) for $k=3,4$ through length 13. The program tests two reveal orders, every binary partition through length 9 and the two orientations of the strip partitions through 13. It exponentiates the entropy inequalities to compare integer products exactly. Only the displayed decimal summaries use floating point. Run `python3 problems/142/code/packing_check.py` to enumerate triples on the two interval packings through $l=100$.
+
 ### Lower bounds for the overlap probability
 
 Write $H(n)=\log_2 F_k(n)$ and let $D$ be the intersection size of two independent uniform progression-free sets. The [fixed logarithmic comparison](proofs/grid-threshold.md) shows that $\Pr(D\ge H(n)/4)\ge2^{-o(H(n))}$ and $H(n)\sim r_k(n)$ along a sequence if either of the following holds for some fixed $\eta>0$.
