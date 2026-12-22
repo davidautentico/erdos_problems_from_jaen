@@ -1,6 +1,6 @@
 # Erdős problems from Jaén
 
-Each directory follows the numbering of the [Erdős Problems catalogue](https://www.erdosproblems.com/) and contains the problem statement, research log, proofs and experiments. Write new material in English.
+Each directory follows the numbering of the [Erdős Problems catalogue](https://www.erdosproblems.com/) and contains the problem statement, research log, proofs and experiments.
 
 ## Index
 
