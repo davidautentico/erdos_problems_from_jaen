@@ -436,3 +436,5 @@ million at this point. Scoring within the new cover accounts for
 at least 1.851731601 per million over the expanded control. Old
 discounts from isolated removable vertices are a low priority
 unless the eligibility criterion changes substantially.
+
+Erdős Problem a Day acknowledged partial submission `k2xfn9` covering the [budget theorem, exchanges and 727 limitation](https://github.com/davidautentico/erdos_problems_from_jaen/blob/1fbb24eaca8cfee6567ae4e9b96d6a3d7a21a4f2/problems/302/proofs/rotation.md), signed David Rosa with AI assistance disclosed. External review pending.
