@@ -135,6 +135,23 @@ Run `python3 problems/142/code/run_moments.py` for the cut likelihood identities
 
 Run `python3 problems/142/code/extension_cubes.py` with Python 3.10 or later. For $k=3,4,5$ through length 15 it checks the greedy map, reconstruction for each outside set, and availability after clearing a neighborhood. The columns count free sets, maximum size, unique extensions, outside groups, collisions within groups, trace tests, neighborhood trials and empty neighborhoods. Trace tests and independent maximal-extension counts run only through length 10. Run `python3 problems/142/code/tilted_maximum.py` for rational bounds on the $D=64$ induced example.
 
+The [triple histograms](code/small_maxima.txt) list $n,F_3(n)$ and the counts with $\Phi=0,1,\ldots,\max(0,n-2)$ in that order. From the repository root, run the following without disabling assertions.
+
+```sh
+cd problems/142/code
+clang++ -O3 -std=c++17 small_maxima.cpp -o /tmp/ep142maxima
+/tmp/ep142maxima 50 > /tmp/ep142maxima.txt
+diff small_maxima.txt /tmp/ep142maxima.txt
+python3 check_small_maxima.py < small_maxima.txt
+clang++ -O3 -std=c++17 check_maxima50.cpp -o /tmp/ep142check50
+/tmp/ep142check50 > /tmp/ep142check50.txt
+tail -1 small_maxima.txt | diff - /tmp/ep142check50.txt
+```
+
+The first enumeration tracks the available sites as it adds increasing sites and counts each set on every prefix containing it. Once $n-2d$ is at most the current maximum, later steps cannot improve it. The second enumeration adds decreasing sites and recomputes blocked sites directly from pairs. The Python checker compares totals with [the earlier counts](code/counts3.txt), recomputes every bin through length 15 and prints bounds on $C_t$ for $t=0,1,2$.
+
+Only inclusion-maximal supports need testing. Every trace on a smaller support extends by zeros. Group the free sets by trace on each maximal support. A group of size one forces its sole member. After including all forced members, deduplicate the groups still needing representatives. A disjoint collection gives a lower bound on further representatives. Greedily choosing a member of the largest number of remaining groups gives an upper bound. At length 15 the two bounds agree for $C_0=862$ and $C_1=1291$. For $C_2$ they give $1648\le C_2\le1667$.
+
 ### Blocking entropy and fixed steps
 
 Run `python3 problems/142/code/blocking_entropy.py` to test (2)–(3) for $k=3,4$ through length 13. The program tests two reveal orders, every binary partition through length 9 and the two orientations of the strip partitions through 13. It exponentiates the entropy inequalities to compare integer products exactly. Only the displayed decimal summaries use floating point. Run `python3 problems/142/code/packing_check.py` to enumerate triples on the two interval packings through $l=100$.
