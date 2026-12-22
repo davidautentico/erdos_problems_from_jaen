@@ -9,6 +9,7 @@ Each directory follows the numbering of the [Erdős Problems catalogue](https://
 | [307 · Products of sums of reciprocals of primes](problems/307/README.md) | [Log](problems/307/RESEARCH.md) |
 | [302 · Sums of two unit fractions](problems/302/README.md) | [Log](problems/302/RESEARCH.md) |
 | [142 · Sets without arithmetic progressions](problems/142/README.md) | [Log](problems/142/RESEARCH.md) |
+| [287 · Denominator gaps in Egyptian fractions](problems/287/README.md) | [Log](problems/287/RESEARCH.md) |
 
 ## Resume an investigation
 
