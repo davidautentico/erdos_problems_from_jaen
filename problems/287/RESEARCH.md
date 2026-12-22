@@ -1524,3 +1524,135 @@ covered the high congruence, exact lifting with mass margins,
 preservation of prescribed short rows, moment estimates and finite
 checks. It stated the remaining gap and disclosed AI development
 and review. External review is pending.
+
+## 2026-12-22 · Assignment-independent rows
+
+[Proof](proofs/closure.md) · [Checker](code/closure.py)
+
+### Result
+
+For the high test at $B=D(M^{11/20})$, there is now a single
+choice of rows for every possible assignment and even every
+rational target with denominator dividing $D(M)$. Take all proper
+powers and short prime rows of height $H_p=M/p<(\log M)^a$ for
+any fixed $a>1$. The sum of heights of additional prime rows is
+$O_a(M\exp(-c_a\sqrt{\log M}))$. Every assignment on the retained
+rows satisfying their equations, mutual clauses and endpoints
+extends to the whole congruence. A single set and reserves work
+for all $2\le m\le M/2$. For exact sums the earlier lifting
+theorem has its own mass and preservation conditions.
+
+The shorter version in Section 7 uses the entropy threshold
+$b=\min\{n:s(n)\ge\log M\}$ of the row proof. It keeps prime
+rows of height below $Cb$ and exceptional sites of total count
+$o(M/\log^N M)$ for every fixed $N$. After further elimination
+at the zero target only $O(M/\log^2 M)$ binary clauses require
+joint decisions. The search can still be exponential in this
+quantity.
+
+### How the union of possible omissions was controlled
+
+Counting omissions in a maximal solution does not control their
+union over different assignments. Instead I treated every site
+of a retained row as a potential blocker. Once a row enters,
+all of its contacts count in future rounds, regardless of which
+bits will eventually be set.
+
+The decisive count uses the internal adjacencies of the union
+of very long retained rows. Each site blocked by a row already
+there charges the edge to its earlier neighbour. An edge can
+pay only once. Failure of the residue test requires almost
+every site of a very long row to be blocked. On the other hand,
+many sites must lack an outgoing edge because their successor
+has a prime factor between $M^{0.46}$ and $M^{0.49}$. The
+Fourier frequencies for those primes have enough spacing to
+prove this outside an exceptional set of small total height.
+The short-contact sieve handles contacts with rows of height
+below $\exp(\sqrt{\log M})$. This pays for all later rounds,
+including rows missed by the first check.
+
+To shorten the cutoff further, I counted tuples of contacts
+inside one deletion-resistant block in each row. This controls
+the number of **sites** carried by exceptional rows even when
+their lengths vary. For the residual adjacency count, keeping
+the local factors in the two-linear-form sieve and summing them
+over cofactor pairs removes a loss in powers of $\log\log M$.
+
+### Finite checks
+
+Run `python3 -B problems/287/code/closure.py` from the repository root.
+
+* At $M=782$ the selected three prime rows at zero need two
+  rounds. The first pair passes together, the last row passes
+  alone, and their union fails.
+* At $M=297$ two rows each cover every residue on their own,
+  but 36 of the 1147 coupled targets fail. Both rows are
+  needed for universal extension. Zero passes on this pair.
+* At $M=2170$ a feasible zero-target subsystem has two
+  incomparable minimal choices above the seed. Their intersection
+  is insufficient. This disproves the fixed-target analogue of
+  the least-set theorem.
+* At $M=26195$ with $m=8732$ the full high test has 2320
+  initial rows for the example cutoff $H_p<6$ plus proper powers.
+  The subsequent batches have sizes 454, 55, 17, 10 and 1.
+  Each addition has a witness using only nonendpoint blockers.
+  The remaining rows 271 and 311 have isolated reserves. This
+  certifies minimality for arbitrary targets at this span.
+* The checker also compares 64 two-row projections with direct
+  enumeration for 12,908 extensions. The computations are
+  separate from the asymptotic estimates.
+
+### References
+
+* [Actual row equations](proofs/residue-components.md#2-passing-the-actual-residue-down-a-row)
+  and [the exact lifting theorem](proofs/progressions.md#1-statement)
+  specify the high test and its relation to the original question.
+* [The small-phase lemma](proofs/parity.md#2-a-sharp-density-threshold-for-modular-reciprocal-sums)
+  and [the rich cofactor estimate](proofs/cutoffs.md#very-long-lists)
+  are used in Section 3. Section 7 uses the interval estimate in
+  [the prime-row proof](proofs/rows.md#2-a-deletion-resistant-interval-of-cofactors).
+* [Rudnick, Theorem 0.1](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/arithmetic%20large%20sieve%20intro.pdf)
+  gives the arithmetic large sieve in Sections 4, 7 and 8.
+  The short spacing proof in Section 5 uses the elementary
+  geometric sum estimate.
+* [Peng's preprint](https://hexagonmath.org/pdf/2612.00039v1)
+  gives a separate eventual exclusion. The reduction and
+  complexity estimates do not depend on it.
+
+### Adversarial review
+
+Two Codex subagents checked the argument in separate readings.
+One independently checked the large-sieve constants and the
+fixed-zero example with rational arithmetic. The other checked
+the incidence and entropy estimates, reproduced the five batches
+with the opposite tie-break on blockers and verified the other
+finite examples. I made the endpoint restriction for singleton
+witnesses explicit, extended the block argument to $m\le M/2$
+by increasing its dilation constant, and included the deterministic
+orientation procedure. The revisions were rechecked. No objections
+remain in these AI reviews. Priority and external review are open.
+
+### Mathematical blocker and next step
+
+The extension theorem resolves the proposed assignment-independent
+reduction. Its least-set argument uses freedom to change targets
+outside a minimal conflict. The $M=2170$ example shows exactly
+why it cannot be applied unchanged at zero. The $M=297$ pair
+also shows that a mandatory universal row need not cause any
+contradiction at zero. The bounds still allow many simultaneous
+requests in the transition band. I cannot prove that the zero
+system always contains an inconsistent component in the range
+between the finite checks and the eventual exclusion. **#287
+remains open.**
+
+Next, after the forced inclusions at zero, compute for each
+remaining row the inclusion-minimal sets of incident sites that
+cannot all be included together. A gap edge requires choosing
+at least one endpoint, so these forbidden sets give an exact
+Boolean formula on the orientations. Singleton and pair sets
+give a two-literal satisfiability test. Determine whether larger
+minimal forbidden sets are essential for infeasibility in actual
+zero-target systems, starting with the 13-row certificate. Try
+to bound the number of clauses that require branching on three
+or more such requests, or construct a minimal zero obstruction
+where the pair test passes and identify its arithmetic cause.

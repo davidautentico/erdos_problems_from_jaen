@@ -49,6 +49,12 @@ The two sets may differ. The [short-row version](proofs/progressions.md#9-keepin
 
 For $m=\lceil M/3\rceil$ this applies to $z=1$. The argument supplies no passing assignment at one and no numerical threshold closing the finite gap.
 
+### Which rows must be tested together?
+
+The [fixed-row reduction](proofs/closure.md) selects rows before reading any inclusion bits or target residues. For fixed $a>1$, keep all proper-power rows and prime rows with $M/p<(\log M)^a$. The extra prime rows needed contain at most $O_a(M\exp(-c_a\sqrt{\log M}))$ sites. Every passing assignment on the retained rows extends unchanged to the high congruence, uniformly for $2\le m\le M/2$.
+
+For target one, a further reduction leaves at most $O(M/\log^2 M)$ binary clauses alongside independent row tests. The [finite examples](proofs/closure.md#10-finite-tests) include five successive rounds of indispensable additions and a feasible subsystem where fixing all targets to zero destroys the existence of a least retained set. The bounds still allow an exponential search.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -71,6 +77,7 @@ python3 -B problems/287/code/sparse_repair.py
 python3 -B problems/287/code/residue_components.py
 python3 -B problems/287/code/cutoffs.py
 python3 -B problems/287/code/progressions.py
+python3 -B problems/287/code/closure.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -80,6 +87,8 @@ The [residue checker](code/residue_components.py) tests 70,830 target vectors an
 The [cutoff checker](code/cutoffs.py) tests all 24 orders on the four selected rows and compares a pruned tree with 3,342 direct rational path tests.
 
 The [progression checker](code/progressions.py) verifies the exponent arithmetic, three centred moments, a small example at $M=8$ and joint divisor counts on 80,980 indices.
+
+The [closure checker](code/closure.py) verifies the four examples, including the 537 rows added after the initial selection at $M=26195$, and checks 12,908 extensions.
 
 ### Earlier experiments
 
@@ -118,4 +127,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with [the high congruence](proofs/progressions.md#1-statement). The [research log](RESEARCH.md) describes the remaining question about the shortest rows and the possible influence of longer ones.
+Start with [the fixed-row reduction](proofs/closure.md#11-what-remains). The [research log](RESEARCH.md) describes the remaining question about simultaneous requests at the zero target.
