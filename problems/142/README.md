@@ -163,3 +163,7 @@ python3 check_tail.py < tail_covers.txt
 ```
 
 The arguments are the first and last n, inclusive, between 1 and 28. Each line starts with n and the least integer at least $H/4$. For ordered pairs with at least that many common sites the remaining entries are triples giving the number of individually excluded sites, the minimum additional deletions and the count of such pairs. The checker uses the overlap table and independently tries every deletion set through 12.
+
+### A connected obstruction
+
+The [connected induced example](proofs/connected-example.md) shows that the square-root dependence on the intersection loss is optimal in order even for connected induced progression hypergraphs of size comparable to the maximum free size in the ambient interval. One vertex has high degree. Run `python3 problems/142/code/connected.py` from the repository root to enumerate the induced progressions and compare the product formulas against exhaustive enumeration on examples of up to 19 sites.
