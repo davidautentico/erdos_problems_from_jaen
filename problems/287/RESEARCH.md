@@ -1260,3 +1260,124 @@ described the exact residue test, the 13-prime example and its
 limitations, the weighted theorem and the missing uniform bounds.
 AI development and adversarial review were disclosed. External
 review is pending.
+
+## 2026-12-22 · Moving prime-power cutoffs
+
+[Proof](proofs/cutoffs.md) · [Checker](code/cutoffs.py)
+
+### What changed
+
+I followed the previous proposal to lower $E$ by a prime and
+recompute the required residue. At $q=p^{v_p(E)}$ the deleted
+cofactors must supply $(E/q)^{-1}E(\sigma-z)$ modulo $p$.
+Every new assignment projects uniquely to an old one. A fixed
+nonnegative weighting off the transferred levels therefore has
+nonincreasing optimum for either clearance score. With transferred
+weight $w<1$, the normalized remainder for ordinary clearance has
+new optimum at most the old one divided by $1-w$.
+
+The one-hit argument limits direct losses from new holes.
+It fails to control loss from the elimination of good parents.
+At $M=9715$, $m=3239$, testing only 607 leaves four choices.
+The worst weighting among 883, 331 and 467 is uniquely concentrated
+on 883. Testing 883 forces 9712 present. That eliminates the
+best configurations for both 331 and 467 without a direct edge
+from 883 to either one. The new optimum of the minimum-weight
+game improves, even though both individual maxima decrease.
+All four row equations together still pass in 37,944 ways.
+The separate pair 6637, 6638 shows why this is only an example
+about the selected subsystem.
+
+### Switching from scores to counting actual holes
+
+At a fixed final cutoff $D(\sqrt M)\mid B\mid D(M)$, project
+an inclusion-maximal solution of the final congruence. In a
+stratum $d=p^i$ its omitted cofactors have no nonempty zero
+reciprocal sum modulo $d/p^{v_p(B)}$. Testing only modulo $p$
+for this pruning step could discard necessary carries. A
+Fourier and divisor count bounds omissions by
+$M^{o(1)}(M/d)^{2/3}$ without an upper restriction on the
+height other than $M/d<\sqrt M$.
+
+Branch on a deficient stratum and all its as yet untested higher
+powers, freezing previously decided bits along a path. Stop
+when disjoint lists cover all remaining digits. Failures are
+counted too. For $m\le M/2$, the total height tested at heights
+at least $X$ on any path is at most $M^{1+o(1)}X^{-1/3}$.
+For fixed $\epsilon>0$ the refined procedure pays only
+$O_\epsilon(M\exp(-c_\epsilon\sqrt{\log M}))$ at heights
+above $(\log M)^{1+\epsilon}$. The proof uses two scales for
+the primes dividing cofactors and sieves the remaining contacts
+on the actual interval for the candidate prime power. Sieving
+over the whole range through $M$ would lose the height factor.
+
+Counting shorter strata gives a sharp leading bound of
+$(1+o(1))(M-m)\log\log M/\log M$ tested sites. Sharpness
+requires a leaf guaranteeing **all** refinements at
+$B=D(\sqrt M)$. At target one almost all the possible cost
+comes from rows with only the all-omitted pattern. The number
+of nodes is at most $2^{o(M\log\log M/\log M)}$ for that
+target. The asymptotic statements concern the modular search.
+They do not supply a practical bound for the outstanding finite range.
+
+### Checks and references
+
+Run `python3 -B problems/287/code/cutoffs.py` from the repository
+root. The program counts the four-row solutions by the assignments
+on the three clause pairs and tries all 24 orders. It compares
+a finite variant of the tree to gap paths for $5\le M\le15$
+with every allowed starting point and the target samples described
+in Section 9. There were 3342 comparisons, 1539 positive outcomes,
+35257 digit checks, 581 discarded choices with a zero subsum and
+14 early acceptances with levels still untested. This is a finite
+check of the logic, separate from the asymptotic estimates.
+
+* The [actual residue test](proofs/residue-components.md) defines
+  the two scores and explains why higher strata affect later carries.
+* The [mixed-parity estimate](proofs/parity.md#2-a-sharp-density-threshold-for-modular-reciprocal-sums)
+  treats short lists. For the larger scales the argument extends
+  [the rich cofactor count](proofs/sparse-repair.md#how-many-rich-sites-can-be-missing).
+* [Rudnick's arithmetic large sieve, Theorem 0.1](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/arithmetic%20large%20sieve%20intro.pdf)
+  gives the intermediate-height estimate by the tuple method in
+  [the dilation proof](proofs/dilations.md#3-counting-the-levels-that-may-fail).
+* [Peng's preprint](https://hexagonmath.org/pdf/2612.00039v1)
+  handles sufficiently large maxima separately. Its threshold
+  is not used in the cutoff theorem.
+
+### Adversarial review
+
+A separate Codex subagent independently enumerated the row
+solutions and reproduced the small comparisons using exact
+fractions. I corrected a misleading label for the unconditional
+contact counts, added the assertion guard and stated the
+$m\le M/2$ hypothesis explicitly in the short-height bound.
+The reviewer rechecked the two-scale sieve estimate, sharpness
+and node bound. No objections remain in this AI review.
+External verification and priority are open.
+
+### Mathematical blocker and next step
+
+The estimates bound total cost over all levels, yet cannot rule
+out concentration on the neighbours of a single necessary level.
+Even the stronger count (5) permits many more than $\sqrt M$
+sites. The tree can pass the last cutoff protected by the earlier
+low grid, and even a surviving modular solution at $D(\sqrt M)$
+does not by itself give equality. Worsening an obstructing
+weighting does not force the tree to reject. **#287 remains open.**
+
+Next, test whether the large-height obstruction can be concentrated
+in a single progression. For a selected $d$ with $H=M/d$ near
+$\sqrt M$, try to force a positive fraction of $H/2<j<3H/4$,
+$p\nmid j$, for which both $dj-1$ and $dj+1$ have a product of
+distinct exponent-one prime factors below $\sqrt M$ exceeding
+$H^\kappa$ on each side, with $\kappa>3/4$. Any blocking stratum
+then has height above $H^\kappa$. Each such stratum meets at most
+one site per sign, since both powers exceed $\sqrt M$. By (2)
+their count is at most $M^{1+o(1)}H^{-4\kappa/3}$, which would
+be $o(H)$ for $H=M^{1/2-o(1)}$. This would rule out selection
+there. The direct two-progression count in Section 6 stops at
+$\kappa<1/2$ because the product of the moduli must be smaller
+than the list length. Measure the two neighbour divisor products
+jointly, and try averaging the remainder terms over factorisations
+of the moduli. Even success in this band would leave the shorter
+levels and the gap between the finite and eventual bounds.

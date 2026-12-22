@@ -33,6 +33,12 @@ The [residue test](proofs/residue-components.md) passes carries between powers o
 
 The [weighted lifting theorem](proofs/residue-components.md#5-leaving-the-shorter-strata-to-the-exact-test) combines different assignments that do well against different weightings of the lower levels. It requires a bound on how many candidates a component touches. Neither this bound nor the required weighted scores are known uniformly.
 
+### How far do changes of cutoff spread?
+
+Write $D(x)$ for the lcm through $x$. Given a rational target $z$ with $D(M)z$ integral, the [cutoff procedure](proofs/cutoffs.md) decides whether some allowed sum differs from $z$ by a multiple of $1/B$, where $D(\sqrt M)\mid B\mid D(M)$. It tests prime powers when too few sites remain clear for a guaranteed correction. For $m\le M/2$ each path tests at most $(1+o(1))(M-m)\log\log M/\log M$ sites. This leading constant is sharp for certificates covering every remaining residue at the square-root cutoff. The bound leaves open whether every span fails for target one at the square-root cutoff.
+
+At $M=9715$, moving the worst of three levels makes both other clearance scores worse. The four selected rows still have 37,944 joint solutions. Two other primes force consecutive omissions.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -53,11 +59,14 @@ Run these checks from the repository root with Python 3.10 or later.
 python3 -B problems/287/code/mandatory.py
 python3 -B problems/287/code/sparse_repair.py
 python3 -B problems/287/code/residue_components.py
+python3 -B problems/287/code/cutoffs.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
 
 The [residue checker](code/residue_components.py) tests 70,830 target vectors and 417 rational comparisons. It verifies the 13-row contradiction and the exact joint feasibility counts.
+
+The [cutoff checker](code/cutoffs.py) tests all 24 orders on the four selected rows and compares a pruned tree with 3,342 direct rational path tests.
 
 ### Earlier experiments
 
@@ -94,4 +103,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with the [weighted obstruction](proofs/residue-components.md#7-a-test-of-the-weighting-and-the-remaining-barrier). Test assignments aimed at heavily blocked levels, then check whether the same weighting still prevents repairs after moving one prime-power cutoff. The [research log](RESEARCH.md) describes the next experiment.
+Start with [the limitation of the cutoff count](proofs/cutoffs.md#8-what-would-be-needed-for-equality). A global bound on omitted sites still allows enough of them to block a single level. The [research log](RESEARCH.md) describes the next local counting problem.
