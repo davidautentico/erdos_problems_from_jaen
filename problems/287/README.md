@@ -39,3 +39,26 @@ estimates. See the [log](RESEARCH.md) for the precise scope.
 
 [Revision d99c9fd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d99c9fdd107eba2b83c7e0e07a92a4e8a4e4acf5/problems/287)
 was submitted as a partial result on 22 December 2026. Review is pending.
+
+## Completion of the small-prime tests
+
+The [completion theorem](proofs/completion.md) concerns the interval
+from $\lceil M/3\rceil$ to $M$. For sufficiently large $M$, after
+prescribing sites divisible by powers above $Y=M^{2/3}/100$ of
+primes at most $Y$, separate high-power tests and the endpoint and
+gap constraints suffice to clear **all** those primes from the
+reduced denominator. One can even arrange a sum strictly between
+$1$ and $1+2/M$. This result leaves the larger primes uncontrolled.
+
+The [square-pair note](proofs/squares.md) shows how adjacent high
+powers can prevent completion and bounds how many scales bounded
+multipliers of prime squares can cover. Both proofs are independent
+of Peng's estimates.
+
+```sh
+python3 problems/287/code/complete.py
+python3 problems/287/code/squares.py
+```
+
+See the [research log](RESEARCH.md) for the exact witnesses, review
+and remaining obstacle.

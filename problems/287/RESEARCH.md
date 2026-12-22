@@ -97,3 +97,126 @@ The public proof matched the local file byte for byte.
 receipt `3xf8tz` as a partial result submitted by David Rosa. Email review
 is pending. The submission disclosed AI authorship of the argument and
 checks, AI review and the dependence on Peng's estimates.
+
+## 2026-12-22 · Shared multiples and a completion theorem
+
+[Proof](proofs/completion.md) · [Witness generator](code/complete.py) ·
+[Prime-square obstruction](proofs/squares.md) · [Square checks](code/squares.py)
+
+### Question and result
+
+The proposed simultaneous test first has to reach below the highest
+powers. If $p^a\le M<p^{a+1}$ with $a\ge1$, then $p^{2a}>M$, so
+the highest powers of two distinct primes cannot share any multiple
+through $M$. A lower power can. I tried using the shared sites to
+make the congruences inconsistent.
+
+Instead, on the full interval from $\lceil M/3\rceil$ to $M$, there is
+an exact completion criterion for all primes up to $Y=M^{2/3}/100$
+for sufficiently large $M$. Prescribe all sites divisible by any
+power above $Y$ of a tested prime. Provided omissions respect the
+endpoints and gap condition, the separate high divisibility tests
+are necessary and sufficient for simultaneous denominator cancellation.
+Even a sum in $(1,1+2/M)$ can be imposed. The result is independent
+of Peng's estimates. It leaves feasibility of the high prescriptions
+open in general. The last part of the proof gives a growing family
+where a feasible prescription exists and common multiples are selected.
+
+The construction uses descending prime powers. Deletions at each
+power are confined to even sites whose remaining tested prime powers
+are smaller. This makes later corrections harmless. A direct count
+of neighbouring prime squares with one rounding error per prime was
+too large near $Y$. Counting by the cofactor for larger squares
+instead gives the uniform bound. The pool of untested primes adjusts
+the real sum after all modular corrections.
+
+### Related work
+
+* [Greg Martin, Dense Egyptian Fractions](https://arxiv.org/abs/math/9804045)
+  gives context for building dense representations by controlling
+  denominators. We claim no priority for descending prime elimination.
+* [Restricted sums in prime fields](https://www.sciencedirect.com/science/article/pii/S0195669813000991)
+  gives the Dias da Silva–Hamidoune bound used for the size of each
+  reserve. [Thue's theorem](https://mathworld.wolfram.com/ThueEquation.html)
+  is used for the cubic family only.
+* The proposed contributions here are the gap-preserving completion
+  with prescribed high sites and the limitation on square pairs.
+  I found no matching statement in the material checked. Novelty has
+  not been independently established.
+
+### Finite experiments
+
+Run the scripts from the repository root with Python 3.10 or later.
+
+```sh
+python3 problems/287/code/complete.py
+python3 problems/287/code/squares.py
+python3 problems/287/code/check.py
+```
+
+The finite search uses chosen cutoffs much larger than the asymptotic
+formula at these sizes. It first tries a greedy high prescription,
+then uses exact subset sums for the reserves. It checks each resulting
+set independently by summing rational numbers. Failure of the greedy
+search does not prove infeasibility.
+
+| Maximum | All primes tested through | Set size | Reduced denominator bits |
+| ---: | ---: | ---: | ---: |
+| 1000 | 40 | 615 | 1225 |
+| 5046 | 80 | 3135 | 6082 |
+| 10000 | 110 | 6252 | 12900 |
+| 10000 | 180 | 6217 | 11937 |
+
+Omitting all high sites failed in initial tests because adjacent
+omissions occurred. At 3000 a genuine obstruction is the pair
+$41^2,2\cdot29^2$. The square note proves the conflict and shows why
+this particular strategy is insufficient. For multipliers through 30
+and right endpoints through $10^8$, the script compares direct
+enumeration with the power recurrence, finding 17 prime pairs at the
+initial index and 8 later. The asymptotic count is proved separately.
+
+### Mathematical blocker and next step
+
+The modular construction leaves primes above $Y$ free. In fact every
+prime in $(M/2,M)$ has just one multiple, so exact integrality would
+force every such prime to be omitted. The construction retains many
+of them, since the final pool contains only about $M/(5\log M)$ of
+roughly $M/(2\log M)$ such primes. Merely shrinking the final real
+error does not fix those residues.
+
+There is also a structural failure of the descending procedure for
+all primes. A single site reserved at level $q$ without disturbing
+any higher prime power must divide $\operatorname{lcm}(1,\ldots,q)$.
+Once this lcm is below $\lceil M/3\rceil$, there are no such sites.
+In particular the level 2 reserve disappears entirely. For this
+interval, if every odd prime has already been cleared and twice the
+sum is 2-integral, the sum is a half-integer. The gap condition gives
+at least half the harmonic mass up to $O(1/M)$ by pairing consecutive
+sites, so it lies strictly between $1/2$ and $3/2$ for large $M$.
+It would already have to be one. Thus attaining those preceding
+conditions would itself solve the exact equality on this interval.
+
+The square-pair count also rules out covering every scale with
+adjacent prime squares with bounded multipliers. It does not rule
+out faster growing multipliers, different high powers or first-power primes.
+The other starting denominators in #287 remain unrestricted by the
+completion theorem. The next concrete test is to fix the compulsory
+omissions above $M/2$ first, then study whether switches of several
+sites preserve every large-prime row while changing a lower residue.
+For a row with exactly one multiple there is no such switch touching
+it. Rows with three or more multiples can already admit equal sums
+of different cofactor subsets, for instance $1/6=1/10+1/15$
+uses three interior multiples when $M=16p$. This identity only
+illustrates the arithmetic of a switch. It does not show that the row
+is feasible and changes no residue.
+
+### Review of the second result
+
+An adversarial Codex reviewer checked the completion proof, its
+unconditional family, and the square recurrence. The reviewer
+independently recomputed the four witnesses by clearing an integer
+lcm, verified the local conflict and counted the 25 square pairs by
+a separate prime sieve. I made the endpoint condition explicit,
+explained why shared odd multiples survive, and included the reviewer's
+refinement using the size of the least positive solution. No mathematical
+objection remains on the stated scope. External review is pending.
