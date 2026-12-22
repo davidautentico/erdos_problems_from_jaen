@@ -1109,3 +1109,14 @@ them through the remaining clauses. Look for an invariant on
 the resulting connected components that forces either a
 contradiction or a simultaneous repair. Check against exhaustive
 products before treating any per-row test as a global one.
+
+## 2026-12-22 · Sparse graph submission
+
+The [proof, checker and notes at 443ffe0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/443ffe0a80501f6af2ca00649e20460d43f05aa6/problems/287)
+matched the public files byte for byte. The sparse repair, parity
+and row checkers passed in the publication worktree. After the
+hourly limit cleared, Erdős Problem a Day acknowledged partial
+submission `wcphz3` signed David Rosa for email review only.
+It described the modular repair theorem, propagation bound,
+finite example and unresolved hypotheses. AI development and
+adversarial review were disclosed. External review is pending.
