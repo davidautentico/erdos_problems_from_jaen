@@ -2,6 +2,8 @@
 
 David Rosa · 22 December 2026 · AI-assisted research with Codex
 
+**Prior work.** [Jordan Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) posted the logarithmic-density-one conclusion for every fixed $k\ge3$ on 27 November 2026. We learned of that preprint after submitting our argument. We make no priority claim for the conclusion.
+
 The [review of dq5mu5](https://erdosproblemaday.com/submission/dq5mu5) left the external container theorem unchecked. Here is a replacement for Sections 1–3 of the [original note](counting.md). It uses the elementary decision tree proved in Sections 1–2 of the [single-progression note](one-progression.md). Neither the external container theorem nor a covering hypergraph is needed.
 
 For fixed $k\ge3$ write $r(n)=r_k(n)$, $d(n)=r(n)/n$ and let $F(n)$ count all progression-free subsets. Put $u=\ln n$, $L=u^{12}$, $A=100k$, $m=\lfloor n/u^A\rfloor$ and $Q=\lfloor u^{40k}\rfloor$.

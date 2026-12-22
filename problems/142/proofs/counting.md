@@ -2,6 +2,8 @@
 
 David Rosa · 21 December 2026 · AI-assisted research with Codex
 
+**Prior work.** [Jordan Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) posted the logarithmic-density-one conclusion for every fixed $k\ge3$ on 27 November 2026. We learned of that preprint after submitting our argument. We make no priority claim for the conclusion.
+
 ### Scope and comparison
 
 Fix $k\ge3$. Let $F(n)$ count all subsets of $[n]=\{1,\ldots,n\}$ without a nonconstant arithmetic progression of length $k$, including the empty set. Let $r(n)=r_k(n)$ denote their maximum size and $d(n)=r(n)/n$. Logs are natural unless a base is indicated. All implicit constants may depend on $k$.

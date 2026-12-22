@@ -49,3 +49,18 @@ The [complete pair table](../code/leaf_pairs.txt) and [isolated-edge table](../c
 After the same simplification, connect two free points when a remaining constraint contains both. The partition polynomial factors over the connected components. For a component with polynomial $R$, the weight of compatible pairs is $R(3)$. Replacing this by $R(1)^2$ drops its union test while retaining both individual restrictions. The [component table](../code/components.txt) does this simultaneously on all components having at most the specified number of vertices. The three-vertex cutoff also covers two or three pair constraints on the same three sites, unlike the isolated-edge test.
 
 At n=48 the conditional losses at thresholds 2, 3 and 4 fall from 3.574, 5.329 and 8.228 bits to 2.348, 5.273 and 8.228 bits when the cutoff is 16. The threshold-2 result varies substantially with n. At n=50 it falls from 3.466 to 0.713 bits. These observations cannot justify extrapolation to growing thresholds or a limit in n.
+
+## Discarding all conditions imposed by pins
+
+There is a different experiment on the same leaves. Take the set $S_T$ of all free coordinates and the polynomial $A_T(t)$ of the progressions wholly inside $S_T$. This includes full progressions which became redundant in the original residual hypergraph. Ignore every condition involving a positive pin, in the individual sets as well as in their union. Repeated masks count once per leaf. The weights on leaves are now proportional to $A_T(1)^2$. The new loss is
+$$
+ \log_2\frac{\sum_T A_T(1)^2}{\sum_T A_T(3)}.
+$$
+This differs from the original common-leaf experiment. It still approximates the unconditional loss to within $o(r)$ for any threshold tending to infinity. Indeed, with $N$ leaves and $b=\max_T b_T$,
+$$
+ F^2/N\le\sum_T A_T(1)^2\le NF^2,\qquad
+ 3^{-b}Z_n(3)\le\sum_T A_T(3)\le NZ_n(3).
+$$
+For the lower bounds use $A_T(t)\ge Z_T(t)$, Cauchy–Schwarz and the identities at the beginning of this note. For the upper bounds every allowed set on $S_T$ is free in the original interval. Apply the tree estimates on $\log_2 N$ and $b$. Thus the connections imposed by pins may be removed even in large components, retaining every full progression on the free sites.
+
+In the [table without pins](../code/free_components.txt), at $n=52$, $L=4$, the loss is 8.2561 bits and ignoring components of up to 24 vertices leaves 7.3198 bits. At $L=3$ the same comparison is 5.9120 versus 3.7314. These fixed thresholds are far from an asymptotic test.

@@ -14,6 +14,13 @@ Run `python3 problems/142/code/check.py` from the repository root with Python 3.
 
 The [union criterion](proofs/union.md) relates the counting question to the probability that two independent uniform progression-free sets have a progression-free union. It also bounds the number of maximum sets. The criterion works at each scale. Establishing its probability estimate for every sufficiently large interval remains open.
 
+The following notes investigate the contribution of large components.
+
+* [Residue cuts](proofs/cuts.md) bound the cost of splitting the tree into smaller components. At fixed precision the bound holds throughout all but $O(\sqrt J)$ of the first $J$ dyadic intervals. This controls the cost of the cut. The remaining components can still have a large total cost.
+* [Overlap](proofs/overlap.md) bounds the probability that a pair has both a large intersection and many points needed to hit the progressions in its union. For $H=\log_2 F$, an intersection of size at least $H/4$ with probability $2^{-o(H)}$ is equivalent to the sharp counting exponent.
+* [Actual union components](proofs/union-components.md) give an exact weighted sum. Section 4 proves that a natural estimate using only cover sizes loses too much on every sufficiently large interval.
+* [Simultaneous switches](proofs/switches.md) give an equivalent test on one sample and a consequence for the numbers of sets with exactly $j$ progressions. A proof that the test succeeds at all lengths is still missing.
+
 Run `python3 problems/142/code/union_check.py` from the repository root. The program checks interpolation and equality on all 7,580 families of inclusion-minimal nonempty forbidden sets on five labelled points. It tests the interval formulas against the saved size counts, including direct pair enumeration through n=11 and a subset transform through n=16. The last two columns give the probabilities of no triple and of at most one disjoint triple in the union. A dash means the latter probability was not computed.
 
 The [direct proof](proofs/counting-addendum.md) uses the decision tree to replace the external container theorem in the earlier argument. The [counting note](proofs/counting.md) relates $r_k(n)$ to the logarithm of the number of progression-free sets for each fixed $k\ge3$ outside an exceptional set of logarithmic density zero. The [research log](RESEARCH.md) explains the remaining obstacles.
@@ -69,7 +76,7 @@ Both [linear](code/samples.txt) and [logarithmic](code/log_samples.txt) tables b
 
 ## Review history and diagonal checks
 
-On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. Both reviews were by AI and concern the earlier revisions.
+On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2) and the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
 
 Run the following from the repository root with assertions enabled.
 
@@ -104,3 +111,43 @@ diff leaf_obstructions.txt /tmp/leaf_obstructions.txt
 In the first table, loss is the negative binary logarithm of the probability of a free union. Pin cost is the log ratio of all compatible pairs to compatible pairs reaching a common leaf. Collision cost is the negative log probability of reaching a common leaf. Conditional loss is the negative log probability of a free union given that event. In the second table, the first two statistics give the probability of any isolated minimal constraint and their mean number under the common-leaf conditioning. The last three give the full conditional loss, the relaxed loss and their difference.
 
 For the connected-component extension, run `python3 components.py 8 12 16 20 24 28 32 36 40 44 48 50` in the same directory. Compare with [components.txt](code/components.txt). The cutoff columns report the conditional loss in bits after ignoring union constraints on components with at most that many vertices. The individual samples remain progression-free.
+
+### Large components and intersections
+
+Run the following from the repository root. Full enumeration is expensive. For a short run use 16 as the maximum in both C++ commands and only sizes 8, 12 and 16 for the leaf calculations. Each Python checker also accepts the corresponding stored table on standard input.
+
+```sh
+cd problems/142/code
+clang++ -O3 -std=c++17 union_components.cpp -o /tmp/ep142uc
+/tmp/ep142uc 31 22 > /tmp/ep142uc31.txt
+diff union_components.txt /tmp/ep142uc31.txt
+python3 check_union_components.py < union_components.txt
+clang++ -O3 -std=c++17 overlap.cpp -o /tmp/ep142overlap
+/tmp/ep142overlap 28 > /tmp/ep142overlap28.txt
+diff overlap.txt /tmp/ep142overlap28.txt
+python3 check_overlap.py < overlap.txt
+python3 free_components.py 8 12 16 20 24 28 32 36 40 44 48 50 52 > /tmp/ep142-free.txt
+diff free_components.txt /tmp/ep142-free.txt
+python3 cuts.py 8 12 16 20 24 28 32 36 40 44 48 50 > /tmp/ep142cuts.txt
+diff cuts.txt /tmp/ep142cuts.txt
+```
+
+* [Union components](code/union_components.txt) count ordered free pairs by the largest nontrivial component of the triples in their union. After n come bins 0 through n, using 0 for no triple. The remaining bins 0 through $\lfloor n/3\rfloor$ count unions with exactly that many triples, all disjoint. The program squares subset counts and uses Möbius inversion. The second argument is the number of low bits for the transform, at most the smaller of n and 23, with at most 15 high bits. Use `/tmp/ep142uc 16 12` for the short run.
+* [Overlap](code/overlap.txt) gives n, r and joint counts for $D=0,\ldots,r$ in increasing order, then $T=0,\ldots,r-D$ within each row. Here D counts common points and T counts the fewest deletions needed in the union. Deleting the points of the first set outside the second proves $T\le r-D$. The program uses a byte per subset and visits every unordered pair including the diagonal, restoring ordered multiplicities. Both checkers use direct enumeration through 11.
+* [Free sites without pins](code/free_components.txt) gives n, L, leaf count, distinct free masks, largest induced independence number, and the log gaps between the unrestricted counts and the largest free-mask counts at 1 and 3. The cutoff columns use the law in the last section of [the leaf note](proofs/leaf-pairs.md).
+* [Parity cuts](code/cuts.txt) give n and L, then the log increase from relaxing the leaves and its upper bound $G_t(2,n)$ for $t=1,3$ in turn. Both increases include the pin weights in [equation (1)](proofs/cuts.md). The remaining columns are means under the original activity-three leaf law. They report the number of removed constraints and the largest **nontrivial** component size before and after the cut, with zero when only isolated sites remain. Isolated sites are included when calculating the polynomials.
+
+### One-set insertions and exclusive covers
+
+```sh
+cd problems/142/code
+clang++ -O3 -std=c++17 switches.cpp -o /tmp/ep142sw
+/tmp/ep142sw 1 46 > /tmp/ep142sw.txt
+diff switches.txt /tmp/ep142sw.txt
+python3 check_switches.py < switches.txt
+python3 exclusive.py
+```
+
+The [switch table](code/switches.txt) lists n, a maximum triple-free set encoded as a bit mask starting at bit zero, then two counts per value of $\sigma$ from zero through r. The first counts all free sets and the second counts subsets of that particular maximum. The checker verifies totals, the optimized thinning bound and both distributions by direct enumeration through 14. For a short run use `/tmp/ep142sw 1 16 | python3 check_switches.py`.
+
+The exclusive-cover script enumerates all 7,580 antichains of nonempty forbidden subsets on five sites. It computes the exclusive cover numbers by branching on an uncovered edge. It tests the two strengthened exponential moment bounds at seven values of the parameter and checks the component size inequality for three small progression hypergraphs. These floating-point comparisons supplement the analytic proof.
