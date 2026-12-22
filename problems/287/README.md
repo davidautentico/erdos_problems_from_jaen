@@ -93,3 +93,27 @@ asymptotic proofs. See the [research log](RESEARCH.md) for the results.
 
 [Revision 1464d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1464d0114fcc4165dc6e775ff979b7288b8d0ec2/problems/287)
 was submitted as a partial result on 22 December 2026. Review is pending.
+
+## Mandatory omissions and simultaneous corrections
+
+The [new theorem and certificate explanation](proofs/mandatory.md)
+treat primes above $2M/\log M$. For sufficiently large $M$, no
+multiple of such a prime can appear if the reciprocal sum is one.
+Adjacent compulsory omissions in the required span prove the gap.
+
+For the interval from $\lceil M/3\rceil$ to $M$, if the prescribed
+large-prime omissions respect adjacency and endpoints, one can retain
+them and approach one on either side within
+$\exp(-M/(2\log^{12} M))$. The proof constructs a grid of attainable
+sums and determines which lower prime residues it can correct
+simultaneously. It also proves that the constructed grid misses one.
+
+The [exact checker](code/mandatory.py) and [216 certificate rows](code/mandatory.txt)
+verify #287 for every maximum through $2^{256}-1$. This independent
+check is below the previously reported finite range.
+
+```sh
+python3 -B problems/287/code/mandatory.py
+```
+
+See the [research log](RESEARCH.md) for verified scope and open cases.

@@ -354,3 +354,108 @@ contains both proofs and the experiment. Public copies matched all
 three local files byte for byte. Erdős Problem a Day acknowledged
 receipt `subdqu` for David Rosa as a partial result. The submission
 disclosed AI development and review. Email review is pending.
+
+## 2026-12-22 · Mandatory omissions
+
+[Proof](proofs/mandatory.md) · [Checker](code/mandatory.py) ·
+[Certificate](code/mandatory.txt)
+
+### Adjacency first
+
+For $j=\lfloor M/p\rfloor$, if $p>L(j)H_j$ then every multiple of
+$p$ must be absent. Here $L(j)$ is the lcm through $j$ and $H_j$
+the harmonic sum. This implies the proposed $2M/\log M$ test for
+large maxima. Two adjacent omissions in $[M/e+1,M]$ settle a
+maximum regardless of the starting denominator.
+
+The exact sweep through 65536 leaves 15 maxima for exhaustive
+checking. They are 3 through 10, 21, 22 and 33 through 37.
+Requiring a conservative rational lower bound on $\log M$ in
+addition to the lcm test gives a last miss of 157. For every
+dyadic block from $2^{16}$ through $2^{256}-1$ the checker
+certifies a pair $2q,2q+1$ using both tests. The first 24 blocks
+use trial division, followed by 216 short order certificates.
+
+Run from the root with Python 3.10+.
+
+```sh
+python3 -B problems/287/code/mandatory.py
+```
+
+The optional `--generate` flag regenerates the certificate before
+checking it. Only the integer checks matter for validity.
+This is a self-contained test of the approach. It does not improve
+on the reported 959-digit finite result cited in the selection log.
+A dyadic certificate cannot practically bridge the number of scales
+to Peng's threshold.
+
+### Joint corrections when the prescribed omissions are separated
+
+The preceding switch construction protected neighbours of sites
+with factors above $M/(\log\log M)^A$. Increasing that fixed exponent
+cannot reach $2M/\log M$. Moreover the old progression argument
+spent too much width when its auxiliary moduli grew like $\log M$.
+
+The [mandatory-omissions proof](proofs/mandatory.md) uses a common
+dilation instead, with a large-sieve bound to protect lists of
+alternative sites. This initializes an interval of subset sums.
+For each remaining prime power use a rectangle of cofactors.
+The rows form an arithmetic progression protecting both neighbours,
+and a Fourier estimate shows that the resulting subset sums cover
+every residue. The lcm of a positive fraction of the rows is too
+large for most Fourier phases to be small. Extra sites preserve
+the interval width through all corrections.
+
+For $K=(\log M)^a$, fixed $a\ge1$, this permits any nonadjacent
+interior omissions supported on multiples of primes above $M/K$.
+The new grid has denominator $D=L(M/K^{12})$ and step
+$\exp(-(1+o(1))M/K^{12})$. It gives a conditional criterion for
+simultaneous cancellation at smaller primes, including their
+higher powers. No assertion is made that the full compulsory mask
+passes the adjacency test. The result on completion uses the fixed
+endpoints $\lceil M/3\rceil,M$. The adjacency certificate has no
+such restriction.
+
+### Related work and review
+
+* [Xuyang Peng, finite reduction](https://hexagonmath.org/pdf/2612.00039v1)
+  supplies context for exclusion by large primes and the upper range.
+* [Pengcheng Chen, Recursive Entropy and Optimal Modular Coverage of
+  Harmonic Subset Sums, Lemma 7.1](https://hexagonmath.org/pdf/2611.01291v1)
+  uses quiet rows of prime products. The new proof adapts this idea
+  to constrained composite rows and columns. Chen's
+  [prime-power capacity paper](https://hexagonmath.org/pdf/2611.01293v1)
+  addresses related losses under integrality constraints.
+* [Arithmetic large sieve](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/arithmetic%20large%20sieve%20intro.pdf)
+  is used for the dilation. Sections 1–4 of the earlier
+  [switch proof](proofs/switches.md) supply the initial blocks.
+
+An independent Codex subagent checked the analytic deductions,
+the cofactor construction and the width induction. It suggested
+widening the surviving prime interval to $(M/K^2,M/K]$, improving
+the log denominator bound to $(1-o(1))M/K$. It then checked the
+revised proof, independently reconstructed both finite sweeps,
+traversed the small exceptions and checked all 240 dyadic blocks.
+No substantive objection remained. These are AI checks. Priority
+and external validation are unconfirmed.
+
+### Genuine obstruction and next experiment
+
+Each prime in $(M/K^2,M/K]$ starts with its entire cofactor interval
+present. Apart from a set of primes of total log weight $O(K^6)$,
+the interval sum is nonzero modulo its prime. The grid corrections
+have denominators dividing $D$, so they cannot affect any of those
+residues. Consequently every reduced denominator on this grid has
+logarithm at least $(1-o(1))M/K$. No increase in the precision
+along this grid gives equality. Changing the fixed exponent $a$
+moves the obstruction to a new interval.
+
+The next test is to change the starting set itself. For each prime
+above $M/K^{12}$, enumerate admissible cofactor subsets with zero
+reciprocal sum modulo that prime and fixed choices at the endpoints.
+These prime rows do not share sites for large $M$, but their
+omissions interact across adjacent integers. Propagate forced sites
+between neighbouring rows and test whether a small inconsistent
+group persists throughout a range of maxima even when no individual
+pair of compulsory omissions is adjacent. The proof here cannot
+certify this across the remaining range.
