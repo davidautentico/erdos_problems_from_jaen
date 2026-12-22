@@ -37,6 +37,11 @@ The [blocking and entropy argument](proofs/blocking-entropy.md) reaches the endp
 
 Run `python3 problems/142/code/blocking_entropy.py` to test (2)–(3) for $k=3,4$ through length 13. The program tests two reveal orders, every binary partition through length 9 and the two orientations of the strip partitions through 13. It exponentiates the entropy inequalities to compare integer products exactly. Only the displayed decimal summaries use floating point. Run `python3 problems/142/code/packing_check.py` to enumerate triples on the two interval packings through $l=100$.
 
+The [fixed-step consequence](proofs/single-steps.md) tests the concentration without conditional weights. If the counting exponent fails by a fixed fraction while the density stays flat down to the shorter scale above, then for some step $d$, the number of sets containing exactly one progression, of step $d$, divided by $F_k(n)$ is at least $n^{\beta-o(1)}$.
+
+* `python3 problems/142/code/single_steps.py` reconstructs each step total for triples from [the span data](code/triples.txt) through 73 and checks every step by direct enumeration through 16.
+* `python3 problems/142/code/witness_steps.py` uses the full uniform law for triples at seven lengths through 24. It splits a blocked site's weight equally among its witnessing progressions, including multiplicity when several have the same step. The output gives the fraction of weight with one witness, the entropy of the normalized step weights, the log of the number of available steps and the largest step mass. The logarithms are numerical.
+
 ### Lower bounds for the overlap probability
 
 Write $H(n)=\log_2 F_k(n)$ and let $D$ be the intersection size of two independent uniform progression-free sets. The [fixed logarithmic comparison](proofs/grid-threshold.md) shows that $\Pr(D\ge H(n)/4)\ge2^{-o(H(n))}$ and $H(n)\sim r_k(n)$ along a sequence if either of the following holds for some fixed $\eta>0$.
