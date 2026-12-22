@@ -134,6 +134,7 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Variable prime-power cutoffs | [f31e04a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f31e04ab4762ad48f49106d136711054563746cd/problems/287) | `4hsky7` |
 | Single progressions and exact lifting | [7615254](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7615254482d1c8b0cee9dd0fe261da6320fccee1/problems/287) | `7urxzk` |
 | Assignment-independent rows | [2f7a842](https://github.com/davidautentico/erdos_problems_from_jaen/tree/2f7a842e6d495d2dbb6ba097f39c830ca757d055/problems/287) | `rdfgpa` |
+| Minimal forbidden requests | [f9aa56e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f9aa56e81fe35723f3181f829b09d41d911071d8/problems/287) | `q464jm` |
 
 ## Contribute
 

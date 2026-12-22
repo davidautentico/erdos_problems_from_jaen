@@ -1757,3 +1757,14 @@ passed the exact test. I clarified the certificate locations and
 which checks use the second solver. The revised version passed
 review with no open objection. This is AI review. External review
 is separate.
+
+## 2026-12-22 · Simultaneous request submission
+
+The [public revision f9aa56e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f9aa56e81fe35723f3181f829b09d41d911071d8/problems/287)
+matched the proof, checker, certificate data and both Markdown
+indexes byte for byte. Erdős Problem a Day acknowledged partial
+submission `q464jm` signed David Rosa for email review only.
+It covers the order bound, the local counting polynomial, the
+minimal examples and the test with all adjacencies on the 65 rows.
+It reports the use of AI and the remaining mathematical gap.
+External review is pending.
