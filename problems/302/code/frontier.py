@@ -84,6 +84,7 @@ def run(binary, data, archive):
     print('Koch anchors, changes',len(anchors),len(rows)-1)
     print('gains floored in 1e-15',*[int(x*10**15) for x in credit])
     print('upper ceiling in 1e-15',-((-bound*10**15)//1))
+    return births,rows
 
 
 if __name__=='__main__':

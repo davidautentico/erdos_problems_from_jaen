@@ -33,6 +33,8 @@ The [four clarifications](proofs/review-notes.md) left the earlier verdicts unch
 
 ## Status and results
 
+The [overlap audit](proofs/overlap.md) protects at least 57.562506493 omissions per million from every internal triple with primitive prime factors at most 160,000 and from the two-medium-prime region. This covers the explicitly identified internal ranks from iteration 23. The remaining inherited payments still need a location or loss bound. A separate [reconstruction](proofs/overlap.md#6-what-the-reconstruction-recovers) gives 0.828333464205933 under the stated rank and v0.3 packing assumptions, without the iteration 23 scalar. The target 0.827495987423160 is open.
+
 The [exterior construction](proofs/exterior.md) forces at least 0.000058721198407 omissions per ambient vertex asymptotically outside the two specified regions. Its twelve groups are new replacements. Koch's twelve individual contributions remain unavailable. For the target 0.827495987423160 the inherited accounting must lose at most 0.000005513308888 when the new vertices are excluded. This remains open. Run `python3 problems/302/code/exterior.py --tables` to check the arithmetic from saved bins.
 
 The [height-by-height merger](proofs/frontier.md) gives a conditional upper bound of 0.827549195312679 using the v0.4 draft and two tables from Koch. It separates the gain beyond height 285,000. Applying that gain to Koch's exploratory 0.827498141106223 requires support data missing from Supplement U. The proof states a sufficient condition for that further step.
