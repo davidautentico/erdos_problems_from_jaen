@@ -146,3 +146,23 @@ The bounded-state sweep relies on a single invariant per shared vertex within th
 ### Sixth submission
 
 Erdős Problem a Day acknowledged the [lower construction](https://github.com/davidautentico/erdos_problems_from_jaen/blob/f21c5379012abc50546d2e1753a511eddffd61b4/problems/302/proofs/lower.md) as partial submission `z4ez3c`, signed David Rosa with AI assistance disclosed. External evaluation pending.
+
+## 22 December 2026 · Grouping by middle denominator
+
+### Prior work and experiment
+
+I checked [Khanukov's repository](https://github.com/khanukov/erdos302) for the prior strict gain and used our [sixth note](proofs/lower.md) for the weighted box sieve. The [truncation theorem](https://github.com/khanukov/erdos302/tree/ec770bcfd86861bac7f682c5f839d094cc16c604/paper/limit-density) permits taking the ambient limit first. The new lower argument does not depend on the upper-bound ledgers.
+
+For a middle b = 2m every witness comes from coprime u < w ≤ 3u with uw dividing m. [middle.py](code/middle.py) compares that enumeration with direct primitive triples and verifies the retained sets. At N = 1000000 and Z = 2 the 8052 conflicts have 3588 distinct middles. Of these, 1564 occur on multiple scales. The count of unordered conflict pairs with the same middle splits into 1536 within one scale and 12473 across scales. At Z = 31 only 5 pairs remain, all within one scale. Finite overlap rates do not justify a uniform asymptotic saving.
+
+### Proof and limits
+
+Charging every scale separately can lose the entire density of the surviving middles. The [new proof](proofs/middle.md) keeps a decreasing event on prime-exponent prefixes. A Poisson coupling and cyclic rotation control the probability of satisfying all tests at once. Positive association retains most of this event through the short divisor tests. At intermediate scales the terminal prime count is used even for an earlier divisor pair. Late conflicts use the previous weighted sieve with new parameters. The resulting explicit increment is exp(-62), replacing exp(-614). Late conflicts can still be counted repeatedly.
+
+### Obstruction and next step
+
+The candidate set is contained in Cambie's set plus a single residue class on (N/5,N/4]. Even before deletions its density is at most 51/80. The current upper estimate is much larger and may itself be loose. Further optimization of this template alone cannot match it. Next, allow additions with odd part in a second interval, starting with odd entries between N/4 and N/3. Quantify which pairs of upper-half entries would have to be removed for each new smallest entry, and test shared removals by exact bipartite incidence counts before attempting an asymptotic construction.
+
+### Review
+
+A separate GPT-6 reviewer checked the probability argument, sieve hypotheses, limiting steps and constants. The reviewer noted that the initial script lacked the promised rational checks. I added bounds(), clarified the weak inequality for u and had the reviewer rerun the checks and all nine examples. The final automated verdict had no outstanding objections. No human review is claimed.

@@ -94,3 +94,17 @@ python3 problems/302/code/lower.py
 ```
 
 This checks rational inequalities, overlap and path examples, and the structure of conflicts at small roughness cutoffs. The proof of the asymptotic lower bound is analytical.
+
+## Grouping by the middle denominator
+
+The [seventh note](proofs/middle.md) proposes the improved eventual bound
+$$
+ f(N)\ge (5/8+e^{-62})N.
+$$
+It treats the divisor events for a given middle jointly and uses one prime-factor condition across scales. The full limiting value is still open. Even if every eligible addition worked, the template would have density at most 51/80.
+
+```sh
+python3 problems/302/code/middle.py
+```
+
+The program checks numerical margins with rational arithmetic and compares two exact enumerations of conflicts. It reports the number of additions, triples, distinct middle entries, middles spanning multiple scales, pairs within and across scales, and retained size.
