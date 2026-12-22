@@ -671,12 +671,12 @@ the overlap between the two 181-term windows.
 
 ### Reproduction
 
-The commands in [§5](proofs/rare.md#5-reproduction) regenerate the
+The commands in [§6](proofs/rare.md#6-reproduction) regenerate the
 search logs and check the exact bounds. The explicit witness attains
 all five finite upper bounds. The separate optional command
-`python3 -B problems/1186/code/test_rare.py` checks 192 marked-rank counts,
-286 direct weighted host sums and the two formal patterns at 179 and
-182. These finite diagnostics give no extrapolation to other lengths.
+`python3 -B problems/1186/code/test_rare.py` now checks 270 marked-rank counts,
+429 direct weighted host sums and formal patterns at 179, 182 and
+185. These finite diagnostics give no extrapolation to other lengths.
 
 ### Internal adversarial review
 
@@ -697,3 +697,87 @@ lower estimate $2.51089698489685\cdot10^{-5}$. The referee checked
 The 180 log was missing during the first review while the computation
 was running. Both logs are now included and the referee checked them
 against the outputs. The independent reviews are internal AI checks.
+
+## 2026-12-22 · Four hits at 182 and five at 183 and 184
+
+The [updated proof](proofs/rare.md) supersedes the stopping point
+above. The 183-term host gives $\delta_5>3.065\cdot10^{-5}$. This
+is more than 4.7 times the earlier $6.50\cdot10^{-6}$ guarantee.
+The general problem and the exact fixed-length coefficient are open.
+
+At 18:57 UTC the submission form returned its hourly limit for the
+[version through 181](https://github.com/davidautentico/erdos_problems_from_jaen/tree/dbef5b396059ac63d881f30fdc96f35717f1f05b/problems/1186).
+All eight changed files and four dependencies had matched the
+public copies. We used the wait to test the next extension.
+
+### A failed extrapolation and its replacement
+
+The first search tried to disprove the existence of four hits at
+182. A surviving word refuted the extrapolation $A(m;5)=m-177$.
+It has precisely the hits $(6,9),(5,27),(2,44),(3,44)$.
+[Single flips](code/plateau.py) preserving four hits of steps at
+most 44 reached 969 distinct words, none with a free extension.
+This experiment alone says nothing about other components.
+
+For a proof we used both 181-term windows. Every hit of a putative
+four-hit 182-term word must avoid both ends. Orient the word so
+the first parity class has no more internal hits than the second.
+If the first class has two, neither an odd-step hit nor an endpoint
+hit is possible. The [full run](code/rare-182.txt) returned 301,
+1,180 and zero completions from first classes with zero, one and
+two hits. The counts need not be orbit counts. Every completion
+forces a fifth hit at either end in either color, even excluding
+step 45. The two shorter searches also reproduced the original logs
+with the extended budget logic.
+
+Allowing a fifth hit and testing further extensions from the
+single-flip component gave a 184-term example with exactly five
+hits. Prepending a one gives six at 185. The proof uses the printed
+witnesses and direct scans through the maximum possible step.
+The exact inequalities are now
+
+$$
+A(181;5)=A(182;5)=4,\qquad
+A(183;5)=A(184;5)=5,\qquad 5\le A(185;5)\le6.
+$$
+
+### Further review
+
+A separate scalar implementation by the search referee reproduced
+all 178-term counts and the forbidden colors at each end. It visited
+the first parity class in increasing order and used direct comparisons
+in place of bit selection. That referee also checked the new pruning
+rules against exhaustive small cases through length 22, independently
+recovered the 969 words and checked the final C++ source and logs.
+Neither reviewer independently reran the long 180 and 182 searches.
+
+The interval referee integrated the longer host weights independently
+and confirmed $3.06565469486527\cdot10^{-5}$ as a lower estimate.
+For the fifth mark, the finite diagnostic originally stopped one
+triangle too soon when the chain length just missed a multiple of
+174. We added the potential final triangle and tests at length 173.
+The proof and certificate sum over all ranks and were unaffected.
+The referee verified the 184- and 185-term witnesses, all 35 hosts
+in the Boolean obstruction at 185 and the stronger scope of the
+ceiling. Both internal AI reviews ended without outstanding objections.
+External assessment and priority remain open.
+
+### Current obstruction and next experiment
+
+Even all additional valid exclusions below five hits on individual
+hosts of lengths 178 through 182, together with the minima through
+184, cannot give $5.73\cdot10^{-5}$ by the linear method of §4 if
+every pattern of at least five hits remains allowed. The formal five
+step-one hits at starts 8 through 12 satisfy all those rules at 185,
+yet the coloring would force an extra step-two hit. Thus a joint
+constraint already matters for the next finite question.
+
+For a new search at 185, all three 183-term windows of any five-hit
+word must share all its hits. Only positions 3 through 183 can then
+occur in hits. Enumerate the middle 181 positions while tracking
+the sixteen color choices for the four exterior positions. Drop a
+choice as soon as it would force an exterior hit. Unlike the previous
+search the two parity classes differ in size and reflection preserves
+each class, so both assignments of the smaller hit budget must be
+considered. Two hits in that class now permit a mixed hit. The
+previous zero allowance on mixed hits in this case cannot be reused.

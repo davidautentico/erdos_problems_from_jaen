@@ -20,27 +20,34 @@ of the guaranteed coefficient, without assuming convergence.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
-| How many monochromatic five-term progressions must occur? | $\delta_5>2.51\cdot10^{-5}$ | [Proof](proofs/rare.md) and [packing verifier](code/rare.py) |
+| How many monochromatic five-term progressions must occur? | $\delta_5>3.065\cdot10^{-5}$ | [Proof](proofs/rare.md) and [packing verifier](code/rare.py) |
 | Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
 | Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
 
-### One hit in 178 terms and four in 181
+### One hit in 178 terms and five in 183
 
 The [exhaustive search](code/rare.cpp) gives 437,992 labelled colorings
 of $[178]$ with a unique monochromatic five-term progression. Every
 one forces another hit when extended at either end. Testing extensions
-again at length 180 gives $A(m;5)=m-177$ for $177\le m\le181$.
-These minima stay the same if we count only steps up to 44.
-This yields $\delta_5>2.51\cdot10^{-5}$.
+at lengths 180 and 182, together with [explicit colorings](code/plateau.py),
+gives the following minima through 184 and bounds at 185. The same
+statements hold when counting only steps up to 44.
+
+| $m$ | 177 | 178 | 179 | 180 | 181 | 182 | 183 | 184 | 185 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $A(m;5)$ | 0 | 1 | 2 | 3 | 4 | 4 | 5 | 5 | 5 or 6 |
+
+Using length 183 yields $\delta_5>3.065\cdot10^{-5}$.
 
 The [same proof](proofs/rare.md) shows why the extension step matters.
 Using only the twelve singleton locations, linear inequalities on
 individual 178-term blocks cannot give $2.22\cdot10^{-5}$. Including
-the new finite minima through 181 still leaves this method below
-$4.54\cdot10^{-5}$. These limits concern the stated local rules.
+the finite minima through 181 still leaves this method below
+$4.54\cdot10^{-5}$. With the minima through 184 the ceiling is
+$5.73\cdot10^{-5}$. These limits concern the stated local rules.
 
 ### Endpoint counts at length five
 
@@ -166,8 +173,8 @@ python3 -B problems/1186/code/refit_hosts.py
 
 For the [singleton and extension proof](proofs/rare.md) use a C++17
 compiler with unsigned 128-bit integers and Python 3.10 or later.
-The two searches are required to verify exhaustiveness. The second
-can take several minutes. The worker count is adjustable. The Python
+All three searches are required to verify exhaustiveness. The last
+can take tens of minutes. The worker count is adjustable. The Python
 commands check the witnesses and rational bounds, then run optional
 finite diagnostics.
 
@@ -178,7 +185,10 @@ c++ -O3 -std=c++17 -pthread rare.cpp -o /tmp/rare1186
 diff rare-178.txt /tmp/rare178.txt
 /tmp/rare1186 180 4 > /tmp/rare180.txt
 diff rare-180.txt /tmp/rare180.txt
+/tmp/rare1186 182 7 > /tmp/rare182.txt
+diff rare-182.txt /tmp/rare182.txt
 python3 -B rare.py
+python3 -B plateau.py
 python3 -B test_rare.py
 ```
 
@@ -215,7 +225,8 @@ The receipt confirms delivery. The review link will work if the site publishes a
 
 ## Contribute
 
-A 182-term coloring with four hits would have all four inside the
-middle 180 terms. Try enforcing both outside colors on those middle
-words during the search. A separate direction is to test joint
-endpoint constraints on the three chains. See the [research log](RESEARCH.md).
+A five-hit coloring at length 185 would have all five hits inside
+the middle 181 terms. Try enforcing all four exterior positions
+during a search of those middle words. A separate direction is
+to impose joint constraints on the colors of intersecting tests.
+See the [research log](RESEARCH.md).

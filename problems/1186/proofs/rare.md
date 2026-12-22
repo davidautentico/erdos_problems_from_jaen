@@ -12,8 +12,13 @@ the only hit. All are within one position of an end in the sense that
 $a\le2$ or $a+4d\ge177$. Moreover
 
 $$
-A(m;5)=m-177\quad(177\le m\le181),\qquad
-\boxed{\delta_5>2.51\cdot10^{-5}}.
+A(m;5)=\begin{cases}
+m-177 & 177\le m\le181,\\
+4 & m=182,\\
+5 & m\in\{183,184\},
+\end{cases}
+\qquad
+\boxed{\delta_5>3.065\cdot10^{-5}}.
 $$
 
 The finite equalities hold even when counting only steps at most 44.
@@ -21,8 +26,9 @@ The proof is computer-assisted. It recovers the classical forcing
 length 178 independently. The interval inequality uses more than the
 list of possible singletons. Section 4 proves an upper limit of
 $2.22\cdot10^{-5}$ for a linear method using that list alone,
-and $4.54\cdot10^{-5}$ when also given these finite minima.
-Neither limit bounds the actual $\delta_5$ from above. Its value
+and $4.54\cdot10^{-5}$ with the minima through 181. Section 5
+uses extensions to reach length 184 and gives a corresponding ceiling
+of $5.73\cdot10^{-5}$. These limits apply only to the methods. The value of $\delta_5$
 and the asymptotic order for growing progression lengths remain open.
 
 ## 1. Singletons
@@ -52,7 +58,7 @@ the same step-44 test at relative starts 2 and 1.
 
 Run the following search twice, with $(m,H)=(178,1),(180,3)$.
 We seek every word with at most $H$ hits up to the reductions below.
-All possible steps are at most 44. Split the word into its odd and
+At these two lengths all possible steps are at most 44. Split the word into its odd and
 even positions. Hits internal to the two classes are disjoint, so
 some class has at most $\lfloor H/2\rfloor$ hits. Reversal exchanges
 the classes since $m$ is even. Take the odd positions as this
@@ -278,7 +284,102 @@ four. Thus even the Boolean local rules here cannot force a fifth
 hit on 182 terms. This pattern is only a formal assignment of hits.
 It has no claimed two-color realization.
 
-## 5. Reproduction
+## 5. The minimum stays at four at length 182
+
+The following coloring attains four hits on 182 terms, with a
+different set of positions from the formal pattern in §4.
+
+```text
+1000110010000111010001011011110111100010111000010000100001110
+1000111101111011010001011101001000010000111010001011011110110
+100010111010010000100101110100011110111101101000101110000100
+```
+
+Its hits are $(6,9),(5,27),(2,44),(3,44)$, even including step 45.
+So $A(182;5)=4$ by §2. Appending a zero adds just $(7,44)$.
+The program `code/plateau.py` checks both lists. It also explores
+single changes preserving four hits of steps at most 44. There are
+969 words reachable this way from this witness and every one forces
+another hit at either end. That experiment alone cannot rule out
+other components.
+
+**Testing length 183.** To prove $A(183;5)=5$ it suffices to
+test both extensions of every length-182 word with four hits of
+steps at most 44. Consider such a word. The two length-181
+windows each require four such hits
+by §2. Thus all four must lie in the middle 180 terms. Neither
+outside position can belong to a counted hit.
+
+Orient the word so that the odd positions have no more internal
+hits than the even positions. Their internal count $q$ is then at
+most two. If $q=2$ the other class must have two as well, so no
+hit can meet both classes. This last pruning uses the choice of
+the **smaller** class. For $q=0,1$ we do not need to enforce the
+ordering in the search.
+
+Repeat the two recursions in §2 with $m=182,H=4$. Ignore step 45.
+Inside a parity class the possible steps are 1 through 22. In the
+first recursion, a digit costing two is allowed only with two units
+left. The final digit is position 1 in the full word. At this digit
+require cost zero. In the completion recursion assign prohibitive
+cost five to every test involving either endpoint and, when $q=2$,
+to every test meeting both classes. Other tests have cost one as
+before, and the completion budget is $4-q$. Every putative coloring
+has a representative considered by this search, by the orientation
+and endpoint arguments. All completions are scanned again and
+tested at both ends as in §2. The counts below are for the search
+representatives. Two orientations may both survive.
+
+| First-class hits | First classes passing the endpoint check | Completions |
+| ---: | ---: | ---: |
+| 0 | 50,988 | 301 |
+| 1 | 428,465 | 1,180 |
+| 2 | 2,543,195 | 0 |
+
+Every completion forbids both colors at both ends. This proves
+the lower bound at 183, even counting only steps at most 44.
+Apply §3 with $m=183$, $a=179$ and multiplier five in place of
+$m-177$. The right side exceeds $30.65\cdot10^{-6}$. The same rows still control all conflicts
+because the relative steps remain bounded by 44.
+
+**Length 184.** We can still attain five hits.
+
+```text
+00100001110100011110111101101000101110100100001001011101000111
+10111101101000101110100100001001011101000101101111011010001011
+100001000010000111010001111011110110100010111000010011000100
+```
+
+The hits are $(141,9),(70,27),(4,44),(5,44),(7,44)$.
+The length-183 result gives the matching lower bound. Prepending a
+one adds just the new hit $(1,9)$, with the old starts shifted by
+one. Thus $5\le A(185;5)\le6$. These upper witnesses use the full
+range of steps, as checked by `plateau.py`.
+
+**Further limitation.** Add the minima through 184 to the second model of §4,
+using relative steps at most 44.
+Use $h=5$ in the marked-rank argument. We check $5c_t\le174$.
+The earliest rank now uses $\ell=4$, so $c-1\ge174r-1\ge173r$
+in the area difference. The resulting ceiling is
+
+$$
+5\cdot1.0972\cdot10^{-5}+\binom52\frac{5}{4\cdot173^3}
+<5.73\cdot10^{-5}.
+$$
+
+The same ceiling still holds if each host of length 178 through
+182 is given any further valid exclusions of patterns of weight below five,
+as long as every pattern of weight at least five is allowed. Indeed
+the fractional assignment lies in the convex hull of these latter
+patterns on each such host, by §4.
+
+At the Boolean level, declaring just five hits of step one at starts
+8 through 12 in 185 terms passes all these individual host rules
+through length 184. Yet a coloring with those hits would make
+positions 8 through 16 monochromatic and thus also force $(8,2)$.
+This illustrates exactly what the relaxation loses.
+
+## 6. Reproduction
 
 From the repository root with Clang or GCC supporting unsigned
 128-bit integers and Python 3.10 or later, run
@@ -290,10 +391,14 @@ c++ -O3 -std=c++17 -pthread rare.cpp -o /tmp/rare1186
 diff rare-178.txt /tmp/rare178.txt
 /tmp/rare1186 180 4 > /tmp/rare180.txt
 diff rare-180.txt /tmp/rare180.txt
+/tmp/rare1186 182 7 > /tmp/rare182.txt
+diff rare-182.txt /tmp/rare182.txt
 python3 -B rare.py
+python3 -B plateau.py
 ```
 
-The last argument to the binary is the worker count. The second
-search is substantially longer. The diffs should be empty.
-Python checks the witnesses and rational inequalities. It does
-not replace either exhaustive search.
+The last argument to the binary is the worker count. The last
+search is the longest. It reports progress to standard error. The
+diffs should be empty. Python checks the witnesses, the single-flip
+experiment and rational inequalities. It does not replace the three
+exhaustive searches.

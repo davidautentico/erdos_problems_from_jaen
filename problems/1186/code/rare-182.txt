@@ -1,0 +1,4 @@
+Fixed hits 0 seeds 50988 leaves 301
+Fixed hits 1 seeds 428465 leaves 1180
+Fixed hits 2 seeds 2543195 leaves 0
+Verified 182 and both one-point extensions using the bound for 181

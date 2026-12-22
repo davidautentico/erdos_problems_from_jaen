@@ -43,7 +43,7 @@ def witnesses():
     print("Verified 12 single-hit witnesses and all five prefixes")
 
 
-def packing_bound(m):
+def packing_bound(m, minimum):
     a = m-4
     prefix = [0]
 
@@ -66,7 +66,7 @@ def packing_bound(m):
                 loads[j*u] += weight
             value += weight*(integral(y, u, False)-integral(x, u, True))
         check(max(loads.values()) <= UNIT)
-    return (m-177)*P*value/UNIT
+    return minimum*P*value/UNIT
 
 
 def ceilings():
@@ -75,19 +75,20 @@ def ceilings():
             if i < 0:
                 check(-i <= CUTOFF and price <= UNIT)
             else:
-                check(4*price <= 174*UNIT)
+                check(5*price <= 174*UNIT)
     base = cover()
     check(base < F(10972, 10**9))
-    for h, limit in [(2, 222), (4, 454)]:
-        cost = h*base + sum(range(h))*F(5, 4*174**3)
+    for h, limit in [(2, 222), (4, 454), (5, 573)]:
+        a = 173 if h == 5 else 174
+        cost = h*base + sum(range(h))*F(5, 4*a**3)
         check(cost < F(limit, 10**7))
         print("Local ceiling for", h, float(cost))
 
 
 if __name__ == "__main__":
     witnesses()
-    for m, target in enumerate([650, 1285, 1905, 2510], 178):
-        lower = packing_bound(m)
+    for m, target in enumerate([650, 1285, 1905, 2510, 2481, 3065], 178):
+        lower = packing_bound(m, m-177 if m <= 181 else m-178)
         check(lower > F(target, 10**8))
         print("Interval lower bound from", m, float(lower))
     ceilings()

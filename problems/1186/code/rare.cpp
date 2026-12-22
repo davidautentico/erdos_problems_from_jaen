@@ -1,5 +1,5 @@
 // Exhaustive five-term AP search. Build with Clang or GCC, C++17 and -O3.
-// Run with the even length (178 or 180) and a positive worker count.
+// Run with the even length (178, 180 or 182) and a positive worker count.
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -15,7 +15,7 @@
 using Word = unsigned __int128;
 using Count = std::uint64_t;
 using Location = std::pair<int, int>;
-constexpr int max_half = 90;
+constexpr int max_half = 91;
 constexpr int split = 14;
 std::uint16_t gather[5][65536];
 
@@ -56,14 +56,15 @@ void prepare() {
 struct Test {
     Word known, rest;
     int last;
+    bool edge;
 };
 struct Condition {
     Word mask;
-    int color;
+    int color, price;
 };
 
 struct Result {
-    Count seeds[2]{}, leaves[2]{};
+    Count seeds[3]{}, leaves[3]{};
     std::map<Location, Count> counts;
     std::map<Location, std::string> examples;
 
@@ -72,7 +73,7 @@ struct Result {
         if (old.empty() || word < old) old = word;
     }
     void merge(const Result &other) {
-        for (int i : {0, 1}) {
+        for (int i : {0, 1, 2}) {
             seeds[i] += other.seeds[i];
             leaves[i] += other.leaves[i];
         }
@@ -83,7 +84,7 @@ struct Result {
 
 int direct(const std::string &w, Location &last) {
     int n = int(w.size()), hits = 0;
-    for (int d = 1; 4*d < n; ++d)
+    for (int d = 1; d <= 44 && 4*d < n; ++d)
         for (int i = 0; i+4*d < n; ++i) {
             int j = 1;
             while (j <= 4 && w[i] == w[i+j*d]) ++j;
@@ -104,7 +105,7 @@ struct Search {
     Word fixed;
     int fixed_hits;
 
-    explicit Search(int n) : half(n/2), budget(n-177) {
+    explicit Search(int n) : half(n/2), budget(n == 182 ? 4 : n-177) {
         // Odd positions of the full zero-based word, center out.
         for (int i = 0; i < half; ++i) {
             int p = (half-1)/2 + (i%2 ? (i+1)/2 : -i/2);
@@ -119,8 +120,8 @@ struct Search {
                     bits[j%2] |= Word(1) << (j/2);
                     if (j%2) last = std::max(last, rank[j/2]);
                 }
-                if (last >= 0)
-                    tests.push_back({bits[0], bits[1] ^ (Word(1) << order[last]), last});
+                if (last >= 0 && d <= 44)
+                    tests.push_back({bits[0], bits[1] ^ (Word(1) << order[last]), last, i == 0 || i+4*d == n-1});
             }
     }
 
@@ -156,7 +157,10 @@ struct Search {
                 if (at(1) == at(2) && at(1) == at(3) && at(1) == at(4))
                     forbidden |= 1 << (at(1)-'0');
             }
-            require(forbidden == 3);
+            if (forbidden != 3) {
+                std::cerr << "Extension " << side << " " << forbidden << " " << w << "\n";
+                require(false);
+            }
         }
     }
 
@@ -168,7 +172,7 @@ struct Search {
         }
         int cost[2]{};
         for (auto test : needs[pos]) {
-            if ((x & test.mask) == (test.color ? test.mask : 0)) ++cost[test.color];
+            if ((x & test.mask) == (test.color ? test.mask : 0)) cost[test.color] += test.price;
             if (cost[0] > remaining && cost[1] > remaining) return;
         }
         for (int c : {0, 1}) {
@@ -179,6 +183,7 @@ struct Search {
                 case 1: complete<1>(y, pos+1); break;
                 case 2: complete<2>(y, pos+1); break;
                 case 3: complete<3>(y, pos+1); break;
+                case 4: complete<4>(y, pos+1); break;
                 default: require(false);
             }
         }
@@ -191,15 +196,23 @@ struct Search {
         for (int i = 0; i < half; ++i) needs[i].clear();
         for (auto t : tests) {
             Word ones = x & t.known;
-            if (ones == 0) needs[t.last].push_back({t.rest, 0});
-            if (ones == t.known) needs[t.last].push_back({t.rest, 1});
+            // At 182 the outside terms cannot occur in hits. With two hits
+            // in the smaller class all four hits have even step.
+            bool forbidden = half == 91 && (t.edge || (used == 2 && t.known));
+            int price = forbidden ? 5 : 1;
+            if (ones == 0) needs[t.last].push_back({t.rest, 0, price});
+            if (ones == t.known) needs[t.last].push_back({t.rest, 1, price});
         }
-        if (budget == 1) complete<1>(0, 0);
-        else if (used == 0) complete<3>(0, 0);
-        else complete<2>(0, 0);
+        switch (budget-used) {
+            case 1: complete<1>(0, 0); break;
+            case 2: complete<2>(0, 0); break;
+            case 3: complete<3>(0, 0); break;
+            case 4: complete<4>(0, 0); break;
+            default: require(false);
+        }
     }
 
-    template<bool spare>
+    template<int spare>
     void prefixes(Word x, int k) {
         if (k == half) {
             fill(x, budget/2-int(spare));
@@ -214,10 +227,21 @@ struct Search {
             one  |= unsigned((s & t & u & v) & 1) << (h-1);
             zero |= unsigned(~(s | t | u | v) & 1) << (h-1);
         }
+        if (half == 91 && k == 90) {
+            if (!one) fill(2*x+1, 2-spare);
+            if (!zero) fill(2*x, 2-spare);
+            return;
+        }
         if (!one) prefixes<spare>(2*x+1, k+1);
-        else if (spare && !(one & (one-1))) prefixes<false>(2*x+1, k+1);
+        else if constexpr (spare > 0) {
+            if (!(one & (one-1))) prefixes<spare-1>(2*x+1, k+1);
+            else if (spare == 2 && __builtin_popcount(one) == 2) prefixes<0>(2*x+1, k+1);
+        }
         if (!zero) prefixes<spare>(2*x, k+1);
-        else if (spare && !(zero & (zero-1))) prefixes<false>(2*x, k+1);
+        else if constexpr (spare > 0) {
+            if (!(zero & (zero-1))) prefixes<spare-1>(2*x, k+1);
+            else if (spare == 2 && __builtin_popcount(zero) == 2) prefixes<0>(2*x, k+1);
+        }
     }
 
     void job(unsigned x) {
@@ -225,15 +249,16 @@ struct Search {
         std::string s;
         for (int i = split-1; i >= 0; --i) s += char('0'+((x >> i) & 1));
         int left = budget/2-direct(s, loc);
-        if (left == 1) prefixes<true>(x, split);
-        if (left == 0) prefixes<false>(x, split);
+        if (left == 2) prefixes<2>(x, split);
+        if (left == 1) prefixes<1>(x, split);
+        if (left == 0) prefixes<0>(x, split);
     }
 };
 
 int main(int argc, char **argv) {
     require(argc == 3);
     int n = std::atoi(argv[1]), jobs = std::atoi(argv[2]);
-    require((n == 178 || n == 180) && jobs >= 1 && jobs <= 64);
+    require((n == 178 || n == 180 || n == 182) && jobs >= 1 && jobs <= 64);
     prepare();
     std::atomic<unsigned> next{0};
     std::vector<Result> results(jobs);
@@ -243,6 +268,7 @@ int main(int argc, char **argv) {
         for (;;) {
             unsigned x = next++;
             if (x >= 1u << (split-1)) break;  // top bit is fixed to zero
+            if (n == 182 && x%128 == 0) std::cerr << "Job " << x << " of 8192\n";
             search.job(x);
         }
         results[i] = search.result;
@@ -256,5 +282,6 @@ int main(int argc, char **argv) {
     for (const auto &[loc, count] : total.counts)
         std::cout << loc.first << ' ' << loc.second << ' ' << count << ' '
                   << total.examples.at(loc) << '\n';
-    std::cout << "Verified " << n << " and both one-point extensions\n";
+    if (n == 182) std::cout << "Verified 182 and both one-point extensions using the bound for 181\n";
+    else std::cout << "Verified " << n << " and both one-point extensions\n";
 }
