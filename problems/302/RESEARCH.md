@@ -288,3 +288,5 @@ The second sweep used explicit covers to project 3627152 anchors, exact small ju
 Next, target the stages where single-prime cover costs consume projected rank gains. Test direct deletion of several primes together against the sum of their individual prices at the same height. A single chosen vertex can cover new triples from more than one stage. Reuse the two-sweep profile as a floor and compare the final integrated mass after the terminal replacement.
 
 Two GPT-6 reviewers checked the split eligibility, reverse transfers, finite figures, and the forward majorants. Independent checks reproduced the projected anchors and the six increases used in the final bound. I clarified the stage range of the price test and distinguished the difference of lower estimates from a certified difference of exact integrals. The imported witnesses remain assumptions.
+
+Erdős Problem a Day acknowledged partial submission `f454md` for the [isolated crossings and two sweeps](https://github.com/davidautentico/erdos_problems_from_jaen/blob/61e2f58d68f6739f2c850f07cf4aa5d4ad44f955/problems/302/proofs/sweep.md), signed David Rosa with AI assistance disclosed. External review pending.
