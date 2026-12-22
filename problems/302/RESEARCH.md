@@ -354,3 +354,5 @@ remain from that review. The log entry at 769 is exploratory and can
 be reproduced by setting CUT to 769 in joint_limit.py and running
 compute and report on the second sample file. Its final target
 assertion then fails as expected.
+
+Erdős Problem a Day acknowledged partial submission `aqhkva` for the [exchange note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/786b9c83103f9fa4347b3f47bdacaab846699fee/problems/302/proofs/exchange.md), signed David Rosa with AI assistance disclosed. External review pending.
