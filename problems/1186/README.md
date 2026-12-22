@@ -266,6 +266,14 @@ python3 -B problems/1186/code/test_pair.py
 
 ## Submissions and review
 
+The site queued [consistent pairs and triples](proofs/pair.md) at
+[revision 5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186)
+as a partial result on 22 December 2026 under
+[p8gz2c](https://erdosproblemaday.com/submission/p8gz2c).
+Two internal AI reviews are documented in the [research log](RESEARCH.md).
+External assessment is pending. The link becomes active if the site
+publishes a verdict.
+
 The [185-term minimum and joint constraints](proofs/joint.md) at
 [revision 842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186)
 were queued as a partial contribution on 22 December 2026 under

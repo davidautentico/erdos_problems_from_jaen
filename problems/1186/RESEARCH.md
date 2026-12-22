@@ -1027,3 +1027,15 @@ any certified failures as constraints on the other hit moments,
 then test whether the resulting system still admits the earlier
 one-test prices. Finite feasibility alone would leave the
 asymptotic problem open.
+
+## 2026-12-22 · Simultaneous hit submission
+
+The five changed files and the two supporting files `joint.md` and
+`joint.py` at
+[revision 5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186)
+matched their public GitHub copies byte for byte. At 21:47 UTC
+Erdős Problem a Day returned HTTP 200 and confirmed that the
+partial result on #1186 was queued under
+[p8gz2c](https://erdosproblemaday.com/submission/p8gz2c).
+It was submitted under David Rosa with AI assistance disclosed.
+External assessment and priority remain open.
