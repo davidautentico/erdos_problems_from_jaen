@@ -221,3 +221,31 @@ python3 -B problems/287/code/parity.py
 
 [Revision 84849ec](https://github.com/davidautentico/erdos_problems_from_jaen/tree/84849eccae61b3443ff7a8eb2100bd348d193eb8/problems/287)
 was submitted as a partial result on 22 December 2026. Review is pending.
+
+## Changing high rows to repair deficient levels
+
+The [sparse graph proof](proofs/sparse-repair.md) gives simultaneous
+repairs when each deficient level has a positive proportion of
+candidates whose two neighbours can be kept together. For a
+polylogarithmic number of deficient levels it reaches the original
+target of $2J/\sqrt{\log\log M}$ clear sites at each of them, under
+the block or local change condition of Sections 1 and 5.
+
+For modular row constraints and sufficiently large fixed $a$, the
+[modular repair theorem](proofs/sparse-repair.md#6-removing-the-size-condition-for-modular-families)
+removes the bound on the number of deficient levels. A separate
+[obstruction theorem](proofs/sparse-repair.md#7-a-failure-propagates-through-many-high-rows)
+does not assume any local repairs. Write $F=(\log M)^a$. If a
+point of the translated grid cannot be reached while preserving
+the modular values, at least $F^{2-\varepsilon}$ distinct high
+rows must participate in the obstruction, for $a$ sufficiently
+large in terms of $\varepsilon$ and then $M$ sufficiently large.
+The proof does not exclude such configurations or settle #287.
+
+The [finite checks](code/sparse_repair.py) distinguish forced
+omissions, restrictions created by pinning a site and conflicts
+between individually feasible repairs.
+
+```sh
+python3 -B problems/287/code/sparse_repair.py
+```
