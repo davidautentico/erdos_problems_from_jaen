@@ -1656,3 +1656,13 @@ zero-target systems, starting with the 13-row certificate. Try
 to bound the number of clauses that require branching on three
 or more such requests, or construct a minimal zero obstruction
 where the pair test passes and identify its arithmetic cause.
+
+## 2026-12-22 · Assignment-independent row submission
+
+The published [proof, checker and notes at 2f7a842](https://github.com/davidautentico/erdos_problems_from_jaen/tree/2f7a842e6d495d2dbb6ba097f39c830ca757d055/problems/287)
+matched the committed files byte for byte. Erdős Problem a Day
+acknowledged partial submission `rdfgpa` signed David Rosa for
+email review only. The submission covered the uniform extension
+theorem, the reduced clause count at zero, the least universal
+set and its fixed-target limitation. It disclosed AI development
+and review, and stated the remaining gap. External review is pending.
