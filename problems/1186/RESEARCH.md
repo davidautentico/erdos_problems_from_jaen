@@ -70,3 +70,12 @@ $k^{Ck}$. Restricted dilation averaging still requires control of the
 finite forcing length. Next, try a direct supersaturation inequality for
 ordinary intervals by optimizing weights on host steps in §6 and track
 explicitly where a finite forcing input is needed.
+
+## 2026-12-22 · Publication and receipt
+
+The public proof and code matched the local files byte for byte at
+[9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186).
+Erdős Problem a Day returned HTTP 200 and confirmed that submission
+[yjakrp](https://erdosproblemaday.com/submission/yjakrp) was queued as
+a partial result under David Rosa with AI involvement disclosed. The
+verdict is pending. Check for objections before citing external review.

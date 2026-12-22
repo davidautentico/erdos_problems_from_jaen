@@ -40,3 +40,10 @@ python3 problems/1186/code/check.py
 ```
 
 The program tests finite examples. The asymptotic proof is independent of it.
+
+## Submission
+
+[Revision 9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186)
+was submitted as a partial result on 22 December 2026. The site confirmed
+receipt under [yjakrp](https://erdosproblemaday.com/submission/yjakrp).
+That link becomes available if the site publishes its review.
