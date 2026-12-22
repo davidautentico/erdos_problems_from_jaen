@@ -830,3 +830,12 @@ requests, starting with the three-row example. For a proof, check
 whether this makes a failed level require dense obstructions of
 both parities and whether the final enlargement of the initial
 grid survives the added odd omissions.
+
+## 2026-12-22 · Simultaneous repair submission
+
+The [proof, checker and notes at bb87ec2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bb87ec27647aecf912617259eed375a12e554d77/problems/287)
+matched the published files byte for byte. After the hourly limit
+cleared, Erdős Problem a Day acknowledged partial submission
+`ses2v3` signed David Rosa. It disclosed AI development and review,
+described both remaining obstructions and included the local
+three-row conflict and its recovery. Email review is pending.

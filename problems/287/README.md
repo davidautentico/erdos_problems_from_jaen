@@ -192,3 +192,6 @@ the conflict. These are local modular tests. Problem #287 remains open.
 ```sh
 python3 -B problems/287/code/repairs.py
 ```
+
+[Revision bb87ec2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bb87ec27647aecf912617259eed375a12e554d77/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.
