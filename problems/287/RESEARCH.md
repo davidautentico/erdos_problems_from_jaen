@@ -436,8 +436,8 @@ widening the surviving prime interval to $(M/K^2,M/K]$, improving
 the log denominator bound to $(1-o(1))M/K$. It then checked the
 revised proof, independently reconstructed both finite sweeps,
 traversed the small exceptions and checked all 240 dyadic blocks.
-No substantive objection remained. These are AI checks. Priority
-and external validation are unconfirmed.
+No substantive objection remained in these AI checks. Priority
+remains open.
 
 ### Genuine obstruction and next experiment
 
@@ -467,8 +467,13 @@ contains the proof, checker and certificate. Their public copies
 matched the local files, and regeneration reproduced the certificate
 byte for byte. After the hourly limit cleared, Erdős Problem a Day
 acknowledged receipt `gvuukt` as a partial result signed David Rosa.
-The submission disclosed AI development and review. Email review
-is pending.
+The submission disclosed AI development and review.
+
+The [current proof, Section 1](proofs/mandatory.md#1-a-common-dilation-for-the-initial-levels)
+explicitly assigns a separate list of $h_0$ candidates to each extra
+width site. Only the residue-group lists require a common scaled
+residue. The existing $11002\sqrt r$ bound on the number of lists
+covers both groups, so the union bound and theorem are unchanged.
 
 ## 2026-12-22 · Propagation across prime rows
 

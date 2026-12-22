@@ -94,10 +94,13 @@ prime-power part is at most $wT<U$.
 Here is the sparse selection needed before dilation. Use Sections
 2–4 of the [switch proof](switches.md) at scale $N$, stopping at
 $T<N^{0.26}$, with no prime band removed. The seven starting blocks
-have $O((\log N)^{0.65})$ sites. All subsequent sites can be given
-**$h_0$ disjoint alternatives each**, for a fixed integer $h_0>14a+1$, of the same scaled residue at
-that step for the residue group. The extra sites used for width
-need no residue prescription. To check this enhancement:
+have $O((\log N)^{0.65})$ sites. Fix an integer $h_0>14a+1$.
+At each subsequent level, assign a separate list of $h_0$ candidate
+sites to every member of the residue group and to **each extra site
+used to increase the interval width**. All lists are pairwise disjoint.
+Within each residue-group list the candidates have the same scaled
+residue at that level. The candidates in a width list need no prescribed
+residue. The following counts ensure that we can form both kinds of list.
 
 * At the small levels in Section 3, writing $V$ as there, discard
   residue classes with fewer than $h_0$ choices. This loses at most
@@ -108,9 +111,11 @@ need no residue prescription. To check this enhancement:
 * At the levels in Section 4 the same argument loses at most
   $h_0 r=o(q^{1.7}/\log^2 q)$. In both ranges there are far more
   than $h_0\cdot11002\sqrt r$ sites, including for the bounded
-  primes using the repetition rule. Sites belonging to different
-  levels are disjoint by divisibility by the new modulus but not
-  the preceding one.
+  primes using the repetition rule. After allocating at most
+  $1000\sqrt r$ residue-group lists, we can therefore form
+  $\lceil10000\sqrt r\rceil$ width lists from unused sites.
+  Lists at different levels are disjoint because each candidate
+  divides the new modulus but does not divide the preceding one.
 
 Thus there are $O(T^{3/2})$ lists of size $h_0$. Choosing any one
 from each list maintains the width induction of that proof. The
@@ -152,8 +157,9 @@ $\sum_{b_i\le K}1/B\le\prod_{l\le K}\sum_{e\ge0}(e+1)^h/l^e
 =(\log M)^{o(1)}$ by the prime reciprocal estimate. This proves
 the probability bound after summing and normalizing.
 
-A union bound protects every starting site and at least one site
-of every list. Scaling all reciprocal sums by $1/w$ proves the
+A union bound protects every starting site and at least one candidate
+in every list of either kind. Choose one protected candidate from
+each list. Scaling all reciprocal sums by $1/w$ proves the
 initial interval assertion. Its width dominates $K^6/M$.
 
 ### 2. A protected rectangle at every later prime power
