@@ -26,6 +26,7 @@ Every forbidden triple must lose at least one member. A set of omitted integers 
 | [Terminal ranks](proofs/frontier.md) | $\alpha\le 0.827549195312679$ conditionally | Khanukov’s v0.4 draft, two Koch tables and the stated assumptions on where omissions occur |
 | [Separate reconstruction](proofs/overlap.md#6-what-the-reconstruction-recovers) | $\alpha\le 0.828333464205933$ conditionally | Specified ranks and v0.3 packing inputs, without the global coefficient from iteration 23 |
 | [Minimum-cover exchanges](proofs/exchange.md) | $\alpha\le 0.828173418368533$ conditionally | Same inputs as the separate reconstruction, with joint projections and exchanges below 773 |
+| [Multiple replacements](proofs/rotation.md) | $\alpha\le 0.828168401685621$ conditionally | Same rank and exterior inputs, with [exact local tradeoffs](proofs/surcharge.md) and a [limitation from 727](proofs/drawdown.md) |
 | [Proposed combination](proofs/overlap.md#3-a-sufficient-condition-on-iterations-14-17-and-23) | **Target only** $\alpha\le 0.827495987423160$ | The allowable loss is 4.354616974 omissions per million. This has yet to be proved. |
 
 The audit excludes vertices in triples whose prime factors after dividing out the common gcd are all at most 160,000. It also excludes vertices with at least two prime factors in $(257,160000]$, counted with multiplicity. These exclusions account for the identified internal ranks from iteration 23. The remaining inherited omissions still need to be located.

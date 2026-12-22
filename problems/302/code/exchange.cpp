@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iostream>
 #include <numeric>
+#include <string>
 #include <vector>
 using namespace std;
 constexpr int X=63000000;
@@ -42,7 +43,8 @@ void remember(Edge t){
 // without private edges can be removed at no cost.
 vector<int> head(X+1,-1),priv(X+1);
 struct Node{int edge,prev;};
-void trim(vector<Event>& e,ofstream& out){
+long long swaps=0,multiple=0;
+void trim(vector<Event>& e,ofstream& out,bool rotate){
     vector<Node> nodes;
     for(auto t:e)if(t.start<=X)
         for(int w:{t.a,t.b,t.c})++freq[w];
@@ -75,10 +77,31 @@ void trim(vector<Event>& e,ofstream& out){
             }
             if(count==1)++priv[owner];
             if(count==0){
-                for(int w:{t.b,t.c})if(freq[w]>freq[pick])pick=w;
+                // Count prior private triples whose sole owner can be
+                // released upon selecting w. Scores guide choices only.
+                auto score=[&](int w){
+                    int hits=0;
+                    if(rotate){
+                        int limit=32;
+                        for(int k=nodes[head[w]].prev;k!=-1 && limit--;k=nodes[k].prev){
+                            auto u=e[nodes[k].edge];
+                            if(used[u.a]+used[u.b]+used[u.c]!=1)continue;
+                            for(int x:{u.a,u.b,u.c})if(used[x] && priv[x]==1)++hits;
+                        }
+                    }
+                    return make_pair(hits,freq[w]);
+                };
+                auto best=score(pick);
+                for(int w:{t.b,t.c}){
+                    auto cur=score(w);
+                    if(cur>best){pick=w;best=cur;}
+                }
+                int before=cost;
                 queue.clear();
                 change(pick,true);
                 for(int y:queue)if(!priv[y])change(y,false);
+                swaps+=cost<=before;
+                multiple+=cost<before;
             }
             ++i;
         }
@@ -95,7 +118,9 @@ int main(int argc,char**argv){
 #ifdef NDEBUG
     return 2;
 #endif
-    if(argc!=4)return 1;
+    if(argc!=4 && argc!=5)return 1;
+    bool rotate=argc==5 && string(argv[4])=="rotate";
+    if(argc==5 && !rotate && string(argv[4])!="full")return 1;
     ofstream out(argv[1],ios::binary);
     ofstream trimmed(argv[2],ios::binary),control(argv[3],ios::binary);
     for(int p=2;p<=X;++p)if(!last[p])
@@ -109,7 +134,7 @@ int main(int argc,char**argv){
     }
     for(auto t:seed[3])for(int i=1;i<=X/t.c;++i)
         if(last[i]<=3)remember({t.a*i,t.b*i,t.c*i});
-    for(int p:primes)if(p>=5 && p<773){
+    for(int p:primes)if(p>=5 && (argc==5 || p<773)){
         vector<Event> e;
         auto add=[&](Edge t){
             int x=0;
@@ -157,10 +182,12 @@ int main(int argc,char**argv){
             remember({t.a,t.b,t.c});
             for(int w:{t.a,t.b,t.c}){used[w]=0;freq[w]=0;}
         }
-        trim(e,trimmed);
+        swaps=multiple=0;
+        trim(e,trimmed,rotate);
         for(auto& t:e)t.start=t.c;
         sort(e.begin(),e.end(),[](Event a,Event b){return a.c!=b.c?a.c<b.c:a.a<b.a;});
-        trim(e,control);
+        trim(e,control,rotate);
+        if(rotate)cout<<swaps<<" "<<multiple<<" ";
         cout<<p<<" "<<e.size()<<" "<<delayed<<" "<<cost<<endl;
     }
     assert(out && trimmed && control);

@@ -356,3 +356,74 @@ compute and report on the second sample file. Its final target
 assertion then fails as expected.
 
 Erdős Problem a Day acknowledged partial submission `aqhkva` for the [exchange note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/786b9c83103f9fa4347b3f47bdacaab846699fee/problems/302/proofs/exchange.md), signed David Rosa with AI assistance disclosed. External review pending.
+
+## 22 December 2026 · Paying for multiple replacements
+
+[Budget theorem](proofs/surcharge.md). Starting by optimizing the
+new edges alone can prevent an optimal union, even if the old
+cover is then completely reoptimized. At the prime additions 5 and
+7 at heights 162 and 175 this costs one and two extra vertices.
+Explicit one-out, seven-in replacements attain net cost six.
+At 175 each addition meets at least three previously missed
+new triples.
+
+For primitive cutoffs 3 and 5, [39 intervals](code/surcharge.tsv)
+give the exact extension tradeoff on all blocks of height below 384.
+In the full families first optimizing the new edges costs at least
+1553N/324000 − O(1) extra vertices. To reach a combined minimum one
+must allow at least 1939N/324000 − O(1) vertices beyond the minimum
+for the new edges alone. Section 3 gives the full limiting budget
+curve by linear programming duality with uniform finite-size error.
+These excesses cannot be added to the density credits.
+
+[Projection experiment](proofs/rotation.md). An old edge qualifies for
+removal when every incident old edge meets the chosen new cover.
+The original attempt to price only the induced matching at 162 and
+175 did not attain the exact exchange prices. At 540 two disjoint
+edges qualify together even though one lacks two leaves.
+An independent divisor-based check verified 141269 covers and their
+matching certificates. The 25222 discounts counted with repetition
+changed only 195 projected ranks and can add at most 2.268334434
+per million with the other prices fixed. In the streaming covers
+we also prioritized vertices that permit several previous selections
+to be dropped. Rechecking private edges is necessary since potential
+deletions can conflict.
+
+[Limitation at 727](proofs/drawdown.md). Replacing the whole excess by
+a grid envelope wasted the exact integrated correction data. Instead
+bound just the difference from the running maximum after removing
+known child jumps. The resulting ceiling lower endpoint for this
+method is 0.827497863788766 with the original early stages frozen.
+Even retaining the combined gains below 727, the lower endpoint
+is 0.827496065086499, above the target by 0.077663339 per million.
+The stronger calculation subtracts the part already earned by
+anchors at 727. This is a restriction on further reverse transfers,
+height monotonicity and ordinary splits. It does not exclude other
+rank inequalities or changes to the earlier profiles.
+
+The [670-stage table](code/rotation.tsv) gives a conditional ceiling
+of 0.828170253606722 for the expanded control and 0.828168401685621
+for the combined projection. Relative to the earlier 0.828173418368533
+the difference of the rounded ceilings is 5.016682912 per million.
+The target remains 672.414262461 per million away. The second-sweep
+samples match byte for byte. The upstream profiles and exterior
+packing assumptions are unchanged.
+
+Next, examine crossings at primes below 727 that meet nonisolated
+vertices. For each crossing, condition on which of its endpoints
+can lie in minimum covers of the two child graphs. A crossing
+missed by every child optimum forces one additional omission.
+To combine several such gains require disjoint witnesses with
+certified cost for every boundary choice. Start with heights near
+the first affected projections at primes 241 through 281 and test
+the gains after the full closure. A forward inequality of this kind
+is outside the 727 obstruction.
+
+Three GPT-6 reviewers checked the budget theorem, the replacement
+and projection routines, and the 727 obstruction. I corrected a
+missing final row in the budget table, supplied the intermediate
+stage witness at 175, and spelled out both midpoint weights. The
+39-row checker passed. Independent integration reproduced both
+727 endpoints and the combined and control ceilings. The large
+stages used saved intermediates. Full replay commands and the
+scope of the separate witness check are in the projection note.

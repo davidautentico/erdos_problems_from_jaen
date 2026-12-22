@@ -14,6 +14,9 @@ import joint_limit
 
 TABLE=Path(__file__).with_suffix('.tsv')
 G=rebuild.GRID
+EXTERIOR=(Q('0.0001743788090915927106')+Q('0.0000069278581574980589')
+         +Q('0.000058721198407')+Q('0.000000035718269919384439'))
+
 
 
 def records(file):
@@ -31,8 +34,7 @@ def integrate(rows, labels=('previous','single','joint')):
         for k,v in enumerate(values):
             totals[k]+=rho*v/G
         rho*=Q(p-1,p)
-    ext=(Q('0.0001743788090915927106')+Q('0.0000069278581574980589')
-         +Q('0.000058721198407')+Q('0.000000035718269919384439'))
+    ext=EXTERIOR
     for tag,t in zip(labels,totals):
         print(tag,'internal floor',int(t*10**15),
               'upper ceiling',-((-(1-t-ext)*10**15)//1))
@@ -42,7 +44,7 @@ def integrate(rows, labels=('previous','single','joint')):
     print('gap ceiling',-((-(1-totals[2]-ext-Q('0.827495987423160'))*10**15)//1))
 
 
-def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None):
+def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None,release=None,verifier=None):
     with TemporaryDirectory() as tmp:
         w=Path(tmp)
         with zipfile.ZipFile(archive) as z:
@@ -65,6 +67,11 @@ def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchang
         assert joint_limit.compute(w/'b')==records(joint_limit.FILE)
         run('counts',[blocks,w/'blocks'])
         command=[transfer,w/'b',w/'costs',w/'exact',w/'blocks']
+        if release:
+            from rotation import project_and_check
+            project_and_check(run,w,command,exchange,release,verifier)
+            run('three',args+[w/'extended'])
+            return records(w/'three')
         if exchange:
             from exchange import validate
             files=[w/'delay',w/'trim',w/'plain']
