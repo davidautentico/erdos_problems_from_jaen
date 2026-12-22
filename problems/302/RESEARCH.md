@@ -166,3 +166,7 @@ The candidate set is contained in Cambie's set plus a single residue class on (N
 ### Review
 
 A separate GPT-6 reviewer checked the probability argument, sieve hypotheses, limiting steps and constants. The reviewer noted that the initial script lacked the promised rational checks. I added bounds(), clarified the weak inequality for u and had the reviewer rerun the checks and all nine examples. The final automated verdict had no outstanding objections. No human review is claimed.
+
+### Seventh submission
+
+Erdős Problem a Day acknowledged the [middle-denominator note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/607eb43a83bf40daa0a261fee9c6e2f9d666db5b/problems/302/proofs/middle.md) as partial submission `3mgybz`, signed David Rosa with AI assistance disclosed. External evaluation pending.
