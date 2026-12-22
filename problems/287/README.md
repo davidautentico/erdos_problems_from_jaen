@@ -62,3 +62,7 @@ python3 problems/287/code/squares.py
 
 See the [research log](RESEARCH.md) for the exact witnesses, review
 and remaining obstacle.
+
+[Revision 6a2c6c0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/6a2c6c008877bbf4d84810daf5349983e1d201c9/problems/287)
+was submitted separately as a partial result on 22 December 2026.
+Review is pending.

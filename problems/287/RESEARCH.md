@@ -220,3 +220,17 @@ a separate prime sieve. I made the endpoint condition explicit,
 explained why shared odd multiples survive, and included the reviewer's
 refinement using the size of the least positive solution. No mathematical
 objection remains on the stated scope. External review is pending.
+
+## 2026-12-22 · Second submission
+
+Published [revision 6a2c6c0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/6a2c6c008877bbf4d84810daf5349983e1d201c9/problems/287).
+Both proofs and both new scripts matched their public copies byte for
+byte. Erdős Problem a Day confirmed receipt `dfgw77` for David Rosa,
+classified as partial and queued for email review. The submission
+disclosed AI development and review.
+
+A concrete starting example for the switch investigation came from
+the reviewer. At $M=272$ and $p=17$, the cofactor sets
+$\{6,8,16\}$ and $\{8,10,15,16\}$ both sum reciprocally to $17/48$.
+Each therefore contributes $1/48$ after scaling by $1/17$ and keeps
+the endpoint. A useful switch would need a nonzero difference.
