@@ -304,3 +304,53 @@ Next, target the stages below 773. A joint cover of the deleted edges can waste 
 The separate full divisor enumeration rebuilt 174752680 triples and verified the nested prices for all 1314 intervals. The baseline sample file matched the prior sweep byte for byte and all 670 baseline integrals matched. The individual stages of the long replay were tested with their saved intermediates. The new one-command wrapper was checked by inspection and short replay. Neither the tests nor the GPT-6 reviews establish the imported hypotheses.
 
 Erdős Problem a Day acknowledged partial submission `fjz79g` for the [joint price calculation and stage-773 obstruction](https://github.com/davidautentico/erdos_problems_from_jaen/blob/95ef0014ce371765d3d3f08955699040a4b1149e/problems/302/proofs/joint-prices.md), signed David Rosa with AI assistance disclosed. External review pending.
+
+## 22 December 2026 · Minimum-cover exchanges below 773
+
+[Exchange note](proofs/exchange.md) and [finite verification](code/nesting.py).
+For primitive cutoffs 3 and 5 any pair of minima loses at least
+203N/194400 − O(1) old vertices. For 5 and 11 the corresponding
+lower bound is N/8085 − O(1). Heights 112–119 admit nested optima
+for each adjacent pair through 7 but no nested endpoint pair.
+In the stage graphs at heights 162 and 175 every fixed earlier minimum
+costs seven additions while replacement costs six net. None of these
+forced changes can simply be credited as new omissions.
+
+Restricting the old witness to the first incidence of its center
+was ineffective. Allowing all witnesses with two leaves delayed 2526
+of 118056697 edges. Removing vertices with no private edge gave a
+stronger control. Delays improved 11475 samples over that control,
+but even their persistent forward envelope is only 144.393745205
+per million. The [773 obstruction](proofs/joint-prices.md#4-a-limitation-even-with-optimal-joint-covers)
+also applies to exact net increases under its frozen-stage restriction.
+The earlier majorant evaluated at 769 instead gives only
+0.827490138132337 as a lower endpoint on achievable ceilings, too
+weak to rule out the target there.
+
+[Integrated comparison](proofs/exchange.md#3-integrated-comparison).
+The conditional ceiling with the same rank and exterior inputs falls
+from 0.828173542945073 to 0.828173444672132 by trimming and to
+0.828173418368533 with exchanges. The remaining gap to the target is
+677.430945373 per million. All 670 baseline sums agree and the sample
+stream matches byte for byte. The previous projection also reproduced
+byte for byte with the optional arguments omitted. The new stages used
+saved inputs. The upstream profiles remain assumptions.
+
+Next, test changes that remove a vertex of an earlier minimum and
+replace it with several already budgeted vertices of the new cover.
+Start with heights 162 and 175. For a chosen new set S, delete old
+edges hit by S and certify a fall in the remaining old minimum by
+branching on a small subfamily with all possible boundary choices.
+A fall of one pays for a replacement even where the two-leaf rule
+cannot. Measure the effect after the terminal stage.
+
+Two GPT-6 agents reviewed the reasoning and computations. Independent
+enumeration confirmed the finite minima, compulsory vertices and
+extension costs. I added a nested example showing why the doubled
+excess is needed locally and an explicit assertion for the envelope.
+The second reviewer checked simultaneous replacements, price streams,
+projected differences and final rational arithmetic. No objections
+remain from that review. The log entry at 769 is exploratory and can
+be reproduced by setting CUT to 769 in joint_limit.py and running
+compute and report on the second sample file. Its final target
+assertion then fails as expected.

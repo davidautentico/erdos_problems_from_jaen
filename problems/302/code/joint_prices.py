@@ -20,7 +20,7 @@ def records(file):
     return [tuple(map(int,l.split())) for l in Path(file).read_bytes().splitlines()]
 
 
-def integrate(rows):
+def integrate(rows, labels=('previous','single','joint')):
     previous=records(sweep.TABLE)
     assert len(rows)==len(previous)==len(rebuild.PS)
     rho=Q(1)
@@ -33,16 +33,16 @@ def integrate(rows):
         rho*=Q(p-1,p)
     ext=(Q('0.0001743788090915927106')+Q('0.0000069278581574980589')
          +Q('0.000058721198407')+Q('0.000000035718269919384439'))
-    for tag,t in zip(('previous','single','joint'),totals):
+    for tag,t in zip(labels,totals):
         print(tag,'internal floor',int(t*10**15),
               'upper ceiling',-((-(1-t-ext)*10**15)//1))
     # Allow one rounding unit per possible interval at every stage.
     error=Q(len(rows)*63000000,G)
-    print('joint over single, lower gain',(totals[2]-totals[1]-error)*10**15//1)
+    print(labels[2], 'over', labels[1], 'lower gain',(totals[2]-totals[1]-error)*10**15//1)
     print('gap ceiling',-((-(1-totals[2]-ext-Q('0.827495987423160'))*10**15)//1))
 
 
-def replay(prices,stage,project,blocks,transfer,front,data,archive,cells):
+def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None):
     with TemporaryDirectory() as tmp:
         w=Path(tmp)
         with zipfile.ZipFile(archive) as z:
@@ -64,7 +64,16 @@ def replay(prices,stage,project,blocks,transfer,front,data,archive,cells):
         assert sweep.collect(w/'one',w/'two',w/'events',w/'log')==records(sweep.TABLE)
         assert joint_limit.compute(w/'b')==records(joint_limit.FILE)
         run('counts',[blocks,w/'blocks'])
-        run('extended',[transfer,w/'b',w/'costs',w/'exact',w/'blocks'])
+        command=[transfer,w/'b',w/'costs',w/'exact',w/'blocks']
+        if exchange:
+            from exchange import validate
+            files=[w/'delay',w/'trim',w/'plain']
+            run('stats',[exchange,*files])
+            run('extended',command+files)
+            validate(files,records(w/'stats'),w/'extended')
+            run('three',args+[w/'extended'])
+            return records(w/'three')
+        run('extended',command)
         joint_test.check_costs(w/'blocks')
         joint_test.envelope(w/'extended')
         run('three',args+[w/'extended'])
