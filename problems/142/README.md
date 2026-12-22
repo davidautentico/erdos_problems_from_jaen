@@ -59,6 +59,16 @@ For a uniform free sample, let $M_{d,0}$ count the step-$d$ progressions all of 
 
 The [induced example](proofs/step-obstruction.md) shows why even a tiny counting deficit is insufficient on its own. For triples and **any** prescribed $1\le d\le N/400$, there exist connected subsets $S\subseteq[N]$ with $\log_2 F(S)-r(S)=o(1)$ but $G_d(S)/F(S)=N^{1-o(1)}$. Section 7 explains why the examples contribute exponentially little to the count on the full interval.
 
+### How often is the maximum small?
+
+Write $\Phi=\max_d M_{d,0}$ and $\Delta=H-r_k(n)$. A sample has $\Phi=0$ exactly when it lies in a unique inclusion-maximal free set. The [extension argument](proofs/extension-cubes.md) and [disjoint progression argument](proofs/exponential-plateau.md) give the equivalence
+$$
+ H\sim r_k(n)\quad\Longleftrightarrow\quad \Pr(\Phi=0)\ge 2^{-o(H)}.
+$$
+For each fixed $\delta>0$, the extension bound gives $\Pr(\Phi<n^\delta)\ge n^{-O(1)}$ if $\Delta=O(\log n)$. The all-length probability question is equivalent to a lower bound on the number of free sets needed to realize every trace on every support with few progressions per step. On an exceptional plateau of parameter $\beta>\delta$, the probability would be at most $2^{-cH}$.
+
+A [connected induced example](proofs/small-maximum-obstruction.md) has $\Delta=(\log_2 N)^2+O(1)$ and $\Pr(\Phi<N^\delta)=(1+o(1))2^{-\Delta}$ for each fixed $0<\delta<1$. This shows why an argument using only the deficit can fail. The example is exponentially rare under the full interval law.
+
 ### How large would two entropy drops have to be?
 
 The [blocking and entropy argument](proofs/blocking-entropy.md) compares entropy densities at $n$ and at shorter lengths down to $n/\ln n$. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
@@ -120,6 +130,10 @@ Run `python3 problems/142/code/run_conflicts.py` for the two counts of the same 
 For the second-moment proof, run `python3 problems/142/code/available_degrees.py` and `python3 problems/142/code/light_runs.py`. They check the decoding, graph comparison and counts of pairs of runs on small intervals. Run `python3 problems/142/code/moment_separation.py` for the integer and rational bounds on the induced example.
 
 Run `python3 problems/142/code/run_moments.py` for the cut likelihood identities, ordered repairs, changes under single deletions and the counting map for typical samples.
+
+### Unique extensions and small maxima
+
+Run `python3 problems/142/code/extension_cubes.py` with Python 3.10 or later. For $k=3,4,5$ through length 15 it checks the greedy map, reconstruction for each outside set, and availability after clearing a neighborhood. The columns count free sets, maximum size, unique extensions, outside groups, collisions within groups, trace tests, neighborhood trials and empty neighborhoods. Trace tests and independent maximal-extension counts run only through length 10. Run `python3 problems/142/code/tilted_maximum.py` for rational bounds on the $D=64$ induced example.
 
 ### Blocking entropy and fixed steps
 
@@ -294,4 +308,4 @@ The log records five further partial submissions on 22 December 2026. A receipt 
 
 ## Contribute
 
-The [next experiment](RESEARCH.md#2026-12-22--the-prescribed-step-peak-and-an-obstruction-to-entropy-arguments) concerns full intervals. Fix a step, condition on sites outside several parallel runs and count insertions that create exactly one progression. Track the probability of each exterior pattern. A pattern can permit many insertions yet be too rare to affect the full count.
+The [current question](proofs/extension-cubes.md#5-using-many-supports-instead-of-a-single-maximum) asks how many free sets are needed to reproduce all restrictions to supports with few progressions of any one step. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
