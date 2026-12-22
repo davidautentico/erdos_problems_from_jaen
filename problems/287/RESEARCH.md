@@ -469,3 +469,115 @@ byte for byte. After the hourly limit cleared, Erdős Problem a Day
 acknowledged receipt `gvuukt` as a partial result signed David Rosa.
 The submission disclosed AI development and review. Email review
 is pending.
+
+## 2026-12-22 · Propagation across prime rows
+
+The [new proof](proofs/rows.md) and [solver](code/rows.py) change
+the starting set before the grid construction. At $V=M/\log^a M$,
+$a>1$, let $D$ be the lcm through $V$. For each prime $p$, its row
+consists of the multiples of the first power $Q_p>V$. The modular
+constraint on all of these disjoint rows together says exactly that
+the reciprocal sum has denominator dividing $D$. Every consecutive
+pair of row sites has to contribute at least one inclusion.
+
+### Reduction and related work
+
+Write $L=\log M$, $u=\log L$ and let $B$ be the first height with
+at least $M$ distinct rational reciprocal subset sums. Except for
+$O_{a,\delta,N}(M/(BLu^N))$ rows for every fixed $N$, the rows still
+needing individual choices have $(1-\delta)B<M/p<CB$. Shorter rows
+have no nonempty choice. Longer rows can correct the modular sum
+even with all contacts and endpoints prescribed. This conclusion
+applies also to subsystems, for which large mandatory pairs need
+not already give a contradiction.
+
+* [Pengcheng Chen, Recursive Entropy and Optimal Modular Coverage
+  of Harmonic Subset Sums](https://hexagonmath.org/pdf/2611.01291v1),
+  especially Theorems 1.2, 1.3 and 8.2 and Sections 2, 6 and 7,
+  supplies the counting scale, short-row method and reconstruction
+  ideas. The first attempt used uniform measures on distinct values.
+  That gave coverage but did not count subsets after deletions.
+  The revised argument derives large sets with distinct subset sums
+  by induction and localizes them by dilation. In the middle block
+  the product residues recover the outer residues without using the
+  small outer denominators as sites. This yields fair-bit mixing in
+  the upper half at height $O(B)$ after arbitrary deletions up to
+  $\lfloor\exp(\gamma B/(2L))\rfloor$ for almost all primes in
+  the stated range. Chen's Theorem 8.2 has a different deletion
+  budget at the larger height $O(Lu)$.
+* The [arithmetic large sieve](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/arithmetic%20large%20sieve%20intro.pdf)
+  bounds contacts between rows. [Peng's preprint](https://hexagonmath.org/pdf/2612.00039v1)
+  gives the separate eventual obstruction for the full system. No
+  step here lowers his explicit threshold to the verified finite range.
+
+### Finite experiments
+
+Run `python3 -B problems/287/code/rows.py`. With and without elimination
+the solver agrees with exact gap-path enumeration on all 2,051 tested
+triples through $M=20$. Independent integer enumeration of the contact
+patterns certifies two paths, on four primes for 427–609 and five
+for 13118–13244. Neither path contains an edge whose two ends are
+individually forced absent. Every internal row can cover either of
+its two edges separately and cannot cover both. Each contradiction
+is inclusion-minimal in the selected subsystem at $m=2$ throughout
+569–609 and 13119–13244 respectively. Other primes can supply direct
+obstructions. These checks do not extend the known finite range.
+
+The optional [full cutoff sweep](code/row_sweep.py) tests all
+$3\le M<3000$ with $m$ in
+$\{2,\lfloor M/3\rfloor+1,\lfloor10M/27\rfloor+1\}$.
+All 8,973 distinct endpoint pairs gave a negative result for the
+search for a stronger conflict. Starting at $V=\lfloor\sqrt M\rfloor$,
+a row failing with its required endpoints remains unchanged until
+$V$ reaches $Q_p$. Two adjacent forced omissions persist until at
+least the smaller of the two row thresholds. Jump to the largest
+lower bound so obtained and repeat. In every case the full row
+test was feasible at the first cutoff without a direct conflict,
+and therefore at every higher cutoff by lcm divisibility. Thus
+these experiments detect additional propagation only in selected
+subsystems. The reviewer checked the logic of this sweep separately.
+
+The tempting criterion of passing the modular tests and having enough
+weight in optional deletions fails. At $(m,M,V)=(190,570,400)$ the 353
+divisors of $D$ in the interval respect the gaps. Removing 139 eligible
+even sites takes the sum from about 1.04356 to 0.60240. Exact fractions
+check the inequalities. The four-prime path precludes equality.
+
+### What lifting needs
+
+At $m=\lceil M/3\rceil$, $K=L^b$, $b>1$, $V=M/K^{12}$, only
+odd holes can interfere with the even deletions in the previous
+grid. The initial dilation can avoid neighbours of all row sites.
+For later corrections, excluding square divisibility at the two
+protecting primes handles all prime powers above $M/K$. Each remaining
+row can touch at most one site of any given correction rectangle.
+The upper-half correction for long rows is disjoint from the band
+where the grid needs odd neighbours. Therefore if the relaxation is
+feasible but equality is impossible, after reconstructing the long
+rows, more than $\eta K^6$ distinct exceptional rows must have odd
+holes next to a **single** lower-level rectangle, for an absolute
+$\eta>0$. Section 4 gives the precise quantifiers and a sufficient
+condition for equality.
+
+### Review, blocker and next step
+
+A separate Codex subagent checked the analytic proof, suggested the
+inductive bound for dissociated sets, and reviewed the revised proof
+including the final local concentration argument. It independently
+checked the path patterns by rational enumeration and the lifting
+example, and verified the checker rejects optimized mode with
+assertions disabled. No objection remained in this AI review.
+Human verification and priority remain open.
+
+The current bound counts exceptional rows globally. It allows far
+more than $K^6$ neighbours at a particular rectangle. Also, propagation
+can prove infeasibility only where we can force conflicts. The two
+short paths provide no such conflict uniformly in the remaining
+finite range. Neither a proof nor a counterexample to #287 follows.
+
+Next, vary the protecting primes and the dilation at a fixed lower
+power $q$. A failure would have to obstruct every permissible
+rectangle there if all other levels can already be completed.
+Count how many of these alternatives one exceptional row can hit,
+keeping track of repeated cofactors across different dilations.
+The one-hit argument so far only controls a single rectangle.

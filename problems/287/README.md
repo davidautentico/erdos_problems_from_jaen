@@ -120,3 +120,27 @@ See the [research log](RESEARCH.md) for verified scope and open cases.
 
 [Revision e236c99](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e236c9992753f496bf0f59224e5abdd227da878b/problems/287)
 was submitted as a partial result on 22 December 2026. Review is pending.
+
+## Prime rows and exact lifting
+
+The [row reduction](proofs/rows.md) tests whether the reduced
+denominator divides $D=\operatorname{lcm}(1,\ldots,\lfloor M/\log^a M\rfloor)$
+for fixed $a>1$. Short rows usually force omissions. Long rows
+usually let us prescribe every site adjacent to another row.
+An interval estimate for random reciprocal subset sums bounds the
+exceptional set. The test retains all prime powers above the cutoff.
+
+For first denominator $\lceil M/3\rceil$ and $a>12$, Section 4
+gives a sufficient condition for turning a passing assignment into
+sum one. If the test passes but exact completion is impossible,
+many exceptional rows must interfere with a single lower prime-power
+correction. The proof does not rule this out or settle #287.
+
+The [exact solver](code/rows.py) checks two minimal contradictions
+on selected rows and a finite example where the modular test passes
+but equality fails.
+
+```sh
+python3 -B problems/287/code/rows.py
+python3 -B problems/287/code/row_sweep.py
+```
