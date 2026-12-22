@@ -839,3 +839,124 @@ cleared, Erdős Problem a Day acknowledged partial submission
 `ses2v3` signed David Rosa. It disclosed AI development and review,
 described both remaining obstructions and included the local
 three-row conflict and its recovery. Email review is pending.
+
+## 2026-12-22 · Coordinated odd and even deletions
+
+[Proof](proofs/parity.md) · [Checker](code/parity.py)
+
+### What the single switch accomplishes
+
+For each buffer $c$ strictly between $0.35M$ and $0.48M$, keep $c$
+included. Permit one parity of deletions on the left of the band
+and the other on the right, with only even deletions outside the
+band in the lower rows. Keep the high row unrestricted apart from
+the local constraints. Run `python3 -B problems/287/code/parity.py`.
+
+| Maximum | High prime | Lower primes | Buffers tested per order | Even then odd | Odd then even | Unrestricted band assignments |
+|---:|---:|---|---:|---:|---:|---:|
+| 339128 | 14431 | 7937, 9277 | 44087 | 2370 | 0 | 58 |
+| 16974 | 1997 | 599 | 2207 | 0 | 0 | 1 |
+
+The first case is the previous three-row conflict. The successful
+buffers form the integer interval $[148433,150802]$. In the second
+case, the only recovery deletes the lower multiples with cofactors
+11, 12 and 13 inside the band, requiring odd, even, odd. A single
+buffer fails in both orders. These are selected modular subsystems,
+without the full sum requirement. The checker groups buffers only
+where they impose identical constraints, compares with the row
+solver and checks each permitted assignment with integer weights.
+
+### Removing the fixed partition
+
+Put $L=\log M$, $u=\log L$ and $F=L^a$ for fixed $a>1$. Prescribe
+all bits on nondivisors of the lcm through $M/F$, with first
+denominator $\lceil M/3\rceil$. For levels $q=p^f$ between
+$M/F^{12}$ (exclusive) and $M/F$ (inclusive), put $J=M/q$.
+Count interior sites $qj$ with both neighbours clear, $p\nmid j$
+and largest prime factor of $j$ greater than $L$. A level is
+deficient below $2J/\sqrt u$ such sites.
+
+* With no deficiency, the high modular tests suffice for equality.
+  Consequently a failed assignment passing those tests needs a level
+  where almost every such cofactor is blocked. For odd $q$ each
+  parity has a positive proportion of candidates before blocking.
+  Powers of two have only even multiples.
+* For at most $L^C$ deficiencies, fixed $C>0$, one need only solve
+  an additional modular and adjacency problem on at most
+  $4L^{C+12a}$ sites. Mark deficient powers and close upwards at
+  each prime. Add further levels when their surviving counts become
+  too small, counting contacts with **maximal** marked parts. A
+  weighted version of the [walk argument](proofs/repairs.md#4-why-a-conflict-graph-must-be-large)
+  bounds the growth. The resulting equivalence is exact for the
+  fixed high assignment under the stated hypothesis.
+* Select nonadjacent sites of both parities by keeping isolated
+  independent random flags. The flag decisions for a single level
+  use disjoint neighbourhoods. Low rectangles can discard rows with
+  flagged neighbours. A bounded dependency graph controls these
+  losses. The [starting lists](proofs/mandatory.md) are protected
+  against all the higher levels by the stronger dilation sieve.
+  At final enlargement the neighbours of every new odd omission
+  together cost $o(1)$ in reciprocal mass.
+
+### A separate sharp modular threshold
+
+For prime $p$ and $J=(\log p)^a$, the largest subset of $[1,J]$
+whose reciprocal subset sums miss some residue modulo $p$ has size
+$(\rho(a)+o(1))J$ with $\rho$ the Dickman function. Near-extremal
+sets differ in $o(J)$ sites from the $\log p$-smooth integers.
+The proof counts small Fourier phases by grouping lifts with a
+common integer value. Groups with different values share few prime
+columns. The matching construction uses the divisors of the lcm
+through $(\log p)/2$. The numerical table gives exact results for
+small fixed heights, without estimating a limit.
+
+| Prime | Height 16 | Height 20 | Height 24 |
+|---:|---:|---:|---:|
+| 101 | 10 | 11 | 11 |
+| 257 | 11 | 12 | 13 |
+| 1009 | 13 | 15 | 16 |
+| 10007 | 16 | 18 | 20 |
+
+The checker branches on each cofactor, stopping when every residue
+is present or the remaining size cannot improve the maximum.
+It verifies the winning witness by explicit residue sets.
+
+### References
+
+* [Granville on Dickman's theorem](https://math.utoledo.edu/~codenth/Spring_13/3200/NT-books/Smooth_Numbers-Computational_Number_Theory_and_Beyond-Granville.pdf)
+  gives the smooth-number density.
+* [Chen, Lemma 7.1](https://hexagonmath.org/pdf/2611.01291v1) motivates
+  the common integer lifts. [Arithmetic large sieve, Theorem 0.1](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/arithmetic%20large%20sieve%20intro.pdf)
+  bounds the loss of cofactors without a suitable column prime.
+* [Peng](https://hexagonmath.org/pdf/2612.00039v1) supplies the separate
+  eventual obstruction for the full high tests. The new results here
+  give no reduction of his explicit threshold to the verified range.
+
+### Adversarial review and mathematical blocker
+
+A separate Codex subagent checked the Fourier estimate, Dickman
+threshold, weighted graph argument, upward closure and protection
+of the low grid. It independently reproduced both buffer sweeps
+and all twelve extremal counts. I clarified that the closure rule
+uses the maximal prime-power part and amended the checker to enforce
+the buffer even when it belongs to the high row. The reviewer checked
+the revisions. No objections remained in this AI review. External
+validation and priority are open.
+
+The earlier sieve permits $M\exp(-c_a L/\log L)$ levels with many
+contacts, exceeding every fixed power of $L$. It cannot establish
+the deficiency hypothesis uniformly. One missing digit can still
+matter. The sparse-graph estimate used here relies on short walks
+whose rational products are distinguishable to relative precision
+$1/M$. It does not justify the same conclusion for arbitrarily large
+sets. The high modular assignment itself must still be found or
+excluded. These barriers leave #287 unresolved.
+
+Next, test whether the same sparse graph controls changes to the
+original high assignment. For a deficient $q$, enumerate which
+blocking high sites can be included while preserving all modular
+choices and gap clauses. Restrict attention to cofactors with a prime
+factor above $L$. Try to release at least $2J/\sqrt u$ positions at
+every deficient level simultaneously by charging failed attempts to
+other deficient levels. Distinguish genuinely forced omissions from
+ones fixed by a particular choice of the high-row clauses.

@@ -195,3 +195,26 @@ python3 -B problems/287/code/repairs.py
 
 [Revision bb87ec2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bb87ec27647aecf912617259eed375a12e554d77/problems/287)
 was submitted as a partial result on 22 December 2026. Review is pending.
+
+## Coordinating odd and even deletions
+
+The [mixed-parity proof](proofs/parity.md) lets both parities use
+the whole interval. Fix compatible high-site choices and endpoints
+$\lceil M/3\rceil,M$. If completion fails despite passing the high
+tests, some lower prime-power level has almost all eligible sites
+blocked by prescribed neighbours. At odd levels this holds on both
+parities simultaneously.
+
+If at most $(\log M)^C$ levels are deficient for a fixed $C$, the
+proof reduces exact completion to modular tests on a further
+polylogarithmic number of sites. It also determines an asymptotically
+sharp [density threshold](proofs/parity.md#2-a-sharp-density-threshold-for-modular-reciprocal-sums)
+for incomplete modular reciprocal subset sums. The number of
+deficient levels is uncontrolled in general. **#287 remains open.**
+
+Run the [checker](code/parity.py) for exact buffer counts, a case
+requiring two parity changes and small extremal computations.
+
+```sh
+python3 -B problems/287/code/parity.py
+```
