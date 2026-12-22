@@ -90,6 +90,7 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Simultaneous repairs | [bb87ec2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bb87ec27647aecf912617259eed375a12e554d77/problems/287) | `ses2v3` |
 | Mixed parity | [84849ec](https://github.com/davidautentico/erdos_problems_from_jaen/tree/84849eccae61b3443ff7a8eb2100bd348d193eb8/problems/287) | `ushd5s` |
 | Sparse repairs | [443ffe0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/443ffe0a80501f6af2ca00649e20460d43f05aa6/problems/287) | `wcphz3` |
+| Actual residues and cycles | [db892d4](https://github.com/davidautentico/erdos_problems_from_jaen/tree/db892d4a9cef6ed1104f7d120db5d4d7ae3c0c4b/problems/287) | `ge4tvh` |
 
 ## Contribute
 

@@ -1249,3 +1249,14 @@ measure which formerly free neighbours become forced. Look
 for a decreasing potential or a certificate that this transfer
 must create an inconsistent component before any indispensable
 low-level grid protection is lost.
+
+## 2026-12-22 · Actual residue submission
+
+The [proof, checker and notes at db892d4](https://github.com/davidautentico/erdos_problems_from_jaen/tree/db892d4a9cef6ed1104f7d120db5d4d7ae3c0c4b/problems/287)
+matched the published files byte for byte. After the hourly limit
+cleared, Erdős Problem a Day acknowledged partial submission
+`ge4tvh` signed David Rosa for email review only. The submission
+described the exact residue test, the 13-prime example and its
+limitations, the weighted theorem and the missing uniform bounds.
+AI development and adversarial review were disclosed. External
+review is pending.
