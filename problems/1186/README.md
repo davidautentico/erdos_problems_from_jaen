@@ -12,7 +12,19 @@ formula for $\delta_k=\liminf_{n\to\infty} A(n;k)/n^2$ as $k\to\infty$.
 This uses the [catalog's formal interpretation](https://erdosproblemaday.com/problem/1186)
 of the guaranteed coefficient, without assuming convergence.
 
-## Partial result
+## Color-sensitive bound for length four
+
+[Proof and method obstruction](proofs/chains.md) · [Chain verifier](code/dyadic.py) · [Matrix verifier](code/spectrum.py)
+
+The third note proves $\delta_4>1/300$ by counting overlapping color
+patterns at steps $d,2d,4d$ and controlling their pair correlations.
+It also exhibits three-wise independent colorings that avoid monochromatic
+five-term progressions at every power-of-two step. Consequently, quadratic
+lower bounds on these chains alone cannot give a positive guarantee at
+length five. The note extends this obstruction to higher moments and
+many more steps. The general growth problem remains open.
+
+## Upper bound for growing lengths
 
 [Proof and comparison lower bound](proofs/bound.md) · [Exact arithmetic checks](code/check.py)
 
@@ -57,7 +69,18 @@ python3 problems/1186/code/check.py
 python3 problems/1186/code/windows.py
 ```
 
-Both programs test finite examples. The asymptotic proofs are independent of them.
+These two programs test finite examples. The first two proofs are independent of them.
+
+For the length-four proof run both verifiers below. They require NumPy
+(tested with Python 3.12 and NumPy 2.5.5). The third command runs optional
+small exhaustive checks. The integer margins in the matrix check may
+vary by platform. They must all be positive.
+
+```sh
+python3 problems/1186/code/dyadic.py
+python3 problems/1186/code/spectrum.py
+python3 -B problems/1186/code/test_chains.py
+```
 
 ## Submission
 

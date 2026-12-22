@@ -156,3 +156,73 @@ was queued for #1186. The submission was labeled partial, signed David
 Rosa and disclosed AI involvement. This follows the earlier upper-bound
 submission yjakrp. No public verdict was available for either at this check.
 The lower-bound obstruction and next experiment above remain current.
+
+## 2026-12-22 · Third investigation
+
+[Color-sensitive proof](proofs/chains.md) · [Reproduction](README.md#reproduction)
+
+The two earlier submission URLs returned no public verdict when checked.
+The goal was to get past the whole-host bound by using the actual
+color patterns. The new result is $\delta_4>1/300$. It is a fixed-length
+improvement and a limitation theorem for the proposed method.
+
+### Prior work and strategy changes
+
+* The [Dano submission](https://erdosproblemaday.com/submission/mj72zs)
+  and its [pinned manuscript](https://github.com/DanoTom/erdosexploration1/blob/7ee074b92320ad7bb97305f1d03d0f17cf997d4e/DRAFT_PROOF.md)
+  supplied the pair identity, the modulo-six decomposition and a benchmark.
+  We ran the pinned independent verifier on the author's 480-cell certificate.
+  It passed and reported a bound of approximately 0.00218924718. The new
+  proof has its own integer checks and does not assume this bound.
+* Initial numerical searches weighted relative steps and subtracted sums
+  of triangular distance kernels on entire chains. The tested combinations
+  fell short of the length-four benchmark. At length five the searches
+  with relative steps one and two gave no improvement on zero. These
+  exploratory objectives used approximate tail costs and are not bounds.
+* Instead of trying to bound the number of odd splits separately, we
+  kept the full residual cost of each split. Grouping the steps by the
+  exponent of two modulo three lets a 12-bit recurrence see three scales
+  at once. A direct enumeration of short words loses too much at block
+  boundaries. The dynamic program computes minima through length 257.
+  The weight can exceed one near zero because the residual still stays
+  nonnegative. Monotonicity of the kernel sections permits a direct
+  midpoint error estimate and a constant diagonal shift.
+* The search for a length-five analogue led to the random affine masks
+  on the Rudin–Shapiro sequence. See [Sobolewski](https://arxiv.org/abs/2204.05287)
+  for background on runs in pattern sequences. The obstruction in §5
+  extends to higher moments by elementary binary polynomial evaluation.
+  A separate table construction includes exponentially many odd parts
+  for pair tests.
+
+### Verification and review
+
+The [chain verifier](code/dyadic.py) computed residual lower bound
+0.017154425565251118 (display rounded), passing the rational comparison
+against 0.01715. The [matrix verifier](code/spectrum.py) checked all
+four reflection blocks with positive integer margins, the least being
+51,974,668,127 on this run. The two conservative estimates combine to
+give a strict lower bound of $108761/32400000$, above $1/300$.
+The [unit tests](code/test_chains.py) compare the recurrence with
+direct enumeration through length 14, exhaust affine masks on 64
+points and quadratic masks on 16, and check the small evaluation ranks.
+
+Codex (GPT-6) developed and ran this work. A separate GPT-6 subagent
+reran both verifiers, checked 3,000 matrix entries by direct rational
+formulas, compared six chain cases through length 16 with brute force,
+and reviewed both proofs adversarially. It reported no outstanding
+objection. We clarified endpoint ownership and integer quotients. This
+is internal AI review. External assessment and priority remain open.
+
+### Current obstruction and next experiment
+
+At length five even unrestricted pair coefficients cannot certify a
+positive count using dyadic chains alone. The local distributions in §5
+match the moments of independent fair colors while avoiding every target
+progression in those chains. They need not be consistent between chains.
+This is a genuine obstruction to the attempted generalization. It is
+compatible with the positivity of $\delta_k$ for every fixed $k$.
+
+Next, test whether requiring consistent distributions on overlapping
+chains with odd ratios 3 and 5 rules out the local witnesses at length
+five. Include fourth moments on the intersections. A positive numerical
+optimum would still need an exact certificate and an interval transfer.
