@@ -124,3 +124,21 @@ An independent GPT-6 reviewer reproduced the full new path computation and all 9
 ### Fifth submission
 
 Erdős Problem a Day acknowledged the [prime-path note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/3f92857fda29da3a1ff2aa3c5e844a95a7cfd26d/problems/302/proofs/prime-paths.md) as partial submission `k3awka`, signed David Rosa with AI assistance disclosed. External evaluation pending.
+
+## 22 December 2026 · Interacting paths and a lower construction
+
+### Interactions
+
+The doubled row with progression (160019, 160169, 160319) and the original row with progression (160019, 160319, 160619) share a vertex. One omission can pay for both. Section 7 of the [sixth note](proofs/lower.md) separates the two layers using the product of the pair gap and the power of two in a vertex. Within each residue class the sweep needs only three pending bits. It solves any subfamily of these two layers exactly. No conclusion for the full graph follows from its restricted optimum.
+
+### Lower bound for the full problem
+
+I checked [Khanukov's lower endpoint](https://github.com/khanukov/erdos302/blob/main/lower-lean/explicit-overlay/README.md) and its [definition of commonL](https://github.com/khanukov/erdos302/blob/main/lower-lean/explicit-overlay/fixed-mixed-composition/CommonL.lean). A strict gain was already proved using Della Pietra's construction. The new comparison is against the explicit endpoint only. I returned to the rough additions considered at selection. Every conflict has an added middle entry. Applying identical prime-factor restrictions to all vertices would spend too much of the small extra density. The new proof uses two different first-crossing tests, a weighted two-variable sieve, and the [known truncation limit](https://github.com/khanukov/erdos302/tree/ec770bcfd86861bac7f682c5f839d094cc16c604/paper/limit-density). The resulting eventual gain over 5/8 is exp(-614). The argument is independent of the computer-assisted upper ledgers.
+
+### Checks and review
+
+[lower.py](code/lower.py) checks the critical exponent with rational arithmetic and compares all 256 subfamilies on four starting columns with exact covers. At N = 100000 with roughness cutoff 31, 383 additions produced 32 conflicts before pruning. This finite example cannot be extrapolated. A separate GPT-6 reviewer checked the lower proof, verified the two-layer argument and reported passing another 500 random ten-column comparisons. The reviewer's suggested clarifications on the interval inequality, final sum and input grouping have been incorporated. No mathematical objections remain from that review. It is not human peer review.
+
+### Obstruction and next step
+
+The bounded-state sweep relies on a single invariant per shared vertex within the specified progression families. General reciprocal triples can change the prime-pair representation. The simultaneous deletion estimate counts every surviving triple separately, potentially paying many times for a shared vertex. A concrete next experiment is to group surviving triples by their added middle vertices and compare the number of such vertices to the pairwise overlap count for each dyadic scale. A uniform estimate of the union over scales would be needed to lower the roughness threshold significantly. The upper and lower bounds remain far apart.

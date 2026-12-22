@@ -80,3 +80,17 @@ python3 problems/302/code/paths.py /tmp/erdos302paths
 ```
 
 The first command tests joint boundary elimination in small full instances. The last two check the extra omission density on a separate family of paths.
+
+## Lower construction and interacting path families
+
+The [sixth note](proofs/lower.md) proposes, for all sufficiently large N,
+$$
+ f(N)\ge (5/8+e^{-614})N.
+$$
+This strengthens the specific explicit increment in [Khanukov's overlay](https://github.com/khanukov/erdos302/tree/main/lower-lean/explicit-overlay). The gain is tiny and does not close the gap to the upper bound. The proof uses the prior truncation theorem and controls all new triples after adjoining selected even integers. Separately, an eight-state computation handles two interacting path layers.
+
+```sh
+python3 problems/302/code/lower.py
+```
+
+This checks rational inequalities, overlap and path examples, and the structure of conflicts at small roughness cutoffs. The proof of the asymptotic lower bound is analytical.
