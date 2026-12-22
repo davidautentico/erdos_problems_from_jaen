@@ -428,3 +428,14 @@ avoidance, stationarity, minima and all 2,048 overlap moments per pair.
 It reported no outstanding mathematical or implementation objection.
 It did not recreate the initial search or establish priority. External
 assessment is still pending.
+
+## 2026-12-22 · Length-five submission
+
+All 13 files of the [submitted revision 4ba1f86](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ba1f8660f3e9bf45c285bc1e4da765e6c4288aa/problems/1186)
+matched the reviewed local files byte for byte when fetched from the
+public repository. After the hourly limit cleared, Erdős Problem a Day
+returned HTTP 200 at 17:51 UTC and confirmed that [mrf4dr](https://erdosproblemaday.com/submission/mrf4dr)
+was queued for #1186 as a partial result under David Rosa with AI
+involvement disclosed. The submission includes the 255-integer extension.
+It awaits external review. The remaining obstacle and next step above
+still apply.

@@ -125,6 +125,14 @@ python3 -B problems/1186/code/test_overlap.py
 
 ## Submissions and review
 
+The site queued the [length-five result](proofs/overlap.md) at
+[revision 4ba1f86](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ba1f8660f3e9bf45c285bc1e4da765e6c4288aa/problems/1186)
+as a partial result on 22 December 2026 under
+[mrf4dr](https://erdosproblemaday.com/submission/mrf4dr).
+Two internal AI reviews are documented in the [research log](RESEARCH.md).
+The receipt confirms delivery. External assessment and priority remain
+open. The review link becomes active if the site publishes a verdict.
+
 The [length-four proof](proofs/chains.md) has undergone internal AI review. External assessment and priority remain open. The site queued [revision 0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186)
 as a partial result on 22 December 2026 under [pna9ce](https://erdosproblemaday.com/submission/pna9ce).
 The receipt confirms delivery. The link becomes active if the site publishes a verdict.
