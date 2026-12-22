@@ -186,3 +186,7 @@ The [local gain note](proofs/odd.md) treats every fixed missing interval. Exposi
 An independent GPT-6 reviewer checked the estimates, the use of lower.md, the close-divisor reference and the finite experiment. I clarified the choice of s near one, the finite prime list and the batch implementation. There were no outstanding mathematical objections. This is an automated internal review only.
 
 The main obstacle is estimating the absolute density of the restricted optimum. Next, partition the strip into bins and measure the number of single-conflict candidates released per upper deletion after applying the prefix filter. A useful lower bound would have to control the shared removal cost across bins uniformly in N. The favorable finite ratios alone are insufficient.
+
+### Eighth submission
+
+Erdős Problem a Day acknowledged the [odd-strip note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/0dd6606b21d78107f71d9bc2300ce9979ac776a8/problems/302/proofs/odd.md) as partial submission `rh63r5`, signed David Rosa with AI assistance disclosed. External evaluation pending.
