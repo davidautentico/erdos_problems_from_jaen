@@ -142,3 +142,7 @@ I checked [Khanukov's lower endpoint](https://github.com/khanukov/erdos302/blob/
 ### Obstruction and next step
 
 The bounded-state sweep relies on a single invariant per shared vertex within the specified progression families. General reciprocal triples can change the prime-pair representation. The simultaneous deletion estimate counts every surviving triple separately, potentially paying many times for a shared vertex. A concrete next experiment is to group surviving triples by their added middle vertices and compare the number of such vertices to the pairwise overlap count for each dyadic scale. A uniform estimate of the union over scales would be needed to lower the roughness threshold significantly. The upper and lower bounds remain far apart.
+
+### Sixth submission
+
+Erdős Problem a Day acknowledged the [lower construction](https://github.com/davidautentico/erdos_problems_from_jaen/blob/f21c5379012abc50546d2e1753a511eddffd61b4/problems/302/proofs/lower.md) as partial submission `z4ez3c`, signed David Rosa with AI assistance disclosed. External evaluation pending.
