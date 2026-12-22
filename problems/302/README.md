@@ -28,6 +28,8 @@ Erdős Problem a Day used an AI referee. The verdict badges below describe the e
 
 ## Status and results
 
+The [height-by-height merger](proofs/frontier.md) gives a conditional upper bound of 0.827549195312679 using the v0.4 draft and two tables from Koch. It separates the gain beyond height 285,000. Applying that gain to Koch's exploratory 0.827498141106223 requires support data missing from Supplement U. The proof states a sufficient condition for that further step.
+
 The [combined upper bound](proofs/combined.md) addresses the overlap with Koch. Keeping the full November certificate gives an upper bound of 0.830302. Replacing its last exterior contribution gives 0.830300. Both depend on imported computations. Later work reports stronger conditional estimates. The [four reviewer replies](proofs/review-notes.md) include a reproducible separator count, exact source locations and a one-round example.
 
 **Partial result.** The [first note](proofs/rate.md) proposes the following estimate for $N\ge2$.
