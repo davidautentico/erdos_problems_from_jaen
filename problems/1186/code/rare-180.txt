@@ -1,0 +1,3 @@
+Fixed hits 0 seeds 55944 leaves 46950
+Fixed hits 1 seeds 522304 leaves 299636
+Verified 180 and both one-point extensions

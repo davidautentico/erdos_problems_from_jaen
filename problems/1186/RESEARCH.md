@@ -586,3 +586,114 @@ and confirmed that [2frqkk](https://erdosproblemaday.com/submission/2frqkk)
 was queued for #1186 under David Rosa with AI assistance disclosed.
 The submission is partial. External assessment and priority remain
 open. The method limitations and next experiment above still apply.
+
+## 2026-12-22 · The only hit in 178 terms
+
+The [catalog](https://erdosproblemaday.com/problem/1186) still lists
+the general question as open. The previous receipt 2frqkk had no
+public verdict when checked. The relevant classical comparison is
+[Some new Van der Waerden numbers](https://www.sciencedirect.com/science/article/pii/0012365X79900906)
+on the threshold 178 and critical colorings. A search for the
+single-progression classification did not locate an earlier proof.
+This is no priority claim. See also [Dano's submission](https://erdosproblemaday.com/submission/mj72zs)
+for the remaining gap at length five.
+
+### What changed
+
+The [new note](proofs/rare.md) gives all twelve possible unique
+hits, in six reflection pairs. It establishes
+$A(m;5)=m-177$ for $177\le m\le181$. Restricting the steps to at
+most 44 leaves these values unchanged. With the old packing weights
+and new host lengths the certified lower bounds on $\delta_5$ are
+
+| Host length | Minimum hits | Lower bound in units of $10^{-6}$ |
+| ---: | ---: | ---: |
+| 178 | 1 | 6.50 |
+| 179 | 2 | 12.85 |
+| 180 | 3 | 19.05 |
+| 181 | 4 | 25.10 |
+
+Already length 179 exceeds the previous one-hit ceiling of 11 in
+these units. At 181 the bound exceeds even the ceiling of 22.2 for
+using every singleton exclusion as a separate local linear rule.
+The exact value of $\delta_5$ and the growing-length order remain
+unresolved.
+
+### Search and failed approaches
+
+* Solving a separate feasibility problem for each proposed hit would
+  repeat the same exclusions. Instead split into parity classes.
+  Only 66,554 first classes, modulo color exchange, are hit-free at
+  length 89. Search their completions once to cover every proposed
+  singleton. Reflection is needed for even steps. Applying it again
+  to the odd-step counts would double them incorrectly.
+* A prototype allowed bits outside the first sixteen distances in
+  the lookup calculation. We discarded those results. The final
+  implementation masks the low distances, checks every individual
+  bit selection at startup, and uses explicit shifts above sixteen.
+  A direct loop checks the hit count again at every leaf. This loop
+  alone could not detect false pruning, so the search rules and
+  independent checks matter.
+* Positions alone leave a loophole. A single test $(2,44)$ in 179
+  positions appears at allowed starts in both 178-term windows.
+  The actual coloring of the window excludes every one-point
+  extension with no new hit. Testing both ends avoids relying on
+  a particular choice of representative.
+* The same search at 180 needs up to one hit in the first class.
+  First testing the budget two gave no completions. Taking budget
+  three and checking all leaves for extensions settles both 180
+  and 181. Step 45 would have added extra conflicts in the packing
+  file. The extension calculation succeeds without it.
+
+### A new obstruction and next experiment
+
+The prices in the old cover also produce fractional assignments to
+individual tests. Mark the last two or four ranks in every block of
+174 ranks along a step chain. These assignments satisfy every separate
+local linear inequality in the respective models of §4. In particular
+the rules through 181, used in this way, cannot give
+$4.54\cdot10^{-5}$. This ceiling allows signed coefficients in
+each local inequality. It does not cover joint distributions on
+intersecting blocks or more detailed restrictions on multiple hits.
+
+Even without taking convex hulls, the four formal hits $(i,1)$ for
+$6\le i\le9$ on 182 terms pass all those local rules. No coloring is
+asserted. A fifth actual hit would require further information.
+For a direct test, a hypothetical 182-term word with four hits of
+steps at most 44 must have all four inside its middle 180 terms,
+since both 181-term windows already need four. Each of the two
+middle parity classes could have two internal hits. This case is
+outside the search budget used here. Next enumerate middle classes
+with budget two and track possible colors at both exterior positions
+during completion. Reject any branch once both colors at one exterior
+position would add hits. This tests the next minimum while exploiting
+the overlap between the two 181-term windows.
+
+### Reproduction
+
+The commands in [§5](proofs/rare.md#5-reproduction) regenerate the
+search logs and check the exact bounds. The explicit witness attains
+all five finite upper bounds. The separate optional command
+`python3 -B problems/1186/code/test_rare.py` checks 192 marked-rank counts,
+286 direct weighted host sums and the two formal patterns at 179 and
+182. These finite diagnostics give no extrapolation to other lengths.
+
+### Internal adversarial review
+
+Codex (GPT-6) developed and ran the search and proof. Two separate
+GPT-6 referees reviewed the draft. The search referee recompiled and
+reproduced the 178 log, checked the symmetry factors and extension
+indexing, and tested the search against brute force for even lengths
+14 through 20 with both budgets under an undefined-behavior sanitizer.
+The referee also checked the explicit word and compared the full
+180 log with the draft. We clarified that an extension adds **at least**
+one hit. The example at $(1,7)$ can gain two.
+
+The interval referee independently checked all 75 packing rows and
+67 cover rows and integrated the clipped triangles by trapezoids
+with outward rounding. This gave the same bounds, including the
+lower estimate $2.51089698489685\cdot10^{-5}$. The referee checked
+1,352 host sums per model and every host in the formal 182 example.
+The 180 log was missing during the first review while the computation
+was running. Both logs are now included and the referee checked them
+against the outputs. The independent reviews are internal AI checks.

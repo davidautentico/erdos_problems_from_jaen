@@ -20,15 +20,31 @@ of the guaranteed coefficient, without assuming convergence.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
-| How many monochromatic five-term progressions must occur? | $\delta_5>6.50\cdot10^{-6}$ | [Endpoint counts](proofs/endpoints.md) and [packing verifier](code/hosts.py) |
+| How many monochromatic five-term progressions must occur? | $\delta_5>2.51\cdot10^{-5}$ | [Proof](proofs/rare.md) and [packing verifier](code/rare.py) |
+| Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
 | Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
 
+### One hit in 178 terms and four in 181
+
+The [exhaustive search](code/rare.cpp) gives 437,992 labelled colorings
+of $[178]$ with a unique monochromatic five-term progression. Every
+one forces another hit when extended at either end. Testing extensions
+again at length 180 gives $A(m;5)=m-177$ for $177\le m\le181$.
+These minima stay the same if we count only steps up to 44.
+This yields $\delta_5>2.51\cdot10^{-5}$.
+
+The [same proof](proofs/rare.md) shows why the extension step matters.
+Using only the twelve singleton locations, linear inequalities on
+individual 178-term blocks cannot give $2.22\cdot10^{-5}$. Including
+the new finite minima through 181 still leaves this method below
+$4.54\cdot10^{-5}$. These limits concern the stated local rules.
+
 ### Endpoint counts at length five
 
-The [new interval bound](proofs/endpoints.md) uses the known forcing
+The [earlier interval bound](proofs/endpoints.md) uses the known forcing
 length 178. For each host step, choose starts in blocks along the
 residue chains. The exact count includes the last incomplete block.
 Weights then control how often the same five-term progression is
@@ -148,6 +164,24 @@ python3 -B problems/1186/code/test_endpoints.py
 python3 -B problems/1186/code/refit_hosts.py
 ```
 
+For the [singleton and extension proof](proofs/rare.md) use a C++17
+compiler with unsigned 128-bit integers and Python 3.10 or later.
+The two searches are required to verify exhaustiveness. The second
+can take several minutes. The worker count is adjustable. The Python
+commands check the witnesses and rational bounds, then run optional
+finite diagnostics.
+
+```sh
+cd problems/1186/code
+c++ -O3 -std=c++17 -pthread rare.cpp -o /tmp/rare1186
+/tmp/rare1186 178 4 > /tmp/rare178.txt
+diff rare-178.txt /tmp/rare178.txt
+/tmp/rare1186 180 4 > /tmp/rare180.txt
+diff rare-180.txt /tmp/rare180.txt
+python3 -B rare.py
+python3 -B test_rare.py
+```
+
 ## Submissions and review
 
 The [endpoint and three-chain results](proofs/endpoints.md) at
@@ -181,7 +215,7 @@ The receipt confirms delivery. The review link will work if the site publishes a
 
 ## Contribute
 
-Test joint endpoint constraints on the three chains. The current
-calculation maximizes the three boundary costs separately. Another
-direction is to use more than the single guaranteed hit on a 178-term
-host. See the [research log](RESEARCH.md).
+A 182-term coloring with four hits would have all four inside the
+middle 180 terms. Try enforcing both outside colors on those middle
+words during the search. A separate direction is to test joint
+endpoint constraints on the three chains. See the [research log](RESEARCH.md).
