@@ -10,6 +10,7 @@ Each directory follows the numbering of the [Erdős Problems catalogue](https://
 | [302 · Sums of two unit fractions](problems/302/README.md) | [Log](problems/302/RESEARCH.md) |
 | [142 · Sets without arithmetic progressions](problems/142/README.md) | [Log](problems/142/RESEARCH.md) |
 | [287 · Denominator gaps in Egyptian fractions](problems/287/README.md) | [Log](problems/287/RESEARCH.md) |
+| [1186 · Monochromatic arithmetic progressions](problems/1186/README.md) | [Log](problems/1186/RESEARCH.md) |
 
 ## Resume an investigation
 
