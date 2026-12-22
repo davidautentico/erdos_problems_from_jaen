@@ -28,6 +28,8 @@ Erdős Problem a Day used an AI referee. The verdict badges below describe the e
 
 ## Status and results
 
+The [exterior construction](proofs/exterior.md) forces at least 0.000058721198407 omissions per ambient vertex asymptotically outside the two specified regions. Its twelve groups are new replacements. Koch's twelve individual contributions remain unavailable. For the target 0.827495987423160 the inherited accounting must lose at most 0.000005513308888 when the new vertices are excluded. This remains open. Run `python3 problems/302/code/exterior.py --tables` to check the arithmetic from saved bins.
+
 The [height-by-height merger](proofs/frontier.md) gives a conditional upper bound of 0.827549195312679 using the v0.4 draft and two tables from Koch. It separates the gain beyond height 285,000. Applying that gain to Koch's exploratory 0.827498141106223 requires support data missing from Supplement U. The proof states a sufficient condition for that further step.
 
 The [combined upper bound](proofs/combined.md) addresses the overlap with Koch. Keeping the full November certificate gives an upper bound of 0.830302. Replacing its last exterior contribution gives 0.830300. Both depend on imported computations. Later work reports stronger conditional estimates. The [four reviewer replies](proofs/review-notes.md) include a reproducible separator count, exact source locations and a one-round example.

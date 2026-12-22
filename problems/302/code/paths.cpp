@@ -10,7 +10,7 @@ constexpr Wide unit = Wide(10000000000LL)*10000000000LL;
 int main(int argc, char** argv) {
     const int low = argc>1 ? std::atoi(argv[1]) : 160000;
     const int high = argc>2 ? std::atoi(argv[2]) : 5000000;
-    if (low<10 || high<=low || high>10000000) return 1;
+    if (low<10 || high<=low || high>14000000) return 1;
     std::vector<unsigned char> prime(high+1, 1);
     for (int p=2;p*p<=high;p++) if(prime[p])
         for(int i=p*p;i<=high;i+=p) prime[i]=0;
