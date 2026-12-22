@@ -1666,3 +1666,94 @@ email review only. The submission covered the uniform extension
 theorem, the reduced clause count at zero, the least universal
 set and its fixed-target limitation. It disclosed AI development
 and review, and stated the remaining gap. External review is pending.
+
+## 2026-12-22 · Minimal forbidden sets at zero
+
+[Proof](proofs/forbidden.md) · [Checker](code/forbidden.py) · [Certificates](code/forbidden.txt)
+
+I used the zero row equations and gap clauses of the
+[fixed-row reduction](proofs/closure.md), with the orientation
+interpretation from [residue components](proofs/residue-components.md).
+The [earlier 13-row example](proofs/residue-components.md#4-a-zero-residue-obstruction-with-two-cycles)
+fails 2-SAT. Its two triangles force cofactors 19 and 21 at 11159
+and the central row forbids that pair. It separates singleton
+propagation from pair testing only.
+
+**Order bound.** A satisfying orientation of any collection of
+forbidden-set clauses after propagation can be adjusted to give
+every vertex positive indegree in a connected component with a
+cycle. Only $r-1$ incoming edges beyond those first requests are
+available at cycle rank $r$. This proves sufficiency through order
+$r$. Counting tree components left by removing a row bounds the
+eligible requests there more sharply. The checker compares this
+count with positive-indegree orientations at 5,105 vertices.
+Fixing $r-2$ edges off a spanning tree when $r>2$ suffices to leave
+only pair tests after propagation.
+
+**Search and failed shortcuts.** I sieved sites by their largest
+prime factor and tested which neighbours could impose pins. For
+each potential conflict I looked for a subset of available pins
+preserving both single requests while destroying the pair. Starting
+with every available pin often destroyed one or both singles.
+Deleting alternative pins recovered many more possible paths. I
+then traced paths alternating an adjacency with a conflict inside
+the next row, requiring disjoint internal rows across groups. Pin
+choices at this stage were provisional. I discarded collisions with
+auxiliary rows, removed redundant pins and recomputed support from
+the final lists. Only the exact certificates enter the proofs.
+
+Forcing several requests by cycles with a common site at each
+attachment worked, including at the same prime 11159 as the earlier
+example. Such a construction alone leaves open a shortcut of
+iteratively pinning every direction forced by the pair test.
+Instead I searched for cycles with distinct ends on the central
+row, requiring support of opposite choices under the pair test.
+At 1439 all eight choices of one per cycle pass, and the eight
+transversals are precisely the minimal forbidden triples. My first
+choice of auxiliary rows had unintended consecutive omissions when
+I restored unused adjacencies. I varied those rows to avoid contacts
+between auxiliaries and share pins where necessary. With the final
+65 rows the only extra adjacency is (37415,37416). It can be
+covered in either direction under the pair test, which still forces
+no remaining edge.
+
+At 1373 allowing paths from forced cycles gives minimal obstructions
+of orders four and five on the same cofactor interval. In the
+order-five case 7,200 orientations pass the order-four test, with
+zero passing the next test. The tests refer to the indicated
+subsystems. The larger examples omit additional physical clauses.
+I separately ran the bitset search on all selected clauses and on
+single-clause deletions during development. The packaged checker
+uses local witnesses to make the deletion tests fast.
+
+**Mathematical blocker.** These examples do not extend the finite
+range or meet [Peng's eventual bound](https://hexagonmath.org/pdf/2612.00039v1).
+A cycle with fixed cofactor data and a nonidentity affine return
+map determines its starting prime. Even if every return map is the
+identity, bounded heights force every row empty at sufficiently
+large scales by the [mandatory omission bound](proofs/mandatory.md).
+The four-cycle example has only identity returns, so this affine
+condition by itself cannot imply pair sufficiency. The order bound
+decides an existing component. It does not force any component to
+be inconsistent for each remaining span. **#287 remains open.**
+
+**Next step.** For cycles with identity return maps, normalize the
+slopes of the affine row variables so adjacent sites have identical
+slopes. The differences of the row intercepts divided by their
+slopes are then signed reciprocals of the common site slopes.
+Classify the resulting short reciprocal identities for sites above
+the minimum guaranteed by integration. Test whether the identities
+force coincidences among possible pins or constrain the number of
+cycles that can deliver independent requests as the heights grow.
+
+**Adversarial review.** A separate Codex reviewer independently
+factored the sites, computed row projections, and checked all four
+contradictions plus feasibility after each of 409 clause deletions
+and 392 row deletions. The reviewer also enumerated all $2^{16}$
+orientations after restoring the extra rank-three adjacency. Of
+these, 180 passed the pair test with the extra request at 1559 and
+40 passed with it at 1069. Every core direction was possible. None
+passed the exact test. I clarified the certificate locations and
+which checks use the second solver. The revised version passed
+review with no open objection. This is AI review. External review
+is separate.

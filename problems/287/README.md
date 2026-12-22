@@ -55,6 +55,12 @@ The [fixed-row reduction](proofs/closure.md) selects rows before reading any inc
 
 For target one, a further reduction leaves at most $O(M/\log^2 M)$ binary clauses alongside independent row tests. The [finite examples](proofs/closure.md#10-finite-tests) include five successive rounds of indispensable additions and a feasible subsystem where fixing all targets to zero destroys the existence of a least retained set. The bounds still allow an exponential search.
 
+### How many inclusions must a row support at once?
+
+After forced inclusions, orient each remaining gap clause toward a site that will cover it. The [simultaneous request bound](proofs/forbidden.md) shows that in a connected component with $r$ independent cycles, testing sets of up to $r$ requests per row suffices. Trees pass automatically. The bound is sharp for $r=2,3,4,5$ in selected zero-target systems.
+
+At prime 1439 every pair works, yet the three cycles require a forbidden triple. Even restoring every adjacency among the 65 selected rows leaves the pair test unable to force a single remaining direction. These examples explain a limitation of pair tests within the checked range. They do not prove that an obstruction occurs in every interval.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -78,6 +84,7 @@ python3 -B problems/287/code/residue_components.py
 python3 -B problems/287/code/cutoffs.py
 python3 -B problems/287/code/progressions.py
 python3 -B problems/287/code/closure.py
+python3 -B problems/287/code/forbidden.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -89,6 +96,8 @@ The [cutoff checker](code/cutoffs.py) tests all 24 orders on the four selected r
 The [progression checker](code/progressions.py) verifies the exponent arithmetic, three centred moments, a small example at $M=8$ and joint divisor counts on 80,980 indices.
 
 The [closure checker](code/closure.py) verifies the four examples, including the 537 rows added after the initial selection at $M=26195$, and checks 12,908 extensions.
+
+The [request checker](code/forbidden.py) reconstructs the earlier two-cycle example, reads the [three further certificates](code/forbidden.txt) and checks the local graph bound at 5,105 vertices. At rank five, 7,200 orientations pass through order four and none passes order five.
 
 ### Earlier experiments
 
@@ -128,4 +137,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with [the fixed-row reduction](proofs/closure.md#11-what-remains). The [research log](RESEARCH.md) describes the remaining question about simultaneous requests at the zero target.
+Start with the [restriction on extending finite examples](proofs/forbidden.md#5-a-restriction-on-extending-these-examples). The [research log](RESEARCH.md) describes the next question about cycles and the arithmetic of the rows.
