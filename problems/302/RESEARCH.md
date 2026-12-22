@@ -276,3 +276,15 @@ Next, obtain the source behind the iteration 19 payment, starting with the itera
 Two GPT-6 reviewers separately checked the disjointness and payment accounting. One reweighted the saved progression rows using high-precision decimal arithmetic. The other checked the 670 rows and the direction of the rounding in both uses of the inside sum. I clarified the two distinct primes in the earlier packing and the rank assumptions. Neither review verifies the missing historical payments.
 
 The published replay reproduced the inside sum and both conditional ceilings. Erdős Problem a Day acknowledged partial submission `9zbr4u` for the [payment audit](https://github.com/davidautentico/erdos_problems_from_jaen/blob/c9b58b64b77e8adb4d01061a463e5f80b31492ca/problems/302/proofs/balance.md), signed David Rosa with AI assistance disclosed. External review pending.
+
+## 22 December 2026 · Independent prime-stage transfers
+
+[Two sweeps](proofs/sweep.md) use the public finite profiles as rank hypotheses without either historical archive, the parent coefficient or the outside-count assumption. The independent ceiling is now 0.828185091477064. The remaining distance to 0.827495987423160 is 689.104053904 per million. The old 842.990476046 was an outside-only comparison.
+
+A backward height sweep alone brought the internal estimate to 0.171427229956658. I then enumerated 174752680 new triples at primes 5 through 5003. Exactly 6811 were isolated at birth in both child graphs. A global check found all 20433 vertices distinct. A separate divisor enumeration through two million matched the intervals and projected costs on 4957708 triples. The isolated intervals have direct weight 7.630529745 per million and even persistent forward propagation alone is capped at 43.815400952.
+
+The second sweep used explicit covers to project 3627152 anchors, exact small jumps, isolated crossing payments and reverse height updates. The apparent improvement of 1409.169 per million through prime 4999 largely disappeared on paying only the remaining increment at 5003. The final internal lower estimate is 0.171574844939010. Reprojecting produced 60758 more anchors. The running maximum of their excess reaches only 13. Section 5 bounds their possible gain under ordinary forward closure by 3.223955862 per million. This does not bound arbitrary further research.
+
+Next, target the stages where single-prime cover costs consume projected rank gains. Test direct deletion of several primes together against the sum of their individual prices at the same height. A single chosen vertex can cover new triples from more than one stage. Reuse the two-sweep profile as a floor and compare the final integrated mass after the terminal replacement.
+
+Two GPT-6 reviewers checked the split eligibility, reverse transfers, finite figures, and the forward majorants. Independent checks reproduced the projected anchors and the six increases used in the final bound. I clarified the stage range of the price test and distinguished the difference of lower estimates from a certified difference of exact integrals. The imported witnesses remain assumptions.
