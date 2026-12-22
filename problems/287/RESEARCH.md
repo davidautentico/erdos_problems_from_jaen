@@ -1120,3 +1120,132 @@ submission `wcphz3` signed David Rosa for email review only.
 It described the modular repair theorem, propagation bound,
 finite example and unresolved hypotheses. AI development and
 adversarial review were disclosed. External review is pending.
+
+## 2026-12-22 · Actual short-stratum targets and coupled cycles
+
+[Proof](proofs/residue-components.md) · [Checker](code/residue_components.py)
+
+### Passing the required residues
+
+Use an intermediate divisor $E$ of $D(M)$ containing
+$D(\sqrt M)$, where $D(x)$ is the lcm through $x$.
+For prime $p$ set $e=v_p(E)$ and $f=v_p(D(M))$.
+After scaling by $p^f$, the required row sum is
+$p^fz$ modulo $p^{f-e}$ at target $z$. This includes the
+zero test for $z=1$. At each power first match the low digit
+of the remaining target, subtract the actual contribution and
+divide by $p$. Freezing the separate contributions of a particular
+baseline would exclude other valid choices. An empty row still
+has to meet its target.
+
+Call a set of requested inclusions supported when some row
+choice meets all of them at the actual residue. Propagating
+unsupported single sites through the gap clauses is exact on
+trees and components with one cycle. There is a direct
+classification for two cycles. More generally the residue
+algorithm optimizes any linear score on row bits on a cactus,
+where each edge belongs to at most one simple cycle. Suppressing
+a cycle sends a score on at most two sites to the parent row.
+The pair terms inside that row have maximum degree two since
+each site has only two neighbours. Thus a residue table along
+paths and cycles suffices. Branching on covering endpoints of
+$k$ additional clauses costs a factor $2^k$. This algorithm
+remains sensitive to both the modulus and $k$.
+
+### Why propagation and fractional coverage can fail
+
+I first looked for a component left after discarding every row
+able to cover all its incident edges. Small unpinned examples
+were easy to eliminate. I then searched for two odd multiples
+$n$ of a common prime such that $n-1,n+1$ belonged to separate
+rows. The two halves are also neighbours. If each outside row
+allows either the original or its half but never both, $n$
+must be kept. Two triangles can therefore force conflicting
+inclusions in the common row.
+
+The initial example at $M=243350$ used nonzero target residues.
+To obtain true zero tests I searched for neighbours of auxiliary
+rows whose only modular choice is empty. Their forced inclusions
+restrict the main choices. At $M=278975$ the common prime 11159
+has multiples 212021 and 234339. Initially the last denominator
+itself was required as an endpoint. Its neighbour 278974 is twice
+139487, so a further empty row forces that inclusion even with
+the endpoints relaxed.
+
+The resulting 13 primes exclude $278975\le M\le279402$ when
+the first denominator is at least 90131. They need all 14
+specified clauses. The half mixtures cover every clause and
+consequently pass all nonnegative weighted incident capacity
+inequalities. No actual assignment works. Allowing 90130 at
+the bottom or 279403 at the top makes the selected tests
+feasible again. This example separates tests inside the
+[existing finite range](proofs/mandatory.md), without extending it.
+
+Keeping the eight auxiliary targets zero and varying the five
+main residues independently, exactly 990048516603840 of the
+56372165569611483600 vectors supporting either tested bit in
+each main row separately fail the joint test. The count is for
+the 14 clauses only. The proof gives the per-row calculation.
+
+### A different way to combine many repairs
+
+Take $m=\lceil M/3\rceil$, $L=\log M$, $u=\log L$ and any
+$D(M/L^a)\mid E\mid D(M/L^b)$ with fixed $1<b\le a$.
+On the original lower levels dividing $E$ above $M/L^{12a}$,
+score the number of clear candidates divided by $J=M/q$.
+For every weighting of the levels allow a different feasible
+high assignment. A weighted score of at least $2u^{-1/3}$ for
+each weighting suffices under the component incidence hypotheses
+of [Section 5](proofs/residue-components.md#5-leaving-the-shorter-strata-to-the-exact-test).
+There is also a linear version charging every omitted neighbour.
+
+Finite minimax supplies a distribution doing well level by level.
+Sampling component marginals independently loses at most a square
+in each clearance probability. A [read bound](https://arxiv.org/abs/1205.1478)
+and either a union bound or the [symmetric local lemma](https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec10-14.pdf#page=3)
+give simultaneous clearance. The [mixed-parity argument](proofs/parity.md)
+then lifts from the actual high residues to exact equality.
+The [two-row problem at 42259](proofs/residue-components.md#7-a-test-of-the-weighting-and-the-remaining-barrier)
+has score five out of eight, and its maximum minimum clearance
+probability is exactly one half. This game uses binary scores for
+the individual contacts.
+
+### Verification and limitations
+
+Run `python3 -B problems/287/code/residue_components.py`.
+The program compares weighted results against all 70,830 target
+vectors for $5\le M\le13$ at the square-root cutoff, checks
+417 further rational path instances, and verifies the example,
+the counts and the two-row game. The examples do not test the
+large-$M$ constants.
+
+A separate Codex subagent reviewed the proof, checked the
+certificate and target counts using independent enumeration,
+and compared the weighted algorithm with exhaustive small cases.
+It identified a missing guard in the interface for a nonzero
+target on an omitted empty row. I fixed the guard, added a
+builder retaining such rows and included its counterexample at
+$[8,9]$. I also restricted the signed objective explicitly to
+the row bits. The reviewer rechecked the revisions and the new
+rational and game tests. No objections remain in this AI review.
+External verification and priority are open.
+
+### Mathematical blocker and next step
+
+The two-cycle obstruction shows why independently feasible sites
+and fractional row coverage cannot complete the reduction. There
+is no proof that an incompatible component occurs at every
+necessary span. In the other direction, the weighted theorem
+still needs incidence and score bounds. Even a single weighting
+concentrating on incompatible repairs can evade it. The finite
+examples and [Peng's eventual bound](https://hexagonmath.org/pdf/2612.00039v1)
+do not close the intervening range. **Problem #287 remains open.**
+
+Next, test whether the same obstructing weighting survives
+moving one prime-power cutoff. For a heavily weighted level $q$,
+replace $E$ by $E/p$ when $q$ is its highest $p$-power. Retest
+(2) with the resulting carry, recompute the components, and
+measure which formerly free neighbours become forced. Look
+for a decreasing potential or a certificate that this transfer
+must create an inconsistent component before any indispensable
+low-level grid protection is lost.

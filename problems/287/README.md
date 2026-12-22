@@ -27,6 +27,12 @@ The [sparse repair argument](proofs/sparse-repair.md) studies the narrower inter
 - Under the [modular repair hypotheses](proofs/sparse-repair.md#6-removing-the-size-condition-for-modular-families), a positive proportion of candidates at each deficient level must admit both neighbors together. With the stated bounds on local changes, repairs can then be made simultaneously, regardless of the number of deficient levels.
 - The [propagation theorem](proofs/sparse-repair.md#7-a-failure-propagates-through-many-high-rows) considers fixed row residues with no extra forced inclusions. If a target on the translated grid of sums is unreachable, at least $F^{2-\varepsilon}$ distinct high rows participate in the obstruction, where $F=(\log M)^a$, $0<\varepsilon<1$, $a$ is sufficiently large in terms of $\varepsilon$, and $M$ is sufficiently large. Such configurations have yet to be ruled out.
 
+### What the actual residues can force
+
+The [residue test](proofs/residue-components.md) passes carries between powers of a prime and solves coupled rows exactly when each clause belongs to at most one cycle. A [13-prime example](proofs/residue-components.md#4-a-zero-residue-obstruction-with-two-cycles) passes every individual inclusion test after propagation and admits fractional coverage. Two cycles together make it impossible. The certificate uses 14 indispensable clauses and concerns a range of starting denominators inside the previously checked finite range.
+
+The [weighted lifting theorem](proofs/residue-components.md#5-leaving-the-shorter-strata-to-the-exact-test) combines different assignments that do well against different weightings of the lower levels. It requires a bound on how many candidates a component touches. Neither this bound nor the required weighted scores are known uniformly.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -46,9 +52,12 @@ Run these checks from the repository root with Python 3.10 or later.
 ```sh
 python3 -B problems/287/code/mandatory.py
 python3 -B problems/287/code/sparse_repair.py
+python3 -B problems/287/code/residue_components.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
+
+The [residue checker](code/residue_components.py) tests 70,830 target vectors and 417 rational comparisons. It verifies the 13-row contradiction and the exact joint feasibility counts.
 
 ### Earlier experiments
 
@@ -84,4 +93,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with the [remaining obstruction](proofs/sparse-repair.md#9-remaining-obstruction). For each short row segment left after the removal procedure, enumerate the choices that give the required residue. Propagate those choices across adjacent rows and compare the result with exhaustive enumeration. The $M=42259$ example is a useful test of whether the method detects conflicting choices.
+Start with the [weighted obstruction](proofs/residue-components.md#7-a-test-of-the-weighting-and-the-remaining-barrier). Test assignments aimed at heavily blocked levels, then check whether the same weighting still prevents repairs after moving one prime-power cutoff. The [research log](RESEARCH.md) describes the next experiment.
