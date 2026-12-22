@@ -581,3 +581,13 @@ rectangle there if all other levels can already be completed.
 Count how many of these alternatives one exceptional row can hit,
 keeping track of repeated cofactors across different dilations.
 The one-hit argument so far only controls a single rectangle.
+
+## 2026-12-22 · Prime-row submission
+
+[Revision 9165635](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9165635e8c7fefa70f0f6bc66913c3f20f9ba4eb/problems/287)
+contains the proof and both checkers. All five published files matched
+the local copies byte for byte. Erdős Problem a Day acknowledged
+receipt `3m5wn5` as a partial result signed David Rosa. The submission
+included the negative full-system sweep and disclosed AI development,
+collaboration and review. The site confirmed the entry is queued for
+email review.

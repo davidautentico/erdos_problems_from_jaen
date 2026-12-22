@@ -144,3 +144,6 @@ but equality fails.
 python3 -B problems/287/code/rows.py
 python3 -B problems/287/code/row_sweep.py
 ```
+
+[Revision 9165635](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9165635e8c7fefa70f0f6bc66913c3f20f9ba4eb/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.
