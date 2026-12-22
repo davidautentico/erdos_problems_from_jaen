@@ -79,3 +79,69 @@ Erdős Problem a Day returned HTTP 200 and confirmed that submission
 [yjakrp](https://erdosproblemaday.com/submission/yjakrp) was queued as
 a partial result under David Rosa with AI involvement disclosed. The
 verdict is pending. Check for objections before citing external review.
+
+## 2026-12-22 · Second investigation
+
+[Window averaging proof](proofs/windows.md) · [Experiment](code/windows.py)
+
+The first submission had no public verdict when checked. We rechecked
+the proof and turned to the lower bound. The new asymptotic coefficient
+is about 1.22377 in front of $A(m;k)/(2(m-1)(m-k+1)\log J)$.
+This improves the earlier coefficient $e^{-\gamma}$ by a factor tending
+to 2.17963. It does not settle the order of the minimum over colorings.
+
+### Attempts and comparison
+
+* [Dano's Theorem 2.7a](https://github.com/DanoTom/erdosexploration1/blob/main/DRAFT_PROOF.md)
+  weights dilations by their smooth part. Summing its constraints with
+  reciprocal weights caps the coefficient at one when all relative
+  steps are weighted equally. We therefore also restrict the physical
+  size of the dilation, which prevents collisions between distant scales.
+* [Pór and Wood](https://arxiv.org/abs/math/0511262) studied integral
+  multiplicative Sidon sets and obtained the order $1/\log k$ for
+  maximum density. Our obstruction allows fractional weights changing
+  with the ambient interval, including dependence on host placement.
+  We bound them by grouping factorizations into lists whose products
+  give common multiples. The upper and lower bounds for the best host
+  multiplier now agree up to absolute factors.
+* Two obstacles to pushing the earlier upper construction further are
+  the complexity of the first partition and the count of perturbation
+  events through a key. With $H$ at least of order $D$ and the estimates
+  in that proof, budgeting $D H\log k$ for the global word count and
+  $D\log k+(k/D)\log k$ for local events favors dimensions near
+  $\sqrt k$ up to logarithmic factors. This diagnoses the existing
+  estimates only. We found no stronger construction.
+* The initial three classes of small prime factors gave a factor 15/8.
+  Treating a single small prime separately improves this to the stated
+  series. The packing argument needs internal separation of divisor
+  products. A naive count allowing four competitors against a class 1
+  anchor gives a load as high as 9/8. The incompatible pair and triple
+  substitutions in §1 rule out that configuration.
+
+### Checks and review
+
+The integer experiment represents logarithms of primes by masses in
+units of 1/120. It keeps exact ties between total masses and checks
+subset separation, with multiplicities for distinct labels of equal
+mass. It examined 170,543 multisets and 291,888 constraints including
+115,164 overlaps. Maximum load was one. This model omits approximate
+ties and is only a stress test. The series estimate uses floating point
+with a separate mathematical tail bound. Run both scripts from the
+[overview](README.md#reproduction).
+
+A separate GPT-6 subagent reviewed the proof adversarially, including
+the arbitrary-weight bound. The draft clarified the prime square tests
+and how to fill the lists. The referee then checked the revised singleton
+argument, constants and order of limits. No objection remains from that
+AI review. Codex (GPT-6) wrote the proof and ran the tests. External
+verification and priority remain open.
+
+### Obstruction and next step
+
+Even optimal weights on whole hosts extract only order
+$A(m;k)/(m^2\log J)$ at each fixed host length. Using only one forced
+progression still requires control of $W_2(k)$, with no upper bound at
+the scale needed here. A concrete next experiment is to penalize the
+relative steps separately, use weighted finite coloring minima as in
+Dano's general program and test whether normalized gains over the
+whole-host ceiling grow with the number of step classes.

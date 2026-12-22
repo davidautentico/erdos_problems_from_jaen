@@ -31,15 +31,33 @@ The lower bound in §6 depends on finite forcing lengths. The order of
 magnitude remains unresolved. The draft passed a separate AI review
 after correction and awaits external assessment.
 
+## Lower bound and a limit of the method
+
+[Window averaging proof](proofs/windows.md) · [Finite tests](code/windows.py)
+
+For $J=\lfloor(m-1)/(k-1)\rfloor\to\infty$, the new note proves
+
+$$
+\delta_k\ge (C e^{-\gamma}-o(1))\frac{A(m;k)}
+{2(m-1)(m-k+1)\log J},\qquad C e^{-\gamma}\approx1.22377.
+$$
+
+This improves the previous lower bound by a factor tending to $C\approx
+2.17963$. We also determine the order of the best multiplier of $A(m;k)$
+under nonnegative weighting of whole hosts subject to unit capacity
+through each short progression. Closing the original gap requires a
+stronger finite input or an argument using more coloring information.
+
 ## Reproduction
 
 From the repository root with Python 3.12 and no third-party packages, run
 
 ```sh
 python3 problems/1186/code/check.py
+python3 problems/1186/code/windows.py
 ```
 
-The program tests finite examples. The asymptotic proof is independent of it.
+Both programs test finite examples. The asymptotic proofs are independent of them.
 
 ## Submission
 
