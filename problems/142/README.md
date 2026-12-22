@@ -142,7 +142,7 @@ diff cuts.txt /tmp/ep142cuts.txt
 ```sh
 cd problems/142/code
 clang++ -O3 -std=c++17 switches.cpp -o /tmp/ep142sw
-/tmp/ep142sw 1 46 > /tmp/ep142sw.txt
+/tmp/ep142sw 1 48 > /tmp/ep142sw.txt
 diff switches.txt /tmp/ep142sw.txt
 python3 check_switches.py < switches.txt
 python3 exclusive.py
@@ -150,4 +150,16 @@ python3 exclusive.py
 
 The [switch table](code/switches.txt) lists n, a maximum triple-free set encoded as a bit mask starting at bit zero, then two counts per value of $\sigma$ from zero through r. The first counts all free sets and the second counts subsets of that particular maximum. The checker verifies totals, the optimized thinning bound and both distributions by direct enumeration through 14. For a short run use `/tmp/ep142sw 1 16 | python3 check_switches.py`.
 
-The exclusive-cover script enumerates all 7,580 antichains of nonempty forbidden subsets on five sites. It computes the exclusive cover numbers by branching on an uncovered edge. It tests the two strengthened exponential moment bounds at seven values of the parameter and checks the component size inequality for three small progression hypergraphs. These floating-point comparisons supplement the analytic proof.
+The [individual exclusions note](proofs/forced.md) gives an exact identity for the remaining conflicts. The exclusive-cover script enumerates all 7,580 antichains of nonempty forbidden subsets on five sites. It computes the exclusive cover numbers by branching on an uncovered edge. It tests the marked-projection identity in each group with fixed first set and union. It also checks the weighted cover and overlap inequalities at seven values of the parameter and checks the component size inequality for three small progression hypergraphs. These floating-point comparisons supplement the analytic proof.
+
+For the [decomposition of the exclusive cover number](code/tail_covers.txt), use these commands.
+
+```sh
+cd problems/142/code
+clang++ -O3 -std=c++17 tail_covers.cpp -o /tmp/ep142tc
+/tmp/ep142tc 1 28 > /tmp/ep142tail.txt
+diff tail_covers.txt /tmp/ep142tail.txt
+python3 check_tail.py < tail_covers.txt
+```
+
+The arguments are the first and last n, inclusive, between 1 and 28. Each line starts with n and the least integer at least $H/4$. For ordered pairs with at least that many common sites the remaining entries are triples giving the number of individually excluded sites, the minimum additional deletions and the count of such pairs. The checker uses the overlap table and independently tries every deletion set through 12.

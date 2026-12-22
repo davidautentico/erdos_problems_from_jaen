@@ -48,7 +48,7 @@ def check(line,previous,rows):
     from math import comb
     for d in range(r+1):
         assert counts[d,0]==sum(hist[j]*comb(j,d)*2**(j-d) for j in range(d,r+1))
-    a=-log2(3/4)
+    a=2/3
     b=(1-(1-3/7)/log2(7/4))/4
     for theta in (0.01,0.1,0.5,1,2,4,8):
         lhs=sum(c*exp(theta*(d+a*t/2+b*(h-r))) for (d,t),c in counts.items())

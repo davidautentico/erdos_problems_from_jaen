@@ -11,7 +11,7 @@ where $C$ ranges over the connected components formed by original edges wholly c
 
 **Theorem.** Define
 $$
- a=-\log_2(1-2^{1-k}),\qquad
+ a=\frac{k-1}{2^{k-1}-1},\qquad
  b=\tfrac14\left(1-\frac{(1-k/(2^k-1))\ln 2}{\ln(2(1-2^{-k}))}\right)>0.
 $$
 For every $\theta\ge0$,
@@ -48,28 +48,45 @@ $$
 $$
 We have no proof of the required lower bound on the intersection tail at every interval length. This leaves the all-scale Cameron–Erdős counting question and the explicit asymptotic in Erdős #142 open.
 
-## 1. Conditional entropy available on the intersection
+## 1. A weighted inequality for covers inside the absent sites
 
-For a nonempty downwards closed family $\mathcal A$, let $Z_{\mathcal A}(z)=\sum_{A\in\mathcal A}z^{|A|}$. For $z\ge1$,
+For a hypergraph on $v$ vertices with edge sizes in $[1,h]$, let $U$ be uniform among its independent sets. Let $M(U)$ be the minimum size of a cover **contained in the complement of $U$**. For $\theta\ge0$ put
 $$
- Z_{\mathcal A}(z)\le |\mathcal A|^{\log_2(1+z)}.
+ z=(1+e^\theta)/2,\qquad p=e^\theta/(1+e^\theta),\qquad
+ g_h(\theta)=\ln\frac{1-2^{-h}}{1-p^h}.
 $$
-To see this, split on a coordinate with absence and presence branch sizes $m\ge l$. For $c=\log_2(1+z)\ge1$, induction on the number of coordinates gives at most $m^c+z l^c\le(m+l)^c$. For $l>0$ the difference $(m+l)^c-m^c$ increases weakly with $m$ and equals $z l^c$ at $m=l$. Empty branches contribute zero and the claim is immediate on zero coordinates.
-
-Condition now on $X$ and on $B=Y\setminus X$. The union $W=X\cup B$ is fixed. The intersection is uniform on the family $\mathcal A$ of subsets of $X$ avoiding all residual edges $E\cap X$ for edges $E$ in $W$. Every such constraint is nonempty because $B$ is independent, and has size at most $k-1$ because $X$ is independent. A cover of the residual edges covers all the original edges of $W$. Thus by the [elementary avoidance estimate](union-components.md), applied to a fair random subset of $X$,
+Then
 $$
- |\mathcal A|\le 2^{|X|}(1-2^{1-k})^T=2^{|X|-aT}.
-$$
-Put $z=(1+e^\theta)/2$. The downwards closed family bound at $e^\theta$ gives
-$$
- \mathbb E[e^{\theta D}\mid X,B]\le z^{|X|-aT}.
-$$
-Since $\ln z\ge\theta/2$, we obtain
-$$
- \mathbb E e^{\theta(D+aT/2)}\le\mathbb E z^{|X|}=Z(z)/F,
+ \mathbb E\exp\{\theta|U|+g_h(\theta)M(U)\}\le z^v.
  \tag{4}
 $$
-where $Z$ is the polynomial of all independent sets. The weaker version of (1) omitting $b\Delta$ already follows by applying the downwards closed family bound again at $z$.
+This has equality for disjoint edges of size $h$ and isolated vertices. Indeed each edge contributes one to $M$, and the weighted sum on its proper subsets is $(1+e^\theta)^h(1-p^h)$ before dividing by $2^h-1$.
+
+Induct on $v$. With no edge the assertion is immediate. Otherwise take an inclusion-minimal edge of size $m$. Query its sites until the first absence, always choosing a remaining site of smallest inclusion probability under the **uniform** law conditional on the previous positive answers. Use deterministic ties. Every proper subset of the edge is independent. Let $w_i$ be the probability of the first absence after $i$ positive answers, $0\le i<m$.
+
+As in the [union inequality](union.md), $w_{i+1}\le w_i/2$. Indeed, given the first $i$ positive answers, write $P_{ab}$ for the probabilities of the next site and the site that would be queried after a positive answer to it. Minimality of the first marginal gives $P_{10}\le P_{01}$, and deletion of that site gives $P_{10}\le P_{00}$. Thus $2P_{10}\le P_{00}+P_{01}$. This proves the ratio bound.
+
+Consequently $w$ is a mixture of the prefix laws $2^{-i}/S_j(1/2)$ on $0\le i<j$ for $1\le j\le m$, where $S_j(x)=1+x+\cdots+x^{j-1}$. The coefficients $S_j(1/2)(2^{j-1}w_{j-1}-2^j w_j)$ with $w_m=0$ are nonnegative and telescope. They sum to one since they reconstruct a probability law.
+
+In branch $i$, remove edges hit by the absent site and erase the $i$ included sites from all others. Conditional on the branch, the unqueried sites form a uniform independent set in this residual hypergraph. The absent site together with a residual cover in the remaining absent sites covers all original edges. Thus $M$ costs at most one plus the residual minimum. Since $g_h\ge0$, applying induction and dividing by $z^v$ gives at most
+$$
+ \frac{e^{g_h(\theta)}}{z}\sum_i w_i(e^\theta/z)^i.
+$$
+For a prefix law of length $j$ this is
+$$
+ e^{g_h(\theta)}\frac{S_j(p)}{z S_j(1/2)}
+ = e^{g_h(\theta)}\frac{1-p^j}{1-2^{-j}}\le1.
+$$
+Indeed $S_j(p)/S_j(1/2)$ is a weighted average of $(2p)^i$ over the prefix, so it increases weakly up to $j=h$. This proves (4).
+
+Moreover $g_h'(\theta)=h p^h/S_h(p)$ is nondecreasing by division by $p^h$, so $g_h(\theta)\ge h\theta/(2(2^h-1))$. Equality in (4) on a single edge shows that this linear slope cannot be improved in that auxiliary inequality near zero.
+
+Now condition on $X$ and on $B=Y\setminus X$. The union $W=X\cup B$ is fixed. The intersection is a uniform independent set on $X$ subject to the constraints $E\cap X$ for edges $E$ in $W$. Every such constraint is nonempty since $B$ is independent and has size at most $k-1$ since $X$ is independent. In (4) the cover number $M$ is now $T_X$, the minimum number of sites of $X\setminus Y$ needed to hit the edges of $W$. Applying (4) with $h=k-1$ and averaging gives
+$$
+ \mathbb E e^{\theta(D+aT_X/2)}\le\mathbb E z^{|X|}=Z(z)/F,
+ \tag{5}
+$$
+where $Z$ is the polynomial of all independent sets. Since $T_X\ge T$, this also applies to the ordinary cover number.
 
 ## 2. A strict correction from bounded edge sizes
 
@@ -89,34 +106,23 @@ The fraction is strictly increasing with $p$ by division by $p^{k-1}$. Thus $f$ 
 $$
  \ln(Z(z)/F)\le (H-4b\Delta)(x-\ln 2).
 $$
-Here $x-\ln 2=\ln((3+e^\theta)/4)\ge\theta/4$ by convexity. This and (4) yield (1). The last logarithm is at most $\theta/4+\theta^2/8$, since its second derivative is at most $1/4$. Apply Markov's inequality at $\theta=4u/H$ to prove (2).
+Here $x-\ln 2=\ln((3+e^\theta)/4)\ge\theta/4$ by convexity. This and (5) yield (1). The last logarithm is at most $\theta/4+\theta^2/8$, since its second derivative is at most $1/4$. Apply Markov's inequality at $\theta=4u/H$ to prove (2).
 
 ## 3. A stronger bound using two disjoint covers
 
 Write $T_X$ and $T_Y$ for the minimum sizes of covers of the edges in $W$ using only sites in $X\setminus Y$ and only sites in $Y\setminus X$, respectively. Both exist because neither sample contains an edge. In (1) and (2) we may replace $T$ by any one of
 $$
  T_X,\qquad T_Y,\qquad (T_X+T_Y)/2.
- \tag{5}
+ \tag{6}
 $$
 In particular, for progressions the last expression is at least
 $$
  \sum_{C\text{ nontrivial}}\sqrt{\frac{|C|}{k\binom{k}{2}}}.
- \tag{6}
+ \tag{7}
 $$
 Indeed, the two minimum covers restrict to disjoint covers on every component. If their sizes on $C$ are $u,v$, every edge contains one of the $uv$ pairs. A given pair occurs in at most $\binom{k}{2}$ progressions by specifying its positions. Every vertex of $C$ lies in an edge, so $|C|\le k\binom{k}{2}uv$. Sum the arithmetic-geometric mean inequality. This gives a degree-independent penalty even when large components have small ordinary covers.
 
-**Proof of (5).** It suffices to strengthen (4) conditionally on $X,B$. Use the residual constraints on $X$ from Section 1. Put $h=k-1$, $p=e^\theta/(1+e^\theta)$, $d=-\ln(1-p^h)$ and $g=|X|-\log_2|\mathcal A|$. For each valid intersection $U$ reveal a deterministic uncovered residual edge up to its first absent point, discard edges containing that point and erase the revealed positive points from other edges. Repeat until there are no constraints. An empty edge signifies failure for an invalid input. The number $M$ of absences recorded on a valid input is at least $T_X$, since these points lie in $X\setminus Y$ and hit all the edges.
-
-Under independent Bernoulli-$p$ bits the expectation of $e^{dM}$ on successful inputs, giving failed inputs weight zero, is at most one. Indeed each step finds an absent point with conditional probability at most $1-p^h=e^{-d}$. Induct on the number of unqueried points, using the bound one at termination. Conversion from Bernoulli weights to the uniform law on $\mathcal A$ now gives
-$$
- \mathbb E[e^{\theta D+dM}\mid X,B]
- \le (1+e^\theta)^{|X|}/|\mathcal A|=z^{|X|}2^g.
-$$
-On the other hand Section 1 gives $\mathbb E[e^{\theta D}\mid X,B]\le z^{|X|-g}$. Interpolate by Hölder with weight $\alpha=\ln z/\ln(2z)$ on the first estimate and $1-\alpha$ on the second. The factors containing $g$ cancel and
-$$
- \mathbb E[e^{\theta D+\alpha dM}\mid X,B]\le z^{|X|}.
-$$
-At $\theta=0$ the conclusion is immediate. For $\theta>0$ we have $\alpha d\ge a\ln z\ge a\theta/2$. In fact $\ln(2z)=-\ln(1-p)$ and $d/\ln(2z)$ is nondecreasing in $p$, with value $a$ at $p=1/2$. This follows from the concavity calculation of Section 2 with $h$ in place of $k$, since the ratio is one minus $f(x)/x$ at $x=-\ln(1-p)$. For $h=1$ the ratio is identically one. This proves (4) with $T_X$, hence (1). Symmetry gives $T_Y$, and Cauchy–Schwarz gives their average. The tail bound follows as before.
+For (6), inequality (5) already gives the result for $T_X$, and symmetry gives it for $T_Y$. Cauchy–Schwarz applied to the two exponential moments gives the assertion for their average.
 
 ## 4. From overlap to compatibility and back
 
