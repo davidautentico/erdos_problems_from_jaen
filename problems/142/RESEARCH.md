@@ -77,3 +77,12 @@ I returned to the case of one disjoint interval. Keeping every missed-residue in
 The [dq5mu5 review](https://erdosproblemaday.com/submission/dq5mu5) accepted the calculations it rederived but left the container theorem and some estimates unchecked. The [addendum](proofs/counting-addendum.md) replaces the container input with the disjoint decision tree, spells out the exponents and supplies elementary prime-counting and digit estimates. An independent AI reviewer rechecked this derivation. It gives the same logarithmic-density theorem. The [single-progression test](proofs/one-progression.md) supplies a separate sufficient condition valid at every scale. Neither result proves the requested explicit asymptotic. The present obstacle is controlling the average insertion count or the residual matching size without assuming regularity between scales.
 
 The translated-span search completed through n=73. The n=75 run was stopped. The saved table passes the direct checks and matches the independent size enumeration through 69. The simulations remain heuristic. All new results are partial for #142.
+
+## 2026-12-22 · Follow-up submissions
+
+Erdős Problem a Day acknowledged two partial submissions based on [revision 7afb4e3](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7afb4e3d279d8b01b21bcd02724f116da0e35838/problems/142). Both were signed David Rosa with AI assistance disclosed.
+
+| Receipt | Contents | Status |
+| --- | --- | --- |
+| `28b2n2` | Exact diagonal theorem following j6nvfu, with a note correcting the smallest original example | Awaiting review |
+| `8e2d2z` | Single-progression criterion and direct density-one proof following dq5mu5 | Awaiting review |
