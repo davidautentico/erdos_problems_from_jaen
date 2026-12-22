@@ -14,7 +14,7 @@ c_k(H-r)\le -\log_2 P_0\le 2(H-r).
 $$
 In particular, $H\sim r$ along a sequence if and only if $-\log_2 P_0=o(H)$ along it. We may even allow $o(H)$ pairwise disjoint progressions in the union, as made precise in Section 4. Every such progression necessarily uses points from both sets.
 
-This addresses the Cameron–Erdős counting question related to Erdős #142. We do not obtain the required lower bound on the probability for every scale, or an explicit growth rate for $r$. The sharp constant below is for general hypergraphs. Its optimality for arithmetic progressions on the full interval is a separate question.
+This addresses the Cameron–Erdős counting question related to Erdős #142. We do not obtain the required lower bound on the probability for every scale, or an explicit growth rate for $r$. The constant is sharp even on full intervals if the bound is to hold for every $n$. As the [tracker review](https://erdosproblemaday.com/submission/sf6wc7) observes, $n=k$ gives one edge. The best constant for sufficiently large $n$ remains a separate question.
 
 ## 1. Interpolation for bounded edge sizes
 

@@ -76,7 +76,7 @@ Both [linear](code/samples.txt) and [logarithmic](code/log_samples.txt) tables b
 
 ## Review history and diagonal checks
 
-On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2) and the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
+On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2), the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) and the [union criterion](https://erdosproblemaday.com/submission/sf6wc7) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
 
 Run the following from the repository root with assertions enabled.
 
@@ -142,7 +142,7 @@ diff cuts.txt /tmp/ep142cuts.txt
 ```sh
 cd problems/142/code
 clang++ -O3 -std=c++17 switches.cpp -o /tmp/ep142sw
-/tmp/ep142sw 1 48 > /tmp/ep142sw.txt
+/tmp/ep142sw 1 50 > /tmp/ep142sw.txt
 diff switches.txt /tmp/ep142sw.txt
 python3 check_switches.py < switches.txt
 python3 exclusive.py
