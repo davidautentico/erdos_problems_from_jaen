@@ -960,3 +960,12 @@ factor above $L$. Try to release at least $2J/\sqrt u$ positions at
 every deficient level simultaneously by charging failed attempts to
 other deficient levels. Distinguish genuinely forced omissions from
 ones fixed by a particular choice of the high-row clauses.
+
+## 2026-12-22 · Mixed-parity submission
+
+The [proof, checker and notes at 84849ec](https://github.com/davidautentico/erdos_problems_from_jaen/tree/84849eccae61b3443ff7a8eb2100bd348d193eb8/problems/287)
+matched the published files byte for byte. Erdős Problem a Day
+acknowledged partial submission `ushd5s` signed David Rosa. It
+described the conditional exact reduction, the sharp modular
+threshold, the finite tests and the missing uniform estimate.
+AI development and review were disclosed. Email review is pending.

@@ -218,3 +218,6 @@ requiring two parity changes and small extremal computations.
 ```sh
 python3 -B problems/287/code/parity.py
 ```
+
+[Revision 84849ec](https://github.com/davidautentico/erdos_problems_from_jaen/tree/84849eccae61b3443ff7a8eb2100bd348d193eb8/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.
