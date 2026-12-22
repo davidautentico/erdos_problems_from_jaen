@@ -31,6 +31,24 @@ Run `python3 problems/142/code/union_check.py` from the repository root. The pro
 
 The [direct proof](proofs/counting-addendum.md) uses the decision tree to replace the external container theorem in the earlier argument. The [counting note](proofs/counting.md) relates $r_k(n)$ to the logarithm of the number of progression-free sets for each fixed $k\ge3$ outside an exceptional set of logarithmic density zero. The [research log](RESEARCH.md) explains the remaining obstacles.
 
+### Lower bounds for the overlap probability
+
+Write $H(n)=\log_2 F_k(n)$ and let $D$ be the intersection size of two independent uniform progression-free sets. The [fixed logarithmic comparison](proofs/grid-threshold.md) shows that $\Pr(D\ge H(n)/4)\ge2^{-o(H(n))}$ and $H(n)\sim r_k(n)$ along a sequence if either of the following holds for some fixed $\eta>0$.
+
+* At some $m\le n/((1+\eta)\ln n)$, the shorter entropy density $H(m)/m$ is at most $(1+o(1))H(n)/n$.
+* At some $N$ with $N/((1+\eta)\ln N)\ge n$, the longer entropy density $H(N)/N$ is at least $(1-o(1))H(n)/n$.
+
+The [quantitative estimates](proofs/lower-overlap.md) give a quadratic cost in the local density change with a separate error for the decision tree. At **every** length they give a subexponential probability cost for $D\ge x_nH(n)$ whenever $x_n\to0$. The fixed threshold $1/4$ at every length is still open. Section 7 explains why long grids can miss even a matching of forbidden progressions.
+
+Run the exact checks from the repository root with Python 3.9 or later.
+
+```sh
+python3 problems/142/code/lower_overlap.py
+python3 problems/142/code/grid_threshold.py
+```
+
+For triples through length 28, the first script compares lower bounds on the **number of ordered pairs** with the [joint histogram](code/overlap.txt). The finite bound sums (6) after optimizing $0\le h\le s$ separately in each leaf. The path bound takes the better of using the exact mass of short paths or counting only pairs on the same successful path, again per leaf. The script also checks prescribed-step matchings with a ternary seed. The second script tests both orientations of the partitions through length 96, stopping the primes at the first product above $n$. These checks do not test the asymptotic prime number theorem.
+
 ### Reproduce the counts
 
 From the repository root, use a C++17 compiler supporting unsigned 128-bit integers and Python 3.9 or later.
