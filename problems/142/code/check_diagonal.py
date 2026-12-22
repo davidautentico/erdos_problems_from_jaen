@@ -40,6 +40,7 @@ def certificate(k, p):
 
 if __name__ == '__main__':
     old,exact = [],[]
+    first_by_gap = {}
     p=7
     for k in range(9,1003):
         if prime(k):
@@ -50,10 +51,19 @@ if __name__ == '__main__':
             old.append(k)
         if k>=100 and k>=(6*s+6)*g:
             exact.append(k)
+            # Separate the two previously known cases from the remaining range.
+            first_by_gap.setdefault(min(g,3), (k,p))
         if k<=40 or k in (100,169,289,361,1002):
             w=certificate(k,p)
             if k in (12,30,100,169,289,361,1002):
                 print(k, p, w, 'exact by theorem' if k in exact else 'lower certificate')
+    assert old[0]==12 and certificate(12,11)==124
     print('first admissible under original hypothesis',old[0])
-    print('first admissible under strengthened hypothesis',exact[0])
-    print('first new case with gap above 1',next(k for k in exact if not prime(k-1)))
+    assert first_by_gap=={1:(102,101),2:(159,157),3:(352,349)}
+    for group,label in [(1,'g=1 (Maran et al.)'),(2,'g=2 (Huilgolkar)'),
+                        (3,'g>=3')]:
+        k,p=first_by_gap[group]
+        w=certificate(k,p)
+        if group==3:
+            assert w==122502
+        print('first admissible under exact theorem',label,'k',k,'p',p,'W',w)

@@ -13,6 +13,8 @@ $$(k-1)p+3\le W(k)\le k(k-1)+1.$$
 $$W(k)\le (k-1)p+3sg.$$
 For example, at $k=1002$ this reduces the upper endpoint by $4541$. Along composite arguments with $g=o(\sqrt k)$, the difference from $(k-1)p$ is $o(k)$. The contribution proposed here is the upper bound. Priority beyond the cited comparison is unverified.
 
+**Scope of the comparison.** The [corrected review](https://erdosproblemaday.com/submission/j6nvfu) confirms that the first eligible composite is $12$. The bound gives $W(12)\le130$, and the exact value is $124$. Maran et al., Theorem 2.9, already settle $g=1$. For $g=2$, [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) proved their Conjecture 4.1. The [follow-up exact theorem](exact-diagonal.md) has stronger hypotheses and first reaches $g\ge3$ at $k=352$.
+
 ### Proof
 
 Suppose $n=(k-1)p+t$, with integer $t\ge1$, admits a hitting set of at most $k-1$ points for the progressions. Pad to exactly $k-1$ points and order them as $x_1<\dots<x_{k-1}$. Set $x_0=0,x_k=n+1$. The gaps $a_i=x_i-x_{i-1}$ are at most $k$ by step one. Thus the deficits $k-a_i$ are nonnegative and total

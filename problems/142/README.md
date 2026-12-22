@@ -4,7 +4,13 @@
 
 For each fixed integer $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant arithmetic progression of length $k$. Find an asymptotic formula $f_k$ such that $r_k(N)/f_k(N)\to1$ as $N\to\infty$.
 
-**Open.** For composite $k\ge100$, let $p$ be the preceding prime and $s=\lfloor\sqrt k\rfloor$. Our [exact diagonal result](proofs/exact-diagonal.md) gives $W(k)=(k-1)p+3$ if $k\ge (6s+6)(k-p)$. In particular, $W(1002)=998000$. This concerns a threshold with k varying.
+**Open.** For composite $k\ge100$, let $p$ be the preceding prime and $s=\lfloor\sqrt k\rfloor$. Our [exact diagonal result](proofs/exact-diagonal.md) gives $W(k)=(k-1)p+3$ if $k\ge (6s+6)(k-p)$. This concerns a threshold with $k$ varying. The [review of the exact theorem](https://erdosproblemaday.com/submission/28b2n2) identifies the first case beyond the two previously known gaps as **$k=352$**, with $p=349$ and $W(352)=122502$. The formula also gives $W(1002)=998000$.
+
+| Gap $g=k-p$ | First $k$ meeting the exact theorem's hypotheses | $W(k)$ | Prior work |
+| --- | ---: | ---: | --- |
+| $1$ | 102 | 10204 | [Maran et al., Theorem 2.9](https://doi.org/10.1216/RMJ-2018-48-3-885) |
+| $2$ | 159 | 24809 | Maran et al., Conjecture 4.1, proved in [Huilgolkar's November 2026 release](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) |
+| $\ge3$ | 352 | 122502 | No earlier statement identified by the reviewers. Priority remains open. |
 
 The [diagonal bound](proofs/diagonal.md) concerns the first $N$ for which $r_k(N)\le N-k$. For composite $k\ge9$, let $p$ be the preceding prime and $s=\lfloor\sqrt k\rfloor$. If $(3s+1)(k-p)\le k$, then $N=(k-1)p+3s(k-p)$ suffices.
 
@@ -87,7 +93,7 @@ clang++ -O3 -std=c++17 small_diagonal.cpp -o /tmp/ep142small
 /tmp/ep142small
 ```
 
-The Python checks validate explicit hitting sets by scanning every residue class for every feasible step. The C++ search exhausts the upper-bound case at k=12, the first admissible k for the original bound. For large k the upper bound rests on the proof.
+The Python checks validate explicit hitting sets by scanning every residue class for every feasible step. The C++ search rules out an 11-point hitting set on 124 sites. Together the checks give $W(12)=124$, as confirmed in the [corrected review](https://erdosproblemaday.com/submission/j6nvfu). The Python script checks the first admissible case in each row above. At $k=352$ it checks the construction on 122501 sites and the theorem’s arithmetic hypotheses. The upper bound at 122502 rests on the proof.
 
 ### Pairs reaching a common leaf
 
