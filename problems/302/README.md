@@ -64,3 +64,19 @@ python3 problems/302/code/check_boundary.py
 ```
 
 The first script checks exponents, pinned paths and exact optima. The second compares the depth-two rule against exact elimination for every insertion at primitive levels 2 and 3 through N = 48.
+
+## Joint boundary optimization on prime progressions
+
+The [fifth note](proofs/prime-paths.md) gives an additional omission density greater than 1/100000 outside the regions charged by [Khanukov's v0.3.0 certificate](https://github.com/khanukov/erdos302/tree/4abf9b466b3e0d920ce918a8a7d7579ed4cf34ae/upper-0830783022367). Using that computer-assisted result as an input gives
+$$
+ \limsup f(N)/N < 0.830773022367.
+$$
+This is a partial result. The new computation checks the increment. It does not replay the earlier certificate. Run from the repository root with Python 3.9+ and GCC or Clang with signed 128-bit integer support.
+
+```sh
+python3 problems/302/code/joint.py
+c++ -std=c++17 -O3 problems/302/code/paths.cpp -o /tmp/erdos302paths
+python3 problems/302/code/paths.py /tmp/erdos302paths
+```
+
+The first command tests joint boundary elimination in small full instances. The last two check the extra omission density on a separate family of paths.

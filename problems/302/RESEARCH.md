@@ -100,3 +100,23 @@ The reviewer confirmed the generator fix, checked 132 further iterator cases and
 ### Fourth submission
 
 Erdős Problem a Day acknowledged the [boundary note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/f76910ae1d75a2982f713aec9458ba4896f4a31b/problems/302/proofs/boundary.md) as partial submission `5zybhb`, signed David Rosa with AI assistance disclosed. External evaluation pending.
+
+## 22 December 2026 · Joint boundary optimization
+
+### General experiment
+
+[joint.py](code/joint.py) tabulates each interior component on its adjacent boundary and eliminates a variable only after combining every table that contains it. For K = 6 and 12 and every N from 2 through 48 it agreed with the independent minimum-cover recursion. The output includes the largest initial block scope and the induced width for the chosen elimination order. Keeping a distinct table per block initially saves work, but eliminating one bit can join several scopes. Small examples do not establish an asymptotic width bound.
+
+### A subfamily with a joint optimum
+
+I checked [Khanukov's v0.3.0 source](https://github.com/khanukov/erdos302/blob/4abf9b466b3e0d920ce918a8a7d7579ed4cf34ae/upper-0830783022367/paper/Erdos302_0830783022367.tex) and [verification guide](https://github.com/khanukov/erdos302/blob/main/docs/UPPER_0830783022367_VERIFICATION.md). The published coefficient by itself would not suffice. The support of the certificate matters. It charges internal incident vertices and isolated triples with two prime factors in (257,160000]. I used primes in (160000,5000000] for the progression and kept at most one label factor above 257. Restricting to odd labels makes the label recoverable even at shared vertices.
+
+The [new note](proofs/prime-paths.md) combines the old first-incidence test with path optimization. Fixed parity packing can miss short runs as the dilation window moves. A signed sum over consecutive intersections counts exactly the minimum cover of each active run after rounding the windows inward. [paths.cpp](code/paths.cpp) computes the integral. [paths.py](code/paths.py) checks small cases by direct sweep, verifies labels and certifies the extra density above 1/100000. The resulting bound below 0.830773022367 depends on the earlier computer-assisted result. I did not replay the old interior and exterior ledgers.
+
+### Remaining obstacle
+
+There is no matching lower bound. If a number can play several roles in distinct progression families, its deletion may pay for several paths at once. To extend this approach, first add a second label family allowing a factor of two. Enumerate the resulting identifications between private vertices and neighboring paths and test whether the graph on the previously separate paths has bounded elimination width. Adding their previous credits without reoptimizing would double count omissions.
+
+### Review
+
+An independent GPT-6 reviewer reproduced the full new path computation and all 94 small comparisons, checked the support of the imported result against the pinned manuscript, and reported no open mathematical objections. The C++ standalone default was aligned with the explicit 5000000 argument already used by the verifier. Neither the review nor the new certificate constitutes a human review or a replay of Khanukov's ledgers.
