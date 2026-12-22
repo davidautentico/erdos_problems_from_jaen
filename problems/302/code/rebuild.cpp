@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <iostream>
 #include <vector>
+#include <string>
 using namespace std;
 using W=__int128;
 constexpr W grid=W(1000000000000LL)*1000000000000LL;
@@ -16,7 +17,7 @@ void print(W x){
     if(x>=10) print(x/10);
     cout<<int(x%10);
 }
-int main(){
+int main(int argc,char** argv){
 #ifdef NDEBUG
     return 2;
 #endif
@@ -67,4 +68,15 @@ int main(){
         cout<<q<<" "; print(baseline);cout<<" ";print(total);cout<<endl;
     }
     assert(cin && q==0);
+    if(argc==2 && std::string(argv[1])=="--inside"){
+        W inside=0;
+        int excess=0;
+        for(int i=1;i<=M;++i){
+            finalRank[i]=max(finalRank[i],finalRank[i-1]);
+            assert(up[i]>=finalRank[i]);
+            excess+=up[i]>finalRank[i];
+            inside+=mass(up[i],i,i+1);
+        }
+        cout<<"inside "; print(inside); cout<<" "<<excess<<" "<<up[M]<<endl;
+    }
 }
