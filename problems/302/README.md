@@ -12,17 +12,22 @@ In particular, is $f(N)=(1/2+o(1))N$? Cambie disproved this using the odd intege
 
 ## External review record · 22 December 2026
 
-Erdős Problem a Day used an AI referee. The verdict badges below describe the extent of those checks. The heading “A verified partial result” is the requested submission category. The site gives no human peer-review certification.
+These are Erdős Problem a Day’s AI review verdicts on the submitted versions. For the two conditional results, a second reader worked blind to the first. The verdicts cover the implications under the stated assumptions. They do not certify the upstream computations or constitute human peer review.
 
 | Note and verdict | Checked | Still unchecked by the site |
 | --- | --- | --- |
 | [Rate · UNVERIFIED](https://erdosproblemaday.com/submission/kh2gmh) | Elementary setup, finite code | Weighted scale sum, second sieve, constants |
 | [Components · UNVERIFIED](https://erdosproblemaday.com/submission/42ts33) | Examples and small weights | All three analytic arguments |
-| [Local decisions · UNVERIFIED](https://erdosproblemaday.com/submission/e6exv3) | Small insertions and coefficients | Error, positivity and parity obstruction |
-| [Separators · UNVERIFIED](https://erdosproblemaday.com/submission/5zybhb) | Small exact instances | Two-hit sieve, separator and runtime |
+| [Local decisions · UNVERIFIED](https://erdosproblemaday.com/submission/e6exv3) | Small insertions, coefficients and 2/27 arithmetic | Error, positivity and parity obstruction |
+| [Separators · UNVERIFIED](https://erdosproblemaday.com/submission/5zybhb) | Small exact instances and separator size 2,362 | Two-hit sieve, separator bound and runtime |
 | [Prime paths · PARTIAL](https://erdosproblemaday.com/submission/k3awka) | New computation reproduced | Imported ledgers, exact support and other overlaps |
 | [Lower construction · UNVERIFIED](https://erdosproblemaday.com/submission/z4ez3c) | Setup and examples | Martingales and sieve, superseded internally by the next note |
 | [Middle entries · UNVERIFIED](https://erdosproblemaday.com/submission/3mgybz) | Divisor parametrization and examples | Barrier, sieve and constants |
+| [Local gains · PARTIAL](https://erdosproblemaday.com/submission/rh63r5) | Argument including the two-variable sieve | Khanukov’s truncation proof and the subsequent [appendix](proofs/odd.md#appendix-a-uniform-tail-cover) |
+| [Combined paths · VERIFIED conditionally](https://erdosproblemaday.com/submission/3ka43d) | Six integrals and both constants | Khanukov v0.3.0 and Koch November ledgers |
+| [Terminal ranks · VERIFIED conditionally](https://erdosproblemaday.com/submission/hkw8dj) | Propagation, jumps, three gains and 0.827549195312679 | Khanukov v0.4 chain, Koch’s tables and support assumptions |
+
+The [four clarifications](proofs/review-notes.md) left the earlier verdicts unchanged. The terminal-rank review does not certify the exploratory 0.827495987423160. The separate exterior submission `f5deyb` has no public verdict recorded here.
 
 **Correction to the numerical context.** The earlier comparisons missed [Koch's upper bound](https://doi.org/10.5281/zenodo.24447987) of 0.830311602828140 and stronger lower bounds including [Sokolenko](https://doi.org/10.5281/zenodo.25160008) and [Koch v2.0](https://doi.org/10.5281/zenodo.25133152), which reports a limiting density above 0.625481675466. Thus our prime-path, lower and middle notes do not set numerical records. Koch v2.0 also describes a qualitative two-hit removal and bounded-block argument around Theorem 5. No priority claim is made for that strategy. Further refinements with additional assumptions appear in the [Bitmatico reviews](https://erdosproblemaday.com/submission/qa6exv) and [follow-up](https://erdosproblemaday.com/submission/ggaaqh). The external computations have not all been independently replayed here.
 

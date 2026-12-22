@@ -8,8 +8,14 @@ hypotheses below, we obtain
 $$
 \limsup_{N\to\infty} f(N)/N < 0.827550.
 $$
-This improves the draft v0.4 figure 0.827558217636098. The part of the
-new credit above height 285,000 alone exceeds $0.000002$.
+Under the stated hypotheses this improves the draft v0.4 figure
+0.827558217636098. The new numerical contribution is the gain above
+height 285,000, at least **2.153683063 omissions per million**.
+
+The [external review](https://erdosproblemaday.com/submission/hkw8dj)
+verified the conditional calculation, including a separate enumeration
+through all 17,800,000 heights. The reviewers left the inherited
+accounting, rank inputs and support exclusions unchecked.
 
 **Scope.** [Koch v2.0](https://doi.org/10.5281/zenodo.25133152),
 Supplement U, upper/README.md, describes 0.827498141106223 as an
@@ -119,6 +125,14 @@ bounds in units of $10^{-15}$.
 | Product correction | 5,210,871 |
 | Rank increase through 285000 | 6,863,429,484 |
 | Rank increase from 285001 through 17800000 | 2,153,683,063 |
+
+**Attribution.** [Koch v2.0, Supplement U](https://zenodo.org/records/25133152/files/Erdos302-Supplement.zip)
+already estimated the product correction and compatible ranks together
+at about 6.87136 omissions per million (upper/README.md, “Results and
+dependencies”). Our first two displayed rows sum to 6.868640355 per
+million. Both round to 6.87. We provide a reproducible calculation of
+this earlier contribution and claim no priority for it. The third row
+extends the comparison to later heights.
 
 Subtracting the three displayed lower bounds from the rounded v0.4
 input gives 0.827549195312680. The checker using unrounded credits

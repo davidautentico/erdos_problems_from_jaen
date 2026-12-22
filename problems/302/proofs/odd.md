@@ -47,13 +47,17 @@ $$
 obtained by reducing $b/c$, we have $v/u=c/b<2$. Hence any conflict
 requires two coprime divisors $u,v$ of the candidate with $u<v<2u$.
 
-First restrict to $v\le R$ with $R$ fixed. The uniform removal theorem
-of [Khanukov](https://github.com/khanukov/erdos302/tree/ec770bcfd86861bac7f682c5f839d094cc16c604/paper/limit-density)
-covers all triples with $v>R$ by deleting $o_R(1)N$ vertices,
-uniformly in $N$. We take $N\to\infty$ before $R\to\infty$.
+First restrict to $v\le R$ with $R$ fixed. We need only a cover of
+the remaining triples of size $o_R(1)N$, uniformly in $N$. The
+[appendix below](#appendix-a-uniform-tail-cover) proves this directly
+and gives the Euler product estimate used here. Take $N\to\infty$
+before $R\to\infty$. The [original review](https://erdosproblemaday.com/submission/rh63r5)
+was PARTIAL because the submitted version invoked
+[Khanukov's stronger quantitative theorem](https://github.com/khanukov/erdos302/blob/ec770bcfd86861bac7f682c5f839d094cc16c604/paper/limit-density/erdos302_limit_density.tex#L889-L950).
+The appendix was added after that review.
 
-As in [rate.md](rate.md), $P(z)=\prod_{p\le z}(1-1/p)^{-1}$ lies
-between $\log z$ and $e^6\log z$ for $z\ge2$. Let $Z$ be the first
+Write $P(z)=\prod_{p\le z}(1-1/p)^{-1}$. Then
+$\log z\le P(z)\le e^6\log z$ for $z\ge2$. Let $Z$ be the first
 prime with $L=\log P(Z)\ge13$. Thus $\log\log Z\ge7$ and
 $13\le L<13.01$. Start with candidates $a$ free of primes through
 $Z$, of ambient density $\lambda e^{-L}$ by periodic counting.
@@ -65,7 +69,7 @@ $i$, by congruence counting on $NI$ and then removing exponent caps.
 ## 2. A profile for all prime prefixes
 
 Set $t=\log(1/\lambda)$, $H=10\lceil100+3t\rceil$, $m=0.9H$.
-For prime cutoffs $z>Z$ put $h(z)=\log P(z)-L$ and let $\Omega_h$
+For real cutoffs $z>Z$ put $h(z)=\log P(z)-L$ and let $\Omega_h$
 count prime factors in $(Z,z]$ with multiplicities. Use zero time
 and count below $Z$. Take all primes above $Z$ through $2R$ and
 extend the list if necessary to reach time $H$. Require squarefreeness
@@ -209,7 +213,11 @@ $$
  >e^{-37}\lambda^{5/4}.
 $$
 The strict margin is independent of the primitive cutoff after passing
-to limiting densities. The removal theorem in section 1 completes the proof.
+to limiting densities. Choose $R$ large enough that the appendix's deletion fraction is
+less than half this margin. For this fixed $R$, take $N$ large enough
+to absorb the finite-cutoff errors in the remaining margin. Deleting
+the tail cover from the augmented set leaves a legal set, even if some
+of the deletions are from the starting set.
 
 ## 5. Necessary omissions in each upper interval
 
@@ -219,7 +227,7 @@ Choose a smaller interval $I$ whose doubled closure lies inside $J$.
 For some $\eta>0$, whenever $a/N\in I$ and $1<v/u<1+\eta$,
 both $a(1+u/v)/N$ and $a(1+v/u)/N$ belong to $J$.
 
-By the [Maier–Tenenbaum close-divisor theorem](https://dms.umontreal.ca/~koukoulo/documents/slides/Divisors-NTWS.pdf#page=6)
+By the [Maier–Tenenbaum close-divisor theorem, Theorem 1, p. 122](https://deepblue.lib.umich.edu/bitstream/handle/2027.42/46612/222_2005_Article_BF01388495.pdf#page=2)
 almost all integers have such a pair of divisors, reducible to coprime
 $u,v$. For any $\epsilon>0$ we can restrict to $v\le B(\epsilon,\eta)$
 with exceptional upper density below $\epsilon$, by the finite-window
@@ -253,3 +261,88 @@ Keep every candidate without a live pair. Exhaustive triple enumeration
 checks the result. For $N=10^6$ this retains 659042 entries after
 37 upper omissions, exceeding $51N/80$ at this particular size.
 The computation does not establish an asymptotic density.
+
+## Appendix. A uniform tail cover
+
+This is a qualitative version of the argument in [rate.md](rate.md).
+It does not require the numerical rate there. For every $R$ sufficiently
+large and every $N$, we can meet all triples with $v>R$ by deleting
+at most $\delta(R)N$ integers, where $\delta(R)\to0$.
+
+**Elementary estimates.** The harmonic sum through $\lfloor z\rfloor$
+gives $P(z)\ge\log z$. Primes in $(2^{i-1},2^i]$ divide
+$\binom{2^i}{2^{i-1}}$, so their log sum is at most $2^i\log 2$.
+Thus $\sum_{p\le z}\log p/(p-1)\le 2\lceil\log_2 z\rceil\log 2
+\le4\log z$. Changing the exponent in the finite Euler product from
+$1$ to $1+1/\log z$ costs at most 4 in its logarithm by differentiation.
+The resulting product is bounded by the full series, at most $1+\log z$
+by integration. This gives $P(z)\le e^6\log z$ for $z\ge2$ and hence
+$\sum_{p\le z}1/p=\log\log z+O(1)$ by expanding the logarithm.
+
+Write $\Omega_y(x)$ for the number of prime factors through $y$ with
+multiplicity. Set $D=21/20$, $q=2/3$. For $m\ge1$,
+$$
+\frac1N\sum_{x\le N}D^{\Omega_{2^m}(x)}
+\le\prod_{p\le2^m}\frac{1-1/p}{1-D/p}\ll m^{D-1}.
+$$
+Indeed expand each local factor on integers as
+$1+\sum_{i\ge1}(D^i-D^{i-1})1_{p^i\mid x}$ and bound each divisibility
+probability by the reciprocal modulus. The log product has linear
+terms $(D-1)/p$ and a summable remainder.
+
+**Two box averages.** For independent uniform integers $u,v$ in
+$[1,2^m]$ and a uniform integer $d$ in $[1,2^\ell]$, $\ell\ge m$,
+$$
+\mathbb E q^{2\Omega_{2^m}(uv(u+v))}\ll m^{-A},\qquad
+\mathbb E q^{3\Omega_{2^m}(d)}\ll m^{-B},
+\qquad A=5/3-1/100,\quad B=19/27-1/100.
+$$
+Here and below box exponents are positive integers. For large $m$ put
+$z=2^{m/(1000\log m)}$. Independently mark primes through $z$ with
+probability $w=1-q^2$ or $1-q^3$ respectively. The probability of
+avoiding marked divisors bounds each average from above, since it
+counts only distinct small factors. With independent uniform residues
+at each prime, the failure probabilities are $w(3/p-2/p^2)$
+(the three lines meet only at the origin) and $w/p$ respectively.
+The avoidance products are therefore $O((\log z)^{-5/3})$ and
+$O((\log z)^{-19/27})$. The powers of $\log m$ cost at most the
+displayed $1/100$ losses for large $m$.
+
+For completeness let $M=2\lceil50\log m\rceil$. Bonferroni sums
+of orders $M-1,M$ bracket avoidance. In the independent model their
+gap is at most $(4e\log m/M)^M=O(m^{-10})$ since the sum of failure
+probabilities is at most $4\log m$ for large $m$. In the actual boxes
+each intersection has probability within $2z^M/2^m$ of its model value
+by the Chinese remainder theorem and the last incomplete period in
+each coordinate. The marks have the same law in both models. There
+are at most $z^M$ distinct squarefree products in either sum, so
+the total comparison error is $O(z^{2M}/2^m)=O(m^{-10})$.
+Bounded $m$ are absorbed in the implied constants.
+
+**Deletion.** Put $r=\lfloor\log_2 R\rfloor$, $n=\lceil\log_2 N\rceil$.
+For a tail triple let $j=\lfloor\log_2 v\rfloor\ge r$ and $k=n-2j$.
+Since $dv(u+v)>d2^{2j}$, we have $k\ge1$ and $d\le2^k$.
+First delete every $x$ with $\Omega_{2^{j+1}}(x)>D\log j$ for
+any $j\ge r$. Grouping $J\le j<2J$ for $J=r,2r,4r,\ldots$ and
+using the moment bound at $m=2J$ gives a deleted fraction
+$$
+\ll\sum_J J^{D-1-D\log D}=o(1)
+$$
+by $D\log D>D-1$.
+
+For a surviving triple set $m=\min(k,j+1)$. Add the three
+prime counts at cutoff $2^{j+1}$. Each of $u,v,u+v$ occurs twice
+and $d$ occurs three times. Lowering only the cutoff for $d$ gives
+$$
+3\Omega_{2^m}(d)+2\Omega_{2^{j+1}}(uv(u+v))\le3D\log j.
+$$
+Raise $q$ to the left side and sum over the full box of lengths
+$2^k,2^{j+1},2^{j+1}$. Each survivor contributes at least
+$q^{3D\log j}$, and the box volume is at most $8N$. The two averages
+give at most $O(Nj^{-C}m^{-B})$ survivors with $C=A+3D\log q$.
+Here $0<B<1$, $C>0$ and $B+C>1$ since $\log(3/2)<0.41$.
+For $k\ge j$ the sum divided by $N$ is $O(r^{1-B-C})$.
+For $k<j$ we have $j>n/3$ and each $k$ occurs once, giving
+$O(n^{-C}\sum_{k\le n} k^{-B})=O(r^{1-B-C})$ whenever nonempty.
+Delete one vertex per surviving triple. Both costs tend to zero
+uniformly in $N$, as required.

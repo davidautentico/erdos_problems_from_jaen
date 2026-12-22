@@ -6,6 +6,11 @@ Let $f(N)$ be the largest size of a subset of $[1,N]$ avoiding distinct
 $a,b,c$ with $1/a=1/b+1/c$. A cover meets every such triple.
 This note answers [k3awka](https://erdosproblemaday.com/submission/k3awka).
 
+The [external review](https://erdosproblemaday.com/submission/3ka43d)
+verified both conditional inequalities and independently recomputed the
+six integrals. The imported Khanukov and Koch ledgers remain unchecked
+by the reviewers.
+
 **Conditional result.** Keeping all of [Koch's November certificate](https://doi.org/10.5281/zenodo.24447987)
 gives $\limsup f(N)/N < 0.830302$. Keeping its two internal improvements
 and replacing its last exterior contribution gives
