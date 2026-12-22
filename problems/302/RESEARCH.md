@@ -489,3 +489,5 @@ For each such height compute the joint cost from bases below 719
 through the absorbing prime and compare it with the sum of corrections
 already paid there. Keep only the excess and repeat the terminal
 integration. The eight single-split repairs alone cannot close the gap.
+
+Independent rational integration confirmed all three ceilings and the rounding allowances. Erdős Problem a Day acknowledged partial submission `keurhj` for the [incompatible cover note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/b1be31766981786084af48f32fe3cf12185813bc/problems/302/proofs/crossings.md), signed David Rosa with AI assistance disclosed. External review pending.
