@@ -69,6 +69,17 @@ For each fixed $\delta>0$, the extension bound gives $\Pr(\Phi<n^\delta)\ge n^{-
 
 A [connected induced example](proofs/small-maximum-obstruction.md) has $\Delta=(\log_2 N)^2+O(1)$ and $\Pr(\Phi<N^\delta)=(1+o(1))2^{-\Delta}$ for each fixed $0<\delta<1$. This shows why an argument using only the deficit can fail. The example is exponentially rare under the full interval law.
 
+### How many rows reproduce all traces?
+
+Let $C_t$ be the fewest free sets needed to realize every free intersection with every support having at most $t$ progressions of each step. Let $\tau_t(X)$ count the fewest deletions needed to make the available sites of $X$ such a support. For fixed $\eta>0$, whenever $n/m\ge (1+\eta)\ln n$ the [adaptive trace packing](proofs/adaptive-traces.md) gives
+$$
+ \log_2(F/C_t),\quad \mathbb E\tau_t(X),\quad \mathbb E\Phi
+ \ \ll_{k,\eta}\ \lceil n/m\rceil H(m)-H(n).
+$$
+A logarithmic partition cost would give the desired polynomial ratio. The existence of such a comparison at every length is open.
+
+The [weighted tests](proofs/weighted-traces.md) show that $\log_2 C_t\sim H$ exactly when $-\log_2\mathbb E 2^{-\tau_t}=o(H)$ at the same threshold. The [single-support argument](proofs/trace-compression.md) gives $\log_2 C_0\sim H$ exactly when $r_k(n)\sim H$. It also shows that a hypothetical exceptional plateau of parameter $\beta>\delta>0$ would force $C_{\lfloor n^\delta\rfloor}/F\le2^{-cH}$. The [disjoint-block construction](proofs/parallel-traces.md) shows why a single support or a tree choosing its support before seeing every bit can lose exponentially on induced systems.
+
 ### How large would two entropy drops have to be?
 
 The [blocking and entropy argument](proofs/blocking-entropy.md) compares entropy densities at $n$ and at shorter lengths down to $n/\ln n$. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
@@ -151,6 +162,18 @@ tail -1 small_maxima.txt | diff - /tmp/ep142check50.txt
 The first enumeration tracks the available sites as it adds increasing sites and counts each set on every prefix containing it. Once $n-2d$ is at most the current maximum, later steps cannot improve it. The second enumeration adds decreasing sites and recomputes blocked sites directly from pairs. The Python checker compares totals with [the earlier counts](code/counts3.txt), recomputes every bin through length 15 and prints bounds on $C_t$ for $t=0,1,2$.
 
 Only inclusion-maximal supports need testing. Every trace on a smaller support extends by zeros. Group the free sets by trace on each maximal support. A group of size one forces its sole member. After including all forced members, deduplicate the groups still needing representatives. A disjoint collection gives a lower bound on further representatives. Greedily choosing a member of the largest number of remaining groups gives an upper bound. At length 15 the two bounds agree for $C_0=862$ and $C_1=1291$. For $C_2$ they give $1648\le C_2\le1667$.
+
+### Weighted trace certificates
+
+Run from the root with Python 3.10 or later and assertions enabled.
+
+```sh
+python3 problems/142/code/adaptive_traces.py
+python3 problems/142/code/weighted_traces.py
+python3 problems/142/code/parallel_traces.py
+```
+
+The first checker tests the adaptive query paths, the weighted cuts and all common bit assignments through length 10 for triples and four-term progressions. Its last column optimizes the bit assignment for the specified tree only. The second tests deletion paths and both weights through length 10 for $k=3,4,5$. The third checks the certificates for disjoint blocks and the progression lists in ten digit constructions. The finite computations do not check asymptotic rates.
 
 ### Blocking entropy and fixed steps
 
@@ -313,7 +336,7 @@ The [connected induced example](proofs/connected-example.md) shows that the squa
 
 On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2), the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) and the [union criterion](https://erdosproblemaday.com/submission/sf6wc7) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
 
-The log records five further partial submissions on 22 December 2026. A receipt confirms delivery. External review of the prescribed-step result is pending in the log.
+The table below lists five earlier submissions. The [research log](RESEARCH.md) records later submissions and their review status. A receipt confirms delivery.
 
 | Topic | Submitted revision | Receipt |
 | --- | --- | --- |
@@ -325,4 +348,4 @@ The log records five further partial submissions on 22 December 2026. A receipt 
 
 ## Contribute
 
-The [current question](proofs/extension-cubes.md#5-using-many-supports-instead-of-a-single-maximum) asks how many free sets are needed to reproduce all restrictions to supports with few progressions of any one step. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
+The [current question](proofs/weighted-traces.md#4-consequences-for-full-intervals) asks whether the number of deletions needed on a uniform free sample is logarithmic on at least a polynomial fraction of samples, allowing $\lfloor n^\delta\rfloor$ progressions per step. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
