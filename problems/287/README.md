@@ -117,3 +117,6 @@ python3 -B problems/287/code/mandatory.py
 ```
 
 See the [research log](RESEARCH.md) for verified scope and open cases.
+
+[Revision e236c99](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e236c9992753f496bf0f59224e5abdd227da878b/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.

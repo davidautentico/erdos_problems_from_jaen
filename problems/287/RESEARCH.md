@@ -459,3 +459,13 @@ between neighbouring rows and test whether a small inconsistent
 group persists throughout a range of maxima even when no individual
 pair of compulsory omissions is adjacent. The proof here cannot
 certify this across the remaining range.
+
+## 2026-12-22 · Mandatory-omissions submission
+
+[Revision e236c99](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e236c9992753f496bf0f59224e5abdd227da878b/problems/287)
+contains the proof, checker and certificate. Their public copies
+matched the local files, and regeneration reproduced the certificate
+byte for byte. After the hourly limit cleared, Erdős Problem a Day
+acknowledged receipt `gvuukt` as a partial result signed David Rosa.
+The submission disclosed AI development and review. Email review
+is pending.
