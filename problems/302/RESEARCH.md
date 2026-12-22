@@ -427,3 +427,12 @@ stage witness at 175, and spelled out both midpoint weights. The
 727 endpoints and the combined and control ceilings. The large
 stages used saved intermediates. Full replay commands and the
 scope of the separate witness check are in the projection note.
+
+[Attribution check](proofs/rotation.md#3-what-survives-projection).
+Repeating the forward calculation without matching discounts, but
+with both scoring runs, gives 81 nonzero correction differences.
+The old matching rule adds only 0.000189448 to 0.000189456 per
+million at this point. Scoring within the new cover accounts for
+at least 1.851731601 per million over the expanded control. Old
+discounts from isolated removable vertices are a low priority
+unless the eligibility criterion changes substantially.

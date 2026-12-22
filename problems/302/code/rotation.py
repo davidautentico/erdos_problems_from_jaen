@@ -128,6 +128,8 @@ if __name__ == '__main__':
     direct()
     rows = jp.records(Path(__file__).with_suffix('.tsv'))
     if sys.argv[1:] != ['--table']:
-        assert len(sys.argv) == 13
-        assert rows == jp.replay(*sys.argv[1:])
+        attribute = sys.argv[1:2] == ['--attribute']
+        args = sys.argv[2:] if attribute else sys.argv[1:]
+        assert len(args) == 12
+        assert rows == jp.replay(*args,attribute=attribute)
     jp.integrate(rows, ('baseline','control','combined'))

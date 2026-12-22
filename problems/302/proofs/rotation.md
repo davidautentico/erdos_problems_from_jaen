@@ -142,6 +142,25 @@ for rounding the subtrahend. The target 0.827495987423160 is still
 [727 limitation](drawdown.md#4-keeping-the-gains-already-achieved-below-727)
 applies even after retaining the combined gains below that prime.
 
+**Separate integration of the matching discounts.** Run the same
+forward closure on the third projection, with scores active and the
+old-edge discounts disabled. All 670 reference and control correction
+sums match. The [difference table](../code/attribution.tsv) lists
+the 81 nonzero differences of combined minus undiscounted correction
+sums, before weighting. They can be negative locally because an
+improved child reduces the amount still payable at a later stage.
+
+Summing with the preceding coprime densities, the extra integrated
+omission mass from the matching discounts is between **0.000189448
+and 0.000189456 per million**. Each pair of downward-rounded sums
+has an absolute difference error at most $X/10^{24}$ since both
+rounding errors lie in the same interval of that length. Weight
+these allowances by the same densities and round outwards.
+This comparison introduces the matching discounts last. It measures
+their contribution given the other prices, including the scores.
+The gain beyond control before introducing the discounts is at least
+$1.851921057-0.000189456=1.851731601$ per million.
+
 ## 4. Replay
 
 From the problem directory with assertions enabled, Python 3.10+
@@ -152,6 +171,7 @@ run the following short checks.
 python3 code/surcharge.py
 python3 code/drawdown.py --table
 python3 code/rotation.py --table
+python3 code/attribution.py --table
 ~~~
 
 For full reconstruction use the [previous input files and frontier executable](overlap.md#5-replaying-the-reconstruction).
@@ -160,9 +180,11 @@ For full reconstruction use the [previous input files and frontier executable](o
 for x in prices sweep project joint joinpass exchange release check_release; do
     c++ -O3 -std=c++17 code/$x.cpp -o /tmp/$x-302
 done
-python3 code/rotation.py /tmp/prices-302 /tmp/sweep-302 /tmp/project-302 /tmp/joint-302 /tmp/joinpass-302 /tmp/frontier302 inputs302 inputs302/koch.zip inputs302/mass.cells.xz /tmp/exchange-302 /tmp/release-302 /tmp/check_release-302
+python3 code/rotation.py --attribute /tmp/prices-302 /tmp/sweep-302 /tmp/project-302 /tmp/joint-302 /tmp/joinpass-302 /tmp/frontier302 inputs302 inputs302/koch.zip inputs302/mass.cells.xz /tmp/exchange-302 /tmp/release-302 /tmp/check_release-302
 ~~~
 
+The optional flag --attribute repeats the forward integration for
+the third projection and [checks all differences](../code/attribution.py).
 [The driver](../code/rotation.py) also checks monotonicity of the five
 streaming price streams, exact net lower tests through height 96,
 both projections with and without matching discounts, and the
