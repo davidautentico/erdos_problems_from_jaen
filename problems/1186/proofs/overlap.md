@@ -20,11 +20,15 @@ $$
 
 All sums over the list $S$ count both copies of 2 and of 4.
 
-**Restricted differences.** Given any 315 distinct integers in a set
+**Restricted differences.** Given any 255 distinct integers in a set
 $A$, every two-coloring of the integers has a monochromatic five-term
 arithmetic progression of positive step $s|a-b|$ for some distinct
-$a,b\in A$ and $s\in S$. Define $r_m=m$ for odd $m$ and $r_m=m-1$
-for even $m$. In fact, for any $m=|A|\ge315$ and any
+$a,b\in A$ and $s\in S$. The proof using only fourth-order matching
+works for 315 integers. The improvement to 255 uses the entire overlap
+distribution in §6.
+
+Define $r_m=m$ for odd $m$ and $r_m=m-1$
+for even $m$. For any $m=|A|\ge315$ and any
 coloring of $[n]$, some such step has at least
 
 $$
@@ -211,8 +215,8 @@ Periodize a coloring of $[n]$. Replacing cyclic counts by interval
 counts loses at most $4sd$ endpoints per summand for $d>0$, even if
 $4sd\ge n$. Since $\sum_{s\in S}s=45$, the total loss is at most
 $180\operatorname{diam}(A)$. This proves the first assertion by
-averaging the ten summands. Taking $n$ sufficiently large works on
-any infinite coloring.
+averaging the ten summands when $m\ge315$. Taking $n$ sufficiently
+large works on any infinite coloring.
 
 ## 5. What this yields on unrestricted intervals
 
@@ -267,3 +271,93 @@ Consequently that transfer cannot reach even the elementary host
 estimate. This ceiling is specific to the stated relaxation and
 boundary and multiplicity estimates. It leaves open stronger matching,
 more scales and arguments retaining the dependence on the endpoint.
+
+## 6. Stronger consistency on the intersection
+
+For the additional exact certificates run
+
+```sh
+python3 -B problems/1186/code/more_overlap.py
+```
+
+All files below are in `code/five/`. They use the same period convention
+and the same calculation of edge costs. To allow higher degrees, a row
+of coefficients after the first three rows lists the nonzero elements of
+a set $U\subseteq\{0,\ldots,10\}$ containing zero, followed by its
+weight $w$. With $h=\max U$, its contribution to $Q_r$ is
+
+$$
+w\left(\prod_{i\in U}z_{ri}+\prod_{i\in U}z_{r(h-i)}\right).
+$$
+
+The verifier requires even cardinality, so negation remains a symmetry.
+
+**Two extra moments.** In addition to degree four, require agreement of
+the products on $H=\{0,1,2,3,5,6\}$ and $6-H$ on the two lists in §1.
+Then the optimum in (1) is exactly $-\sigma$, where
+
+$$
+\sigma=\frac{4210123172302733154548358086153027}
+{1322705319496516810905327338439498961}.
+$$
+
+Indeed, `six-scores.txt` uses quartics and the reflected pair of products
+just specified. The verifier checks the same nonnegativity and all of
+(2) with $-(b_0+b_1)/B=\sigma$. Thus (3) holds with $\sigma$.
+The 52 and 48 periods of `six.txt` pass the avoidance, matching and
+minimum-correlation checks with minimum $-\sigma$. Both inequalities
+are strict in $\rho<\sigma<1/314$. The integer threshold remains 315.
+
+**Full overlap.** Require the two 11-coordinate lists to have exactly
+the same distribution. Under this condition the optimum in (1) is
+$-\tau$, where
+
+$$
+\tau=\frac{410380065902569059821}{104540537874049514538939}
+=0.00392555915\ldots.
+$$
+
+For the upper bound, use `full-scores.txt`. The higher degree terms all
+cancel since we now match every product on the overlap. For this file
+the verifier uses $10B M$ in place of $B M$ in (2), and checks
+$-(b_0+b_1)/B=\tau$. We get
+
+$$
+10(\mathbb E_{L_0}M+\mathbb E_{L_1}M)
+\ge \tau+\sum_{h:a_h>0}(a_h/B)c_h.
+$$
+
+For attainability, use the 55 and 54 periods in `full.txt`. The program
+checks avoidance and minimum correlation $-\tau$. To check matching, it
+records a histogram over all 2,048 words for each list. For every period,
+origin and direction it credits the period weight to the observed word
+and its simultaneous negative. The two histograms agree exactly after
+normalization. In particular these two laws can be coupled to agree
+pointwise on the intersection by sampling the common list and then
+sampling conditionally at both levels.
+
+Since $254\tau<1<255\tau$, the exact threshold for these strengthened
+conditions and the parity-adjusted pair bounds is 255. In the actual
+cyclic construction the two lists coincide pointwise. Repeating §4
+with the factor ten on the left gives, for some permitted positive step,
+at least
+
+$$
+\frac{n(\tau-1/r_m)-1800\operatorname{diam}(A)}{100}
+$$
+
+monochromatic progressions in $[n]$. This proves the claimed result
+for $m\ge255$. Sharpness for actual colorings does not follow.
+
+Finally mix the fully matching witnesses with constant words as in §5,
+using proportion $\tau/(1+\tau)$. Even with the entire overlap matched,
+the same interval calculation with arbitrary nonnegative test weights
+can yield at most
+
+$$
+\frac{3}{32}\left(\frac{\tau}{1+\tau}\right)^2
+<1.44\cdot10^{-6}.
+$$
+
+This still falls below the elementary bound from 178. The obstruction
+survives imposing all moments on this one intersection.

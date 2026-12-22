@@ -7,7 +7,6 @@ DATA = Path(__file__).with_name("five")
 SIZE = 1 << 20
 RHO = Fraction(584524269799505221916006978539831,
                183798996979894735230395123500872467)
-PENALTY = 1
 
 
 def check(condition):
@@ -15,7 +14,7 @@ def check(condition):
         raise ValueError("certificate failed")
 
 
-def edge_values(t, bound, pairs, quartics, mass):
+def edge_values(t, bound, pairs, terms, mass, penalty=1):
     # Bit 20 is fixed to zero. A Walsh monomial is indexed by the
     # subset of its remaining bits, with 0 representing the constant.
     values = [0] * SIZE
@@ -28,14 +27,14 @@ def edge_values(t, bound, pairs, quartics, mass):
     for h, weight in enumerate(pairs, 1):
         add([0, h], 16 * weight)
     r = 2 - t
-    for i, j, h, weight in quartics:
-        for x, y in ((i, j), (h - j, h - i)):
-            add([0, r*x, r*y, r*h], 16 * (1 - 2*t) * weight)
+    for *inner, h, weight in terms:
+        for offsets in (inner, [h - i for i in inner]):
+            add([0, r*h] + [r*i for i in offsets], 16 * (1 - 2*t) * weight)
     # 16 times the monochromatic indicator is the sum of all even characters.
     for d in range(1, 6):
         for k in (0, 2, 4):
             for subset in combinations(range(0, 5*d, d), k):
-                add(subset, -PENALTY * mass)
+                add(subset, -penalty * mass)
     for bit in range(20):
         stride = 1 << bit
         for start in range(0, SIZE, 2 * stride):
@@ -68,20 +67,24 @@ def potential(edges):
     return iteration, max(y)
 
 
-def verify_scores():
-    bounds, p, q, *quartics = [
+def verify_scores(name="scores.txt", target=RHO, extra=(), penalty=1):
+    bounds, p, q, *terms = [
         list(map(int, row.split()))
-        for row in (DATA / "scores.txt").read_text().splitlines()
+        for row in (DATA / name).read_text().splitlines()
     ]
     check(len(bounds) == 2 and len(p) == len(q) == 20)
-    check(all(0 < i < j < h <= 10 for i, j, h, _ in quartics))
+    for *offsets, weight in terms:
+        check(len(offsets) in (3, 5, 7, 9))
+        check(offsets == sorted(set(offsets)) and 0 < offsets[0] and offsets[-1] <= 10)
+        if len(offsets) > 3 and extra is not None:
+            check(tuple([0] + offsets) in extra)
     merged = p + [0]*20
     for h, weight in enumerate(q, 1):
         merged[2*h-1] += weight
     mass = sum(merged)
-    check(min(merged) >= 0 and mass > 0 and -sum(bounds) == mass * RHO)
+    check(min(merged) >= 0 and mass > 0 and -sum(bounds) == mass * target)
     for t, pairs in enumerate((p, q)):
-        costs = edge_values(t, bounds[t], pairs, quartics, mass)
+        costs = edge_values(t, bounds[t], pairs, terms, mass, penalty)
         steps, peak = potential(costs)
         print(f"level {t}: {SIZE} edges, {steps} updating passes, peak {peak}", flush=True)
         del costs

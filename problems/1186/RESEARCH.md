@@ -291,7 +291,7 @@ checked during this investigation.
 
 ### Exact evidence and further experiments
 
-[The verifier](code/overlap.py) uses the [three data files](code/five/).
+[The verifier](code/overlap.py) uses the [fourth-moment data](code/five/).
 It reproduced the fraction in (1), with 51 and 48 periods for the two
 laws. It also checked the 21-period comparison and all 1,048,576 edges
 per level up to global flip. The potential computation took 223 and
@@ -320,10 +320,11 @@ $$
 {183798996979894735230395123500872467}.
 $$
 
-That difference excludes this witness from full consistency. Other
-mixtures may attain the same objective.
+That difference excludes this witness from full consistency. The
+second search below checks whether other mixtures can attain the same
+objective.
 
-### Current obstruction and next experiment at length five
+### Obstruction at degree four
 
 The model forces a hit at 315 integers using the parity of the sum of
 315 signs. At 314 the local conditions allow avoidance. The obstruction
@@ -334,10 +335,8 @@ any nonnegative reweighting of the ten tests. The elementary host bound
 exceeds $2.30\cdot10^{-6}$. The mixing example has no asserted global
 realization.
 
-Next run cycle generation again with equality on $H$ imposed. Check
-whether any new cycles recover the previous optimum. Separately, retain
-endpoint positions when applying (2) to finite chains. Charging every
-lost endpoint the maximum possible cost is a distinct source of loss.
+This motivated repeating cycle generation with equality on $H$ and
+its reflection, then comparing complete distributions on the intersection.
 
 ### Adversarial review
 
@@ -350,3 +349,82 @@ witness distributions and tested 90,114 small cyclic cases. It found
 no outstanding mathematical objection. We clarified multiplicities,
 edge orientation and the count of updating passes. This was internal
 AI review. Priority and external assessment remain open.
+
+## 2026-12-22 · From fourth moments to the entire overlap
+
+The first four-moment draft was published in [revision 6bafd1f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/6bafd1fa17a86ebd9392c0e4d7ac9a3529fa7847/problems/1186).
+The submission site returned its hourly rate limit without a receipt.
+We used the wait to test the stronger conditions in [§6](proofs/overlap.md).
+
+### What changed when new periods were allowed
+
+| Matching on the 11 shared signs | Optimal minimum pair correlation, rounded | Least set size forced by the local conditions |
+| --- | ---: | ---: |
+| All moments through degree four | −0.003180236451 | 315 |
+| Also the products on $H$ and $6-H$ | −0.003182963817 | 315 |
+| Entire joint distribution | −0.003925559159 | 255 |
+
+The original 99 periods gave a misleading estimate of the improvement
+from adding a sixth moment. A second search introduced further periods
+and recovered almost all the previous objective. Reversal makes the
+two additional moments equal within each symmetrized law. For the upper
+certificate the reflected sum cancels because both moments match.
+The change is strict, yet too small to affect the integer threshold.
+
+For full matching we used even products up to degree ten with reflections.
+On the graph of avoiding 11-bit words we projected away differences of
+potentials and pair terms before choosing a basis by pivoted QR. This
+left 175 candidate functions in the numerical search. Repeatedly fitting
+the growing program from scratch became slow. We kept the solver basis
+when introducing cycles and restarted from the tight columns after a
+stall. The final run reached 1,622 cycles. We recovered integer scores
+and period weights by solving active systems over the rationals. A
+unit penalty on $M$ failed the potential check with the full scores.
+Using ten times that penalty passed. This affects the quantitative
+count on finite intervals and leaves the avoidance optimum unchanged.
+
+The proof is independent of basis selection and the heuristic stopping
+criterion. [The additional verifier](code/more_overlap.py) checks the
+higher degree scores on every word up to sign, and reconstructs the
+two full distributions by counting each origin, direction and flip in
+the 55 and 54 periods. All 2,048 probabilities agree. These witnesses
+can be coupled on the intersection but need not extend to an actual
+global coloring with the prescribed differences.
+
+```sh
+python3 problems/1186/code/overlap.py
+python3 -B problems/1186/code/more_overlap.py
+python3 -B problems/1186/code/test_overlap.py --fit
+```
+
+All checks passed. The optional fits compare the original support with
+the union of the three supports, dropping the given weights. On the
+union all three numerical results agreed with the exact values above
+to the displayed precision. Those fits are diagnostic only.
+
+### Remaining obstacle and next step
+
+Even matching the whole overlap leaves a ceiling of $1.44\cdot10^{-6}$
+for the specific averaging and endpoint calculation in §5. It cannot
+improve the elementary $2.30\cdot10^{-6}$ benchmark. No higher moment
+on those 11 signs can add information beyond the full joint law.
+This proves a limitation of that calculation, leaving the true $\delta_5$
+and its analogues for growing lengths open.
+
+Next, apply (2) on each finite progression with step $d$ or $2d$ and
+retain the start and end states. Optimize the combined boundary terms
+over consistent prefixes and suffixes before summing over $d$. This
+tests a different source of loss from the moment conditions. An
+alternative is a third window based at $3d$, sharing positions with
+both existing windows.
+
+### Review of the extension
+
+A second GPT-6 referee reviewed §§1–6, all three programs, the seven
+data files and both updated summaries. It reran the verifiers and the
+optional fits, independently evaluated 6,291,456 edge scores by bit
+masks and reconstructed the witness distributions. Its checks included
+avoidance, stationarity, minima and all 2,048 overlap moments per pair.
+It reported no outstanding mathematical or implementation objection.
+It did not recreate the initial search or establish priority. External
+assessment is still pending.
