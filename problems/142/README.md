@@ -81,3 +81,26 @@ clang++ -O3 -std=c++17 small_diagonal.cpp -o /tmp/ep142small
 ```
 
 The Python checks validate explicit hitting sets by scanning every residue class for every feasible step. The C++ search exhausts the upper-bound case at k=12, the first admissible k for the original bound. For large k the upper bound rests on the proof.
+
+### Pairs reaching a common leaf
+
+The [conditional union calculation](proofs/leaf-pairs.md) separates the effect of conditioning on the same leaf from the probability of avoiding progressions inside that leaf. For a quick check run
+
+```sh
+cd problems/142/code
+python3 leaf_pairs.py 16 2 3 4
+python3 leaf_obstructions.py 8 12 16
+```
+
+For the full tables, use the commands below from the same directory. Allow roughly 40 minutes on the original machine.
+
+```sh
+python3 leaf_pairs.py 48 2 3 4 > /tmp/leaf_pairs.txt
+diff leaf_pairs.txt /tmp/leaf_pairs.txt
+python3 leaf_obstructions.py 8 12 16 20 24 28 32 36 40 44 48 52 54 56 > /tmp/leaf_obstructions.txt
+diff leaf_obstructions.txt /tmp/leaf_obstructions.txt
+```
+
+In the first table, loss is the negative binary logarithm of the probability of a free union. Pin cost is the log ratio of all compatible pairs to compatible pairs reaching a common leaf. Collision cost is the negative log probability of reaching a common leaf. Conditional loss is the negative log probability of a free union given that event. In the second table, the first two statistics give the probability of any isolated minimal constraint and their mean number under the common-leaf conditioning. The last three give the full conditional loss, the relaxed loss and their difference.
+
+For the connected-component extension, run `python3 components.py 8 12 16 20 24 28 32 36 40 44 48 50` in the same directory. Compare with [components.txt](code/components.txt). The cutoff columns report the conditional loss in bits after ignoring union constraints on components with at most that many vertices. The individual samples remain progression-free.
