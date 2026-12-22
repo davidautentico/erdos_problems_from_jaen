@@ -55,6 +55,8 @@ A polynomial peak would force many sets with disjoint progressions at the same s
 
 The [second-moment reduction](proofs/available-degrees.md) shows that finding any order $2\le j=o(\ln n)$ with $T_{d,j}/F_k(n)\le n^{o(j)}$ uniformly in $d$ is equivalent to proving it for **order two**. Section 6 gives a test using only counts of progressions completed by one extra site. The [separation example](proofs/moment-separation.md) explains why small counts at one order need not persist at the next order on induced subsets.
 
+For a uniform free sample, let $M_{d,0}$ count the step-$d$ progressions all of whose sites can individually be added while remaining free. The [interval moment bound](proofs/run-moments.md) gives $\mathbb E M_{d,0}^2\le C_{k,\eta} A(1+A)$ at $A=\lceil n/m\rceil H(m)-H(n)$ for $n/m\ge(1+\eta)\ln n$, with $H=\log_2 F_k$. The [sample maximum](proofs/typical-runs.md) also has a bound when the step is chosen after seeing the sample. On any exceptional plateau as in the next section, even a polynomially small fraction of samples with $\max_d M_{d,0}<n^{\beta/2}$ would give a contradiction.
+
 The [induced example](proofs/step-obstruction.md) shows why even a tiny counting deficit is insufficient on its own. For triples and **any** prescribed $1\le d\le N/400$, there exist connected subsets $S\subseteq[N]$ with $\log_2 F(S)-r(S)=o(1)$ but $G_d(S)/F(S)=N^{1-o(1)}$. Section 7 explains why the examples contribute exponentially little to the count on the full interval.
 
 ### How large would two entropy drops have to be?
@@ -116,6 +118,8 @@ The last row of `run_charge.py` should read `69 0.4430426 8.1445574`. The second
 Run `python3 problems/142/code/run_conflicts.py` for the two counts of the same disjoint families, the inverse maps and the finite sampling checks. Run `python3 problems/142/code/disjoint_steps.py` to test the weighted decoding and edits on every sublist of the selected families at three small lengths.
 
 For the second-moment proof, run `python3 problems/142/code/available_degrees.py` and `python3 problems/142/code/light_runs.py`. They check the decoding, graph comparison and counts of pairs of runs on small intervals. Run `python3 problems/142/code/moment_separation.py` for the integer and rational bounds on the induced example.
+
+Run `python3 problems/142/code/run_moments.py` for the cut likelihood identities, ordered repairs, changes under single deletions and the counting map for typical samples.
 
 ### Blocking entropy and fixed steps
 

@@ -264,3 +264,23 @@ The tracker confirmed receipt **t94hjs** for [revision 2b7fd5e](https://github.c
 ## 2026-12-22 · Second-moment submission
 
 The tracker confirmed receipt **mc76rw** for [revision 616eb33](https://github.com/davidautentico/erdos_problems_from_jaen/tree/616eb338a451354b10daf23eeb259e251a65f19d/problems/142), signed David Rosa with AI assistance disclosed. The submission was accepted into the partial-progress queue after two attempts hit the hourly limit. It includes the full reduction, a summary of the induced example, and pinned links to both proofs, the three checkers and their dependencies. I requested independent scrutiny of the decoder, the retained site and the reconstruction from the two deletion groups. The receipt confirms submission only. External review is pending.
+
+## 2026-12-22 · Second moments on intervals and a test on typical samples
+
+**New bounds.** Fix $k$ and $\eta>0$. For $Q=n/m\ge(1+\eta)\ln n$ put $A=\lceil Q\rceil H(m)-H(n)$. The [interval proof](proofs/run-moments.md) gives
+$$
+ \max_d\mathbb E M_{d,0}^2\le C A(1+A),\qquad T_{d,j}/F\le C^j A(A+j)^{j-1}.
+$$
+The [second proof](proofs/typical-runs.md) also bounds the norm of the maximum chosen after sampling by $C A+\exp(O_k(\sqrt{\ln n}))+O_{k,\eta}(1)$. Thus this norm is $o(H)$ off a set of logarithmic density zero. None of these estimates bounds $A$ by $n^{o(1)}$ on all intervals.
+
+**Why the proof changed.** Conditioning on two fixed available runs imposes many overlapping exclusions on the exterior. I could not control their joint avoidance directly. Conditioning on a first marked run also risks paying for its location. Instead the proof bounds the exponential moment of the sum of blocking weights on one sample. The product of two conditional likelihood ratios cancels the joint probability, leaving the two marginal support sizes. When reading a set with several disjoint progressions, one can decide whether to delete the first or the last term using only the already repaired prefix. Every start then belongs to a single list of marked sites whose moments are controlled by the cut. For the sample maximum, weighting possible steps by exponentials of their available counts avoids an extra factor of $n$ in the inverse map. The [available-degree estimate](proofs/available-degrees.md) controls changes under bounded edits.
+
+**A weaker sufficient condition for excluding a plateau.** Suppose $H-r\ge\varepsilon H$ and $A=o(H)$ with $\liminf Q/\ln n\ge\beta$, where $0<\beta<1$. Then
+$$
+ \Pr\{\max_d M_{d,0}<n^{\beta/2}\}\le\exp(-c\ln^2 n).
+$$
+Deleting the common blocking point of one run from the [disjoint lists](proofs/disjoint-steps.md) makes that run available and leaves all the other disjoint witnesses usable. Iterating the count until the number of available runs grows gives this small lower-tail probability. Thus a polynomially small fraction of samples with small maximum would already contradict such an exception.
+
+**Tests and references.** The [finite checker](code/run_moments.py) uses rational arithmetic on 76,288 combinations of samples and cuts for $n=8$. It also checks the ordered repair, changes under deletion, available-run edits and the inverse multiplicity for selected step sets. Two independent AI readers examined the arguments. For $n=12,k=3$ the independent enumeration gave $\sum_X(\max_d M_{d,0})^2=7880$ versus $\max_d\sum_X M_{d,0}^2=7160$, illustrating the distinction between the two bounds. These checks are neither a formal proof nor a test of the asymptotic constants. The context remains [Morris, Ortega and Rué](https://arxiv.org/abs/2607.17746) and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d). None of the seven most recent receipts had a public verdict at the initial check.
+
+**Next step.** Try to lower-bound $\Pr(\max_d M_{d,0}<n^\delta)$ by a negative power of $n$ for every fixed $\delta>0$ on full intervals. A single random subset of a fixed maximum set can cost $2^{-(H-r)}$, too much on a putative exceptional sequence. A useful argument needs a family of samples carrying enough of the full counting measure. This would test the plateau obstruction. Sharp simultaneous drops without a plateau and the original asymptotic for #142 remain unresolved.
