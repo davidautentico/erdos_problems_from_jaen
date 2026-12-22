@@ -20,27 +20,48 @@ of the guaranteed coefficient, without assuming convergence.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
-| How many monochromatic five-term progressions must occur? | $\delta_5>3.065\cdot10^{-5}$ | [Proof](proofs/rare.md) and [packing verifier](code/rare.py) |
+| How many monochromatic five-term progressions must occur? | $\delta_5>3.733\cdot10^{-5}$ | [Proof](proofs/joint.md) and [packing verifier](code/joint_packing.py) |
+| What is the minimum in 185 terms? | Exactly six | [Overlapping windows](proofs/joint.md#1-three-overlapping-windows) and [search log](code/joint.txt) |
 | Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
 | Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
 
-### One hit in 178 terms and five in 183
+### Six hits in 185 terms
+
+Each of the three overlapping 183-term windows needs five hits.
+If there were only five in the whole word, all would have to avoid
+the first two and last two positions. The [exhaustive search](code/joint.cpp)
+excludes that possibility. The [proof](proofs/joint.md) gives a
+six-hit word and combines windows of different lengths to prove
+$\delta_5>3.733\cdot10^{-5}$.
+
+The [same proof](proofs/joint.md#3-a-model-using-joint-colorings)
+shows why the earlier ceiling remains out of reach for one approach.
+Even with the new minimum and every linear constraint valid on any
+eleven tests colored jointly, the model in §3 gives less than
+$5.707\cdot10^{-5}$. The ceiling applies to that model only.
+The exact coefficient remains open.
+
+### Finite minima
 
 The [exhaustive search](code/rare.cpp) gives 437,992 labelled colorings
 of $[178]$ with a unique monochromatic five-term progression. Every
 one forces another hit when extended at either end. Testing extensions
 at lengths 180 and 182, together with [explicit colorings](code/plateau.py),
-gives the following minima through 184 and bounds at 185. The same
-statements hold when counting only steps up to 44.
+settles lengths through 184. The new search settles 185. The
+following values hold even if we count only steps up to 44.
 
 | $m$ | 177 | 178 | 179 | 180 | 181 | 182 | 183 | 184 | 185 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| $A(m;5)$ | 0 | 1 | 2 | 3 | 4 | 4 | 5 | 5 | 5 or 6 |
+| $A(m;5)$ | 0 | 1 | 2 | 3 | 4 | 4 | 5 | 5 | 6 |
 
-Using length 183 yields $\delta_5>3.065\cdot10^{-5}$.
+At length 186 we have $6\le A(186;5)\le8$. Any coloring with
+at most seven hits needs at least three inside each parity class.
+See [the supplementary computation](code/joint186.txt).
+
+Using only length 183 yields $\delta_5>3.065\cdot10^{-5}$.
 
 The [same proof](proofs/rare.md) shows why the extension step matters.
 Using only the twelve singleton locations, linear inequalities on
@@ -192,6 +213,31 @@ python3 -B plateau.py
 python3 -B test_rare.py
 ```
 
+For [three overlapping windows](proofs/joint.md), first verify the input
+through 183 above. Continue from `problems/1186/code` with the same
+compiler requirements. The binary seed file occupies about 64 MB and
+may take tens of minutes to generate. Run both programs on the same
+machine. The last Python command performs optional exhaustive checks on
+short words with a C++17 compiler.
+
+```sh
+c++ -O3 -std=c++17 -pthread seeds.cpp -o /tmp/seeds185
+c++ -O3 -std=c++17 -pthread joint.cpp -o /tmp/joint185
+/tmp/seeds185 7 > /tmp/185seeds.bin
+/tmp/joint185 7 < /tmp/185seeds.bin > /tmp/joint185.txt
+diff joint.txt /tmp/joint185.txt
+c++ -O3 -std=c++17 -pthread -DNEXT_LENGTH joint.cpp -o /tmp/joint186
+/tmp/joint186 7 < /tmp/185seeds.bin > /tmp/joint186.txt
+diff joint186.txt /tmp/joint186.txt
+python3 -B joint_packing.py
+python3 -B joint.py
+python3 -B test_joint.py
+```
+
+The [price certificate](code/joint-cover.txt.gz) uses only rational
+checks. See the [research log](RESEARCH.md) for optional numerical
+reconstruction with SciPy.
+
 ## Submissions and review
 
 The site queued the [singleton classification and minima through 184](proofs/rare.md)
@@ -233,8 +279,9 @@ The receipt confirms delivery. The review link will work if the site publishes a
 
 ## Contribute
 
-A five-hit coloring at length 185 would have all five hits inside
-the middle 181 terms. Try enforcing all four exterior positions
-during a search of those middle words. A separate direction is
-to impose joint constraints on the colors of intersecting tests.
+At 186 terms a six-hit word would have exactly three hits in each
+parity class and none crossing the two classes. Try exploiting the
+mixed tests to exclude partial words before generating every
+three-hit class. Another direction is to require the same two-test
+probabilities in both the small families and the large windows.
 See the [research log](RESEARCH.md).

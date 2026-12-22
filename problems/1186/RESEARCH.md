@@ -793,3 +793,145 @@ as a partial result on #1186 under David Rosa with AI assistance
 disclosed. This submission contains the extended proof through 184.
 External assessment is pending. The obstruction and next experiment
 at 185 above remain current.
+
+## 2026-12-22 · Joint coloring constraints and the minimum at 185
+
+The [catalog](https://erdosproblemaday.com/problem/1186) still listed
+the general question as open. The previous receipt qfxk3c had no
+public verdict when checked. Searches for the 185-term minimum
+and related lower bounds did not establish priority. The immediate
+input is [the proof through 183](proofs/rare.md). The comparison
+with [Dano's submission](https://erdosproblemaday.com/submission/mj72zs)
+still leaves a gap.
+
+The [new proof](proofs/joint.md) establishes $A(185;5)=6$ even
+when counting only steps through 44. Combining several window
+lengths along the same step gives $\delta_5>3.733\cdot10^{-5}$,
+improving our previous $3.065\cdot10^{-5}$. The exact coefficient
+and the order for growing progression lengths remain open.
+
+### What the overlaps determine
+
+All three 183-term windows must share every hit in any putative
+five-hit coloring. Forbid hits at the four exterior positions.
+In each parity class this rules out its first and last positions.
+A first attempt to extend the earlier parity search directly had two
+problems. Reversal preserves the two classes at this odd length,
+and fixing a class with two hits can leave one mixed hit. We cover
+both sizes, assign ties to the shorter class, and track separate
+total and mixed budgets.
+
+The [first search](code/seeds.cpp) generated 3,962,235 normalized
+90-bit words. Its order varies with thread scheduling. The first
+two subtotals reproduce the 180-term enumeration. Extending by a
+digit at no cost reproduces all three 182-term seed subtotals.
+The [completion search](code/joint.cpp) checks record size, sort
+uniqueness, fixed bit, hit counts and both comparisons. It uses
+colored edges for the mixed tests with two variables. If a future
+position is already charged in both colors by different edges, it
+must use at least one unit of the mixed budget. This lower estimate
+prunes branches without advancing the actual charges. The [log](code/joint.txt)
+contains all six combinations of parity class and first budget. No
+completion survived. The upper witness is the earlier 184-term word
+with a one prepended.
+
+The 185-term example does not extend to 186 without additional hits.
+A separate search initially excluded six-hit words having fewer
+than three internal hits in some class. We then allowed seven hits
+of steps through 44 and removed both endpoint restrictions. The
+[stronger search](code/joint186.txt) kept 240 representatives. All
+had exactly seven such hits plus a step-45 hit. This proves that
+any unrestricted coloring with at most seven hits must have at least
+three in each class. Prepending zero to the 185-term example gives
+eight. The interval $6\le A(186;5)\le8$ remains open here.
+
+### Separating numerical discovery from proof
+
+A single length-185 window with the earlier step weights gave
+$3.59129\cdot10^{-5}$. The [final packing](code/joint_packing.py)
+chooses several lengths by a recurrence and checks every load from
+the older 75-row table. Its rational lower estimate exceeds
+$3.73360\cdot10^{-5}$.
+
+To test the previous barrier we allow any exact coloring constraint
+on up to eleven hit indicators together with the stated host rules.
+Each small family can have any one specified test as its unique
+hit. The proof uses positive correlation for monotone events and
+a calculation with exact minimum $1/512$ in its numerical comparison.
+The resulting local laws on hit indicators can agree with one
+another on smaller families. The model requires agreement with
+the large hosts only on single hit probabilities.
+
+Simply modifying the old cover to impose the eleven-test cap gave
+a ceiling of about $6.474\cdot10^{-5}$, too large to compare with
+the previous $5.73\cdot10^{-5}$. The former smooth-part cutoff
+alone cost about $9.25\cdot10^{-6}$. We extended the cutoff,
+used 55 marks for chains too short for the 185-term window and
+66 per complete period otherwise. Optimizing uniform prices jointly
+with the residual mark prices brought the [certified ceiling](code/joint.py)
+below $5.707\cdot10^{-5}$. The new ceiling applies to this precise
+model. It does not bound the true coefficient from above.
+
+The first 66 ranges in [the table](code/joint-cover.txt.gz) came
+from numerical linear programs using the former band endpoints.
+The 50 remaining ranges use a greedy choice of prices, raising each
+one until its cap or the next covered constraint. These methods
+produced candidate data only. The proof verifies the price cap,
+reconstructs the residual prices and integrates with directed
+rounding, regardless of how the candidates were found.
+
+For optional reconstruction run the commands below from
+`problems/1186/code` with NumPy and SciPy installed. Both parts
+matched the supplied uncompressed data on the development machine.
+Other solvers or systems may select different prices.
+
+```sh
+python3 -B joint_fit.py > /tmp/first185.txt
+c++ -O3 -std=c++17 joint_tail.cpp -o /tmp/tail185
+/tmp/tail185 > /tmp/last185.txt
+cat /tmp/first185.txt /tmp/last185.txt > /tmp/fit185.txt
+gzip -dc joint-cover.txt.gz | cmp - /tmp/fit185.txt
+```
+
+### Adversarial review and checks
+
+Codex (GPT-6) developed and ran this work. Two separate GPT-6
+referees reviewed the proof. The search referee found that an empty
+or truncated intermediate file could pass an early verifier. We
+added the record and enumeration checks above. The referee reran
+both completion searches on the generated seed list, independently
+rescanned all 240 longer completions and checked the witnesses.
+The referee did not repeat the expensive generation of 90-bit words.
+We clarified the choice of the smaller count at 186 and that an
+interior binary edge incurs a hit when matched. With budget left
+it need not be avoided.
+
+The [small exhaustive checks](code/test_joint.py) compare the
+represented set of words with direct enumeration for all 21- and
+22-bit words in scaled versions of both searches. The admissible
+counts are 915,686 and 3,859,340. These tests are separate from the
+proof at full size.
+
+The interval referee checked the singleton lemma, all 49,834 smooth
+parts through the cutoff and the triangle integrals independently.
+The price sum was below $5.706439\cdot10^{-5}$ including the
+remaining tail. Both referees independently checked the new lower
+bound, one using the minimum length needed for a prescribed reward.
+We made the default zero prices and rounding directions explicit
+and included exact threshold assertions. Both reviews concluded
+without outstanding objections. External assessment is pending.
+
+### Current obstruction and next experiment
+
+The eleven-test result blocks the proposed linear route even with
+the new minimum. Its small laws put zero probability on every pair
+of simultaneous hits, while the large hosts need many simultaneous
+hits. Require consistency on pair probabilities and sum the required
+pairs in each large host. This invalidates the displayed fractional
+assignment of local laws. Whether other laws survive is open.
+
+For 186 terms the untested six-hit case requires three hits in each
+class. Try rejecting partially assigned first classes whenever the
+mixed constraints already force more than three hits in the other
+one. The current 90-bit list stops at two hits and is incomplete for
+that question.

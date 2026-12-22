@@ -1,0 +1,7 @@
+0 hits, 55944 seeds
+1 hits, 522304 seeds
+2 hits, 3383987 seeds
+93 positions, 0 hits, 43046 classes, 348696775 visits, 9 completions
+93 positions, 1 hits, 371604 classes, 941641680 visits, 33 completions
+93 positions, 2 hits, 2262558 classes, 1418994476 visits, 198 completions
+All 186 completions have seven short hits and a step-45 hit

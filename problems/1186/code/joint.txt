@@ -1,0 +1,10 @@
+0 hits, 55944 seeds
+1 hits, 522304 seeds
+2 hits, 3383987 seeds
+93 positions, 0 hits, 21527 classes, 25630317 visits
+93 positions, 1 hits, 153768 classes, 39705337 visits
+93 positions, 2 hits, 833137 classes, 52538497 visits
+92 positions, 0 hits, 24283 classes, 55584290 visits
+92 positions, 1 hits, 179921 classes, 108795227 visits
+92 positions, 2 hits, 979270 classes, 111890000 visits
+No surviving completion
