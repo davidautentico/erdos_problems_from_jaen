@@ -1,6 +1,8 @@
 // Forward closure of the final profiles with a new list of projected ranks.
 // Included after the constants and exact interval routines in sweep.cpp.
+#include "band_rank.hpp"
 struct JointRank {
+    BandRank bands;
     vector<int> rank;
     vector<vector<pair<int,int>>> anchors;
     void load(const char* path,bool all){
@@ -17,6 +19,9 @@ struct JointRank {
         assert(in.eof());
     }
     void step(int q,const vector<int>& floor){
+        bool active=!bands.rows.empty() && q!=3 && q<727;
+        if(active)bands.prepare(q);
+        size_t sample=0;
         auto& a=anchors[q];
         a.emplace_back(X+1,0);
         size_t k=0;
@@ -28,6 +33,10 @@ struct JointRank {
                 int split=rank[i]+z;
                 int v=max({split,floor[i],rank[i-1]});
                 if(a[k].first==i)v=max(v,a[k++].second);
+                if(active && sample<bands.grid.size() && bands.grid[sample]==i){
+                    if(q!=2)v=max(v,bands.proposal[sample]+z);
+                    ++sample;
+                }
                 rank[i]=v;
                 int d=v-split;
                 if(d!=prev){
@@ -35,6 +44,10 @@ struct JointRank {
                     at=i;prev=d;
                 }
             }
+        }
+        if(active){
+            assert(sample==bands.grid.size());
+            bands.save(rank);
         }
         assert(k+1==a.size());
         total+=weight(prev,at,X+1);

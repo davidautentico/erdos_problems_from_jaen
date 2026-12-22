@@ -23,10 +23,23 @@ int main(int argc,char**argv){
     return 2;
 #endif
     ios::sync_with_stdio(false);cin.tie(nullptr);
-    if(argc!=3 && argc!=5 && argc!=6)return 1;
+    if(argc!=3 && argc!=5 && argc!=6 && argc!=8)return 1;
     JointRank single,joint;
-    if(argc==6){
-        single.load(argv[5],false);
+    if(argc>=6){
+        single.load(argv[5],argc==8);
+        if(argc==8){
+            single.bands.load(argv[6]);
+            joint.bands.load(argv[7]);
+            auto& g=single.bands.grid;
+            g.insert(g.end(),joint.bands.grid.begin(),joint.bands.grid.end());
+            sort(g.begin(),g.end());
+            g.erase(unique(g.begin(),g.end()),g.end());
+            joint.bands.grid=g;
+            for(auto* b:{&single.bands,&joint.bands}){
+                b->prefix.resize(g.size());
+                b->proposal.resize(g.size());
+            }
+        }
         joint.load(argv[5],true);
     }
     ifstream add(argv[1]);
@@ -128,7 +141,7 @@ int main(int argc,char**argv){
         for(int i=1;i<=X;i+=max(1,min(1024,i/1024)))
             samples.write(reinterpret_cast<char*>(&base[i]),4);
         cout<<q<<" ";show(total);
-        if(argc==6){
+        if(argc>=6){
             single.step(q,base);
             joint.step(q,base);
         }

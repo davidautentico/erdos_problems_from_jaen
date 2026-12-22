@@ -44,7 +44,7 @@ def integrate(rows, labels=('previous','single','joint')):
     print('gap ceiling',-((-(1-totals[2]-ext-Q('0.827495987423160'))*10**15)//1))
 
 
-def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None,release=None,verifier=None,*,attribute=False):
+def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None,release=None,verifier=None,*,attribute=False,bands=None):
     with TemporaryDirectory() as tmp:
         w=Path(tmp)
         with zipfile.ZipFile(archive) as z:
@@ -70,6 +70,11 @@ def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchang
         if release:
             from rotation import project_and_check
             project_and_check(run,w,command,exchange,release,verifier)
+            if bands:
+                from crossings import verify_full
+                plain,expanded=verify_full(w,*bands)
+                run('combined',args+[w/'extended',plain,expanded])
+                return records(w/'combined')
             if attribute:
                 import attribution
                 run('four',args+[w/'no_credit'])

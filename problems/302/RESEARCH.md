@@ -438,3 +438,54 @@ discounts from isolated removable vertices are a low priority
 unless the eligibility criterion changes substantially.
 
 Erdős Problem a Day acknowledged partial submission `k2xfn9` covering the [budget theorem, exchanges and 727 limitation](https://github.com/davidautentico/erdos_problems_from_jaen/blob/1fbb24eaca8cfee6567ae4e9b96d6a3d7a21a4f2/problems/302/proofs/rotation.md), signed David Rosa with AI assistance disclosed. External review pending.
+
+## Joint crossings through 719 and incompatible child covers
+
+[Proof and replay](proofs/crossings.md) · [intervals](code/bands.tsv) · [single-split witnesses](code/star.tsv)
+
+The first test at height 45000 failed for individual primes 241
+through 281. No row of the isolated search there survives with
+the immediately preceding base. Relaxing to two free divisible
+endpoints gave 52802 candidates below 727 over the full search.
+Of these 1079 allow a period with just one old contact. Eight
+admit a second supporting edge whose leaves permit a repair.
+All eight supports are disjoint. They force extra omissions in
+the true single splits. Even crediting each birth permanently in
+the forward majorant with fixed projections adds at most
+1.889742703 per million before rounding.
+
+Changing the partition gives a stronger test. Split at several
+primes, and collectively avoid all endpoints in child subgraphs
+of full rank, truncating a child if its rank has stayed constant
+since before first contact. The 45000 test now admits 24 crossings
+from primes 241 through 281. All 98 active crossings from the
+3-smooth base through 719 jointly cost 89. Summing by parts
+over prime prefixes gives an unconditional computer-assisted
+lower bound of 0.003541997130131 on the change of minimum cover
+density for primitive prime cutoffs 3 to 719. This uses exhaustive
+ranks through 64. The isolation-only estimate is 0.003242973333367.
+These masses overlap the existing reconstruction.
+
+Two GPT-6 reviewers examined the witnesses, joint inequality,
+event solver, propagation and eight-birth majorant. Independent
+component integration reproduced all three standalone floors.
+I clarified the zero-height conventions and prime range,
+checked strict rounding of the eight-row credit and added a
+replay argument count check. The new stages reused previous
+intermediate files. Imported finite ranks remain assumptions.
+
+[All 670 stages](code/crossings.tsv) completed with byte-identical
+reference samples. Joint isolation gives 0.828164023916454.
+Allowing equal child ranks gives **0.828164022074132** under the
+same hypotheses as the multiple replacements. About 21.907612
+per million over that reconstruction at 719 becomes about 4.379611
+at 5003. The remaining gap to 0.827495987423160 is 668.034650972
+per million. No additive use of the standalone estimate is justified.
+
+Next, test whether the large losses beyond 719 can be avoided by
+retaining crossing constraints across later splits. Start with the
+first stages where the new correction falls below the previous one.
+For each such height compute the joint cost from bases below 719
+through the absorbing prime and compare it with the sum of corrections
+already paid there. Keep only the excess and repeat the terminal
+integration. The eight single-split repairs alone cannot close the gap.
