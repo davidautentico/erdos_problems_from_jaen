@@ -439,3 +439,140 @@ was queued for #1186 as a partial result under David Rosa with AI
 involvement disclosed. The submission includes the 255-integer extension.
 It awaits external review. The remaining obstacle and next step above
 still apply.
+
+## 2026-12-22 · Endpoint counts and the chain at step 3d
+
+The [new note](proofs/endpoints.md) proves $\delta_5>6.50\cdot10^{-6}$.
+The elementary rough-step bound in the first note was approximately
+$2.30\cdot10^{-6}$. The improvement comes from selecting whole hosts
+according to the positions of their endpoints. Independently, the
+three-chain calculation reduces the sufficient set size for prescribed
+differences from 255 to 147. Neither result determines the exact interval
+constant or the order for growing lengths.
+
+### Literature and comparison
+
+The [previous receipt](https://erdosproblemaday.com/submission/mrf4dr)
+still had no public verdict when checked. We consulted the
+[problem statement](https://www.erdosproblems.com/1186),
+[the 178 input](https://www.sciencedirect.com/science/article/pii/0012365X79900906),
+[Dano's reviewed submission](https://erdosproblemaday.com/submission/mj72zs)
+and the [pinned manuscript](https://github.com/DanoTom/erdosexploration1/blob/7ee074b92320ad7bb97305f1d03d0f17cf997d4e/DRAFT_PROOF.md).
+The length-five comparison on that submission includes an upper bound
+of $1/384$. Its general packing program motivates the step constraints.
+We use weights depending on the interval size and retain the incomplete
+last block on each chain. These searches do not establish priority.
+
+### Intervals and the growing-length multiplier
+
+For a fixed step we can maximize the total weight exactly. Group the
+possible starting positions along each residue chain into blocks of
+$m-k+1$. The last start in a block supplies a common test and selecting
+only the first attains the upper bound. The incomplete block changes
+the leading constant after summation over steps. The general formula
+applied to the earlier [window weights](proofs/windows.md) gives a
+factor tending to $\zeta(2)$, bringing the coefficient multiplying
+$A(m;k)/(2(m-1)(m-k+1)\log J)$ to approximately 2.01303.
+
+For $m=178$ we first tried fixed weights on smooth parts up to 5,000.
+The numerical result was around $4.88\cdot10^{-6}$. For a rough
+part $b$ the useful choices depend on $n/b$. We split its range into
+75 bands, starting at 177 and successively rounding up a factor of
+1.12. We optimized each band separately, retaining 44-smooth parts up
+to 5,000. For the upper certificate we used 67 bands with finer control
+of the smooth-part cutoff, combining the exact single-step bound with
+the total test capacity at each step. The final unbounded band uses
+the simpler $1/174$ bound. Rounding packing weights down and cover
+prices up in units of $10^{-7}$ produced the supplied certificates.
+
+The [optional refit](code/refit_hosts.py) ignores the stored weights
+and uses the endpoints only. With Python 3.12, NumPy 2.5.5 and SciPy
+1.18.1 it returned $6.5017683660\cdot10^{-6}$ for the packing and
+$9.4581222897\cdot10^{-6}$ for the cover before the tail. These are
+numerical experiments. The independent [exact checks](code/hosts.py)
+give the following bounds, displayed rounded.
+
+| Quantity | Value |
+| --- | ---: |
+| Packing lower certificate | $6.501767723846943\cdot10^{-6}$ |
+| Upper certificate including all remaining smooth parts | $1.097163364405915\cdot10^{-5}$ |
+
+### Three-chain search and failed candidates
+
+We extended the periodic-word search from the [two-chain experiment](proofs/overlap.md)
+to three levels. The pairwise intersections have sizes 11, 7 and 7.
+The linear program maximizes a common lower bound on 60 pair correlations,
+matching either all products up to degree four or the entire distribution
+on each intersection. Reversal and global sign symmetry reduce the
+number of constraints. The column search uses a longest-path recurrence
+on the graph of avoiding words, adds cycles with excess score and
+retains the active columns when the simplex iteration limit intervenes.
+We solved the active primal and dual systems over the rationals using
+fraction-free elimination. The verified certificates suffice to
+reproduce the optima without retracing the numerical search.
+
+An early endpoint prototype treated the constant term of an expanded
+hit as having zero span. This charged hits before their five positions
+were present. The correction assigns span $4j$ to every term of a
+relative-step-$j$ test. Direct evaluation checks this convention.
+An initial fourth-moment candidate gave $0.006040488747702722$ for
+the magnitude of the optimum. The exact potential test failed even
+with the penalty multiplied by ten. Tightening solver tolerances and
+adding one omitted cycle changed the magnitude by about
+$3.46\cdot10^{-11}$. The revised integer checks pass.
+
+| Matching required on each overlap | Magnitude of optimum | Least forcing size under the local conditions | Combined maximum endpoint loss in units of $d$ |
+| --- | ---: | ---: | ---: |
+| Products through degree four | 0.00604048871309 | 167 | 17.36889614 |
+| Full distribution | 0.00687556893335 | 147 | 16.07185389 |
+
+These maxima sum the separate chain maxima, with multiplicities.
+The witnesses certify sharpness for the pairwise conditions and parity
+bounds only. They are not asserted to extend to a single coloring.
+
+### Reproduction and adversarial review
+
+Run these commands from the repository root. Only the optional last
+command needs third-party packages.
+
+```sh
+python3 -B problems/1186/code/hosts.py
+python3 -B problems/1186/code/triple.py
+python3 -B problems/1186/code/test_endpoints.py
+python3 -B problems/1186/code/refit_hosts.py
+```
+
+All four programs passed. The [finite tests](code/test_endpoints.py)
+check 3,232 single-step counts and the combined test loads for six
+intervals through length 9,999. They also compare 1,224 direct initial
+and edge scores with the Walsh calculations.
+
+Codex (GPT-6) developed and ran this work. One separate GPT-6 referee
+checked every packing and cover row, independently integrated the
+clipped functions, checked 52,382 single-step cases, and reviewed the
+general packing lemma and its singleton improvement. A second GPT-6
+referee reconstructed the witness laws, checked all six potential
+maxima with a direct-product implementation, and tested the interval
+transfer on 72 colorings including $n=60d$. We clarified the assumptions
+on periodic weights and strengthened the printed lower bounds on the
+endpoint losses to 12.83 and 11.28 so that the ceiling follows from
+the displayed numbers. The verifier now checks these comparisons
+explicitly. Neither referee reported an outstanding objection. This is
+internal AI review. External assessment and priority remain open.
+
+### Current obstructions and next step
+
+The two fixed scores with separate endpoint estimates and the indicated
+triangular averaging cannot give more than $1.57\cdot10^{-6}$, even
+with arbitrary nonnegative penalties. The separate interval packing
+does better. Counting one hit per 178-term host under unit test capacity
+cannot give $1.10\cdot10^{-5}$, even with arbitrary weights on starts
+and steps. Neither ceiling is an upper bound on $\delta_5$.
+
+Next test which five-term progressions can be the unique hit in a
+178-term host. For each orbit under reflection, force the proposed
+hit and forbid the others, recording a witness or a checkable
+unsatisfiability certificate. Such exclusions could replace the uniform
+one-hit constraint by information about the coloring. For the three
+chains a separate possibility is to couple the endpoint states before
+maximizing their total contribution.

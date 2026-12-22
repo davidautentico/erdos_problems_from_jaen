@@ -14,31 +14,42 @@ formula for $\delta_k=\liminf_{n\to\infty} A(n;k)/n^2$ as $k\to\infty$.
 This uses the [catalog's formal interpretation](https://erdosproblemaday.com/problem/1186)
 of the guaranteed coefficient, without assuming convergence.
 
-**Open.** The notes give bounds for growing $k$, a computer-assisted lower bound at $k=4$ and a theorem on prescribed differences at $k=5$. The order of magnitude of $\delta_k$ as $k$ grows remains unknown.
+**Open.** The notes give bounds for growing $k$, computer-assisted lower bounds at $k=4,5$ and a theorem on prescribed differences at $k=5$. The order of magnitude of $\delta_k$ as $k$ grows remains unknown.
 
 ## What the results tell us
 
 | Question | Result | Evidence |
 | --- | --- | --- |
-| Can we force five terms at restricted steps? | Yes, using differences of any 255 integers and eight possible multipliers | [Overlap proof](proofs/overlap.md) and [exact verifiers](#reproduction) |
+| How many monochromatic five-term progressions must occur? | $\delta_5>6.50\cdot10^{-6}$ | [Endpoint counts](proofs/endpoints.md) and [packing verifier](code/hosts.py) |
+| Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
 
-### Overlapping progressions of length five
+### Endpoint counts at length five
 
-Take any set of 255 distinct integers. In every two-coloring of the
-integers, some monochromatic five-term progression has step equal to
-a positive difference from the set times one of $1,2,3,4,5,6,8,10$.
-The [proof](proofs/overlap.md) compares two windows of 21 colors at
-steps $d$ and $2d$. Requiring agreement of fourth moments on their
-intersection rules out examples that survive every test through degree
-three. The threshold is 315 for the fourth-moment conditions. Matching
-the entire joint law on the 11 shared positions lowers it to 255.
-Both thresholds are exact within their respective models.
-Whether fewer integers suffice for actual colorings remains open here.
-The resulting interval estimate falls short of elementary averaging,
-even after reweighting the ten tests with the same boundary estimate.
+The [new interval bound](proofs/endpoints.md) uses the known forcing
+length 178. For each host step, choose starts in blocks along the
+residue chains. The exact count includes the last incomplete block.
+Weights then control how often the same five-term progression is
+counted across steps. This gives $\delta_5>6.50\cdot10^{-6}$.
+Even arbitrary nonnegative host weights with unit capacity through
+each test give less than $1.10\cdot10^{-5}$ when using one guaranteed
+hit per host. This ceiling applies only to that method.
+
+### Overlapping progressions at length five
+
+Take any set of 147 distinct integers. In every two-coloring of the
+integers, some monochromatic five-term progression has step equal to a
+positive difference from the set times one of $1,2,3,4,5,6,8,9,10,12,15$.
+The [proof](proofs/endpoints.md) retains the endpoint colors on three
+chains. The thresholds below are exact under the stated local conditions
+on 21 signs. Sharpness for actual colorings remains open here.
+
+| Steps | Matching products through degree four | Matching each entire pairwise overlap |
+| --- | ---: | ---: |
+| [$d,2d$](proofs/overlap.md) | 315 | 255 |
+| [$d,2d,3d$](proofs/endpoints.md) | 167 | 147 |
 
 ### Color-sensitive bound for length four
 
@@ -73,15 +84,16 @@ after correction and awaits external assessment.
 
 [Window averaging proof](proofs/windows.md) · [Finite tests](code/windows.py)
 
-For $J=\lfloor(m-1)/(k-1)\rfloor\to\infty$, the window argument gives
+For $J=\lfloor(m-1)/(k-1)\rfloor\to\infty$, applying the
+[endpoint count](proofs/endpoints.md) to the window weights gives
 
 $$
-\delta_k\ge (C e^{-\gamma}-o(1))\frac{A(m;k)}
+\delta_k\ge (\zeta(2) C e^{-\gamma}-o(1))\frac{A(m;k)}
 {2(m-1)(m-k+1)\log J},\qquad C e^{-\gamma}\approx1.22377.
 $$
 
-This improves the previous lower bound by a factor tending to $C\approx
-2.17963$. We also determine the order of the best multiplier of $A(m;k)$
+The choice of starts gains a factor tending to $\zeta(2)$ over the
+earlier uniform weighting. We also determine the order of the best multiplier of $A(m;k)$
 under nonnegative weighting of whole hosts subject to unit capacity
 through each short progression. Closing the original gap requires a
 stronger finite input or an argument using more coloring information.
@@ -110,7 +122,7 @@ python3 -B problems/1186/code/test_chains.py
 
 The [chain verifier](code/dyadic.py) must give a residual lower bound above $0.01715$. The [matrix verifier](code/spectrum.py) checks four reflection blocks. Together the estimates give $\delta_4>108761/32400000>1/300$.
 
-For length five the first two commands verify both directions of the
+For the earlier two-chain proof at length five the first two commands verify both directions of the
 thresholds using the [integer data](code/five/). The third independently
 evaluates sampled words and checks the numerical comparisons. All need
 only Python 3.10 or later. To repeat the optional linear programs on the
@@ -121,6 +133,19 @@ NumPy and SciPy installed.
 python3 problems/1186/code/overlap.py
 python3 -B problems/1186/code/more_overlap.py
 python3 -B problems/1186/code/test_overlap.py
+```
+
+For the endpoint proof run the first two programs below. They use the
+[six data files](code/endpoints/) and only the Python standard library.
+The third program tests finite instances and compares direct products
+with the transformed scores. The last program optionally refits the
+host weights numerically using NumPy and SciPy.
+
+```sh
+python3 -B problems/1186/code/hosts.py
+python3 -B problems/1186/code/triple.py
+python3 -B problems/1186/code/test_endpoints.py
+python3 -B problems/1186/code/refit_hosts.py
 ```
 
 ## Submissions and review
@@ -148,7 +173,7 @@ The receipt confirms delivery. The review link will work if the site publishes a
 
 ## Contribute
 
-At length five, the interval calculation loses too much at the endpoints
-even with the full overlap distribution. A next test is to keep track of
-the endpoint on each finite chain and combine the potential differences
-before estimating their cost. See the [research log](RESEARCH.md).
+Test joint endpoint constraints on the three chains. The current
+calculation maximizes the three boundary costs separately. Another
+direction is to use more than the single guaranteed hit on a 178-term
+host. See the [research log](RESEARCH.md).
