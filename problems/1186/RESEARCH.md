@@ -781,3 +781,15 @@ search the two parity classes differ in size and reflection preserves
 each class, so both assignments of the smaller hit budget must be
 considered. Two hits in that class now permit a mixed hit. The
 previous zero allowance on mixed hits in this case cannot be reused.
+
+## 2026-12-22 · Singleton and extension submission
+
+All ten project files for this result and the four earlier dependencies
+in [revision 4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186)
+matched their public GitHub copies byte for byte. At 19:33 UTC
+Erdős Problem a Day returned HTTP 200 and confirmed that
+[qfxk3c](https://erdosproblemaday.com/submission/qfxk3c) was queued
+as a partial result on #1186 under David Rosa with AI assistance
+disclosed. This submission contains the extended proof through 184.
+External assessment is pending. The obstruction and next experiment
+at 185 above remain current.

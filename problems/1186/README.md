@@ -194,6 +194,14 @@ python3 -B test_rare.py
 
 ## Submissions and review
 
+The site queued the [singleton classification and minima through 184](proofs/rare.md)
+at [revision 4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186)
+as a partial result on 22 December 2026 under
+[qfxk3c](https://erdosproblemaday.com/submission/qfxk3c).
+The [research log](RESEARCH.md) records two internal AI reviews.
+The receipt confirms delivery. External assessment and priority remain
+open. The link becomes active if the site publishes a verdict.
+
 The [endpoint and three-chain results](proofs/endpoints.md) at
 [revision 5f3ae58](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5f3ae58a48be751fad9ce24aaf968a70a0c77d2b/problems/1186)
 were queued as a partial contribution on 22 December 2026 under
