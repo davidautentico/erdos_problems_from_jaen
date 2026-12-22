@@ -946,3 +946,84 @@ Erdős Problem a Day returned HTTP 200 and confirmed that
 as a partial result on #1186 under David Rosa with AI assistance
 disclosed. External assessment and priority remain open. The
 obstruction and the two next experiments above remain current.
+
+## 2026-12-22 · Simultaneous hits in overlapping windows
+
+The [proof](proofs/pair.md) studies consistency of joint hit
+probabilities. The [board](https://erdosproblemaday.com/problem/1186)
+still listed the problem as open. We found no public verdict for
+3qa62p at the time of this work. The previous [185-term result](proofs/joint.md)
+and [its singleton lemma](proofs/joint.md#4-colorings-on-arbitrary-families-of-eleven-tests)
+are the inputs here. The new proof does not depend on the numerical
+optimization of the previous linear certificate. No priority claim
+is intended.
+
+### From pairs to triples
+
+* The old small laws charge no pair, contradicting the fifteen
+  simultaneous pairs required in each 185-term window. This rejects
+  those laws alone. The old one-test vector might have other lifts.
+* Grouping tests by their five projected residues modulo 11 gives
+  a way to isolate two or three prescribed hits by genuine colorings
+  in an eleven-test family. A direct product estimate has three
+  exceptional cases. Choosing free points explicitly resolves them.
+* Simply ignoring steps divisible by 11 fails because they reappear
+  as ordinary steps in other windows. We use a second experiment
+  for these tests and couple the eleven subchains by three-wise
+  independent activation. Each experiment guarantees six hits.
+  The large rules use Boolean patterns. They do not enforce that
+  all the hits and misses come from a single coloring of the window.
+* The first cost estimate was 3/14000. Deleting tests absent from
+  all hosts, including the exact count on short residue chains,
+  reduces the ceiling on degree-three certificates to
+  36955462090627177/315850941391261276000. This leaves room to
+  exceed the old linear ceiling 0.00005707. The proved lower
+  bound on the actual coefficient remains 0.00003733, strictly.
+
+### Reproduction and review
+
+Run the [rational verifier](code/pair.py) and the separate
+[finite diagnostics](code/test_pair.py) as in the
+[overview](README.md#reproduction). The latter builds unions of all
+allowed starts for ten interval lengths up to 22,265. It also checks
+all 231 nonempty activation subsets of size at most three and
+compares the two roles of each set of up to three tests in chains
+of lengths 16 and 17. These examples supplement the general proof.
+
+Codex (GPT-6) developed the proof and code. Two separate GPT-6
+referees checked the proof and reran the verifier. Both reproduced
+the subset laws and the exceptional coloring cases independently.
+One checked 80,444 endpoint cases and recomputed the divisor weights
+from prime-power residues. The other checked 17,799 cases and used
+inclusion-exclusion over larger divisors. Both obtained the exact
+same rational ceiling. Neither repeated the earlier exhaustive
+search for the 185-term minimum.
+
+We clarified the scope of the fictitious minima, the family-dependent
+colorings and the label counts. The reviews supplied a fourth-moment
+counterexample, the removal of unused steps and a sharper second
+moment inequality. Both referees rechecked the revised proof,
+including the endpoint refinement. No objections remain from these
+internal reviews. External assessment is pending.
+
+### Current obstruction and next experiment
+
+The laws disagree on four specified tests in nested windows. Even
+the pair table has a negative formal square on 68 tests. More
+generally the two 185-term windows of steps 1 and 121 starting at
+1 disprove every proposal that forbids simultaneous hits at
+different exponents of 11. The product of their counts must be at
+least 36. This is a joint constraint beyond matching the moments
+on intersections. Section 5 also proves an average product bound
+for nine or more separated scales with a positive semidefinite
+moment matrix and the within-fiber label exclusions.
+
+Next add the inequalities obtained by multiplying each 185-term
+minimum by an external indicator and its complement. Start with
+the two steps above and allow nonzero mixed moments. For each
+test pair across the two windows, check whether they can be the
+only hits in arbitrary families of eleven containing them. Use
+any certified failures as constraints on the other hit moments,
+then test whether the resulting system still admits the earlier
+one-test prices. Finite feasibility alone would leave the
+asymptotic problem open.

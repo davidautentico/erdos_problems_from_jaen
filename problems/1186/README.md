@@ -21,12 +21,28 @@ of the guaranteed coefficient, without assuming convergence.
 | Question | Result | Evidence |
 | --- | --- | --- |
 | How many monochromatic five-term progressions must occur? | $\delta_5>3.733\cdot10^{-5}$ | [Proof](proofs/joint.md) and [packing verifier](code/joint_packing.py) |
+| Can overlapping windows agree on simultaneous hits? | Yes, through triples, with a ceiling below $1.17003\cdot10^{-4}$ on the local method | [Proof](proofs/pair.md) and [exact verifier](code/pair.py) |
 | What is the minimum in 185 terms? | Exactly six | [Overlapping windows](proofs/joint.md#1-three-overlapping-windows) and [search log](code/joint.txt) |
 | Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
 | Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
+
+### Simultaneous hits in overlapping windows
+
+The [new local laws](proofs/pair.md) agree on every set of up to
+three tests. Every family of at most eleven tests gets a distribution
+from real colorings. Each modeled window gets at least six hits,
+even at length 178, where such a requirement would be false for
+actual colorings. The resulting ceiling concerns this proof method
+only. Whether it can improve on the earlier linear ceiling is open.
+
+The [obstruction](proofs/pair.md#5-small-laws-and-a-missing-global-constraint)
+is explicit. Two windows with steps 1 and 121 force a product of
+hit counts of at least 36, while the constructed probabilities give
+zero. Any extension must allow simultaneous hits across different
+powers of 11 dividing the steps.
 
 ### Six hits in 185 terms
 
@@ -238,6 +254,16 @@ The [price certificate](code/joint-cover.txt.gz) uses only rational
 checks. See the [research log](RESEARCH.md) for optional numerical
 reconstruction with SciPy.
 
+For [simultaneous pairs and triples](proofs/pair.md), run from
+the repository root with Python 3.10 or later. The second program
+checks sample endpoint counts and probabilities independently of
+the ceiling calculation.
+
+```sh
+python3 -B problems/1186/code/pair.py
+python3 -B problems/1186/code/test_pair.py
+```
+
 ## Submissions and review
 
 The [185-term minimum and joint constraints](proofs/joint.md) at
@@ -290,6 +316,7 @@ The receipt confirms delivery. The review link will work if the site publishes a
 At 186 terms a six-hit word would have exactly three hits in each
 parity class and none crossing the two classes. Try exploiting the
 mixed tests to exclude partial words before generating every
-three-hit class. Another direction is to require the same two-test
-probabilities in both the small families and the large windows.
+three-hit class. For simultaneous hits, impose the six-hit inequality
+after conditioning on a hit outside the window, and test whether
+the resulting constraints improve the bound.
 See the [research log](RESEARCH.md).
