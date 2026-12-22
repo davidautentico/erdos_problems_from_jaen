@@ -190,3 +190,13 @@ The main obstacle is estimating the absolute density of the restricted optimum. 
 ### Eighth submission
 
 Erdős Problem a Day acknowledged the [odd-strip note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/0dd6606b21d78107f71d9bc2300ce9979ac776a8/problems/302/proofs/odd.md) as partial submission `rh63r5`, signed David Rosa with AI assistance disclosed. External evaluation pending.
+
+## 22 December 2026 · Five reviewer questions
+
+The [combination proof](proofs/combined.md) addresses k3awka. Direct addition fails because Koch's November exterior rows can contain our label 1. Restricting that label to row primes above one million while retaining the other labels gives an extra 9,940,439,062 units of 10^-15 on top of Koch. Replacing the November exterior extension and separating five ranges by the third prime factor above 160,000 gives 15,640,095,084 such units beyond Khanukov plus Koch's two internal gains. The resulting upper bounds are 0.830301662389078 and 0.830299531019600, conditional on the cited upstream computations and their support. The [checker](code/combined.py) passed direct comparisons on three small windows and the full six integer sweeps.
+
+The [review replies](proofs/review-notes.md) locate Khanukov's truncation exponent on pp. 2 and 12 (kh2gmh), derive the needed close-divisor statement from Maier and Tenenbaum p. 122 (42ts33), work the one-round parity example (e6exv3), and count a separator at N = 10,000 and K = 100 (5zybhb). The [audit](code/separator_example.py) matched all 2,362 selected vertices against the original algorithm. This finite check leaves the asymptotic proof for external assessment.
+
+[Koch v2.0](https://doi.org/10.5281/zenodo.25133152) reports stronger conditional estimates. The obstacle to transferring this calculation is support overlap with later exterior packings. Next, extract the prime pairs used by the later ledgers and exclude occupied vertices before integrating alternating runs. Simply subtracting the present credit from the later coefficient is unjustified. The optimal density remains open.
+
+Two separate GPT-6 agents reviewed the additions. The first reproduced the separator counts and checked the four replies. I corrected the reference to Theorem 1.1, item 2. The second checked overlap, integration and arithmetic independently from the six tabulated integrals. I clarified that the unrounded credit is subtracted before rounding the final bound up and strengthened both assertions to the displayed decimals. Replaying the table passed both assertions. The second reviewer checked the fixes and raised no further objections. These were internal AI reviews.

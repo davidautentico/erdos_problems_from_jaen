@@ -28,6 +28,8 @@ Erdős Problem a Day used an AI referee. The verdict badges below describe the e
 
 ## Status and results
 
+The [combined upper bound](proofs/combined.md) addresses the overlap with Koch. Keeping the full November certificate gives an upper bound of 0.830302. Replacing its last exterior contribution gives 0.830300. Both depend on imported computations. Later work reports stronger conditional estimates. The [four reviewer replies](proofs/review-notes.md) include a reproducible separator count, exact source locations and a one-round example.
+
 **Partial result.** The [first note](proofs/rate.md) proposes the following estimate for $N\ge2$.
 $$
  \left|\frac{f(N)}N-\alpha\right|\le e^{300}\lceil\log_2 N\rceil^{-1/150}.
