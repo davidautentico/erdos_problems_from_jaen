@@ -47,6 +47,12 @@ $$
 $$
 It also bounds the peak by the blocking weight and by the local change of entropy density. This gives $o(\log F_k(n))$ outside a set of logarithmic density zero. The subpolynomial peak estimate for all intervals remains open.
 
+Let $T_{d,j}$ count sets with exactly $j$ progressions, all disjoint and of step $d$. The [conflict count, Sections 4–5](proofs/run-conflicts.md) gives, for every $j\ge2$ and all sufficiently large $n$,
+$$
+ \frac{G_d}{F_k(n)}\le C_k^j\left((\ln n)^2+\left(\frac{T_{d,j}}{F_k(n)}\right)^{1/j}\right).
+$$
+A polynomial peak would force many sets with disjoint progressions at the same step. The [companion proof](proofs/disjoint-steps.md) gives a longer range of orders on a hypothetical exceptional plateau. We still need an upper bound on the disjoint counts.
+
 The [induced example](proofs/step-obstruction.md) shows why even a tiny counting deficit is insufficient on its own. For triples and **any** prescribed $1\le d\le N/400$, there exist connected subsets $S\subseteq[N]$ with $\log_2 F(S)-r(S)=o(1)$ but $G_d(S)/F(S)=N^{1-o(1)}$. Section 7 explains why the examples contribute exponentially little to the count on the full interval.
 
 ### How large would two entropy drops have to be?
@@ -102,6 +108,10 @@ python3 problems/142/code/step_instance.py
 * The last verifies the inequalities for the $D=64$ core in $[2^{1060}]$. The deficit is less than $0.023$ bits while $G_1/F>2^{304}$. This is an integer check of the counting bounds without enumerating the core.
 
 The last row of `run_charge.py` should read `69 0.4430426 8.1445574`. The second number is the observed maximum ratio and the third is its upper bound from $B$.
+
+### Disjoint progressions at a prescribed step
+
+Run `python3 problems/142/code/run_conflicts.py` for the two counts of the same disjoint families, the inverse maps and the finite sampling checks. Run `python3 problems/142/code/disjoint_steps.py` to test the weighted decoding and edits on every sublist of the selected families at three small lengths.
 
 ### Blocking entropy and fixed steps
 
