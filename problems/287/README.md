@@ -249,3 +249,6 @@ between individually feasible repairs.
 ```sh
 python3 -B problems/287/code/sparse_repair.py
 ```
+
+[Revision 443ffe0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/443ffe0a80501f6af2ca00649e20460d43f05aa6/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.
