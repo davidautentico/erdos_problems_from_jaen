@@ -90,3 +90,6 @@ python3 -B problems/287/code/switches.py
 All six reconstructed sums are checked with exact rational arithmetic.
 The parameters for these finite tests differ from those in the
 asymptotic proofs. See the [research log](RESEARCH.md) for the results.
+
+[Revision 1464d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1464d0114fcc4165dc6e775ff979b7288b8d0ec2/problems/287)
+was submitted as a partial result on 22 December 2026. Review is pending.

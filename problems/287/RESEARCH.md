@@ -346,3 +346,11 @@ the next issue is whether the smaller prime rows can be assigned
 jointly without exhausting the available neighbours. The current
 construction gives no such assignment. The finite gap in #287
 and the other possible starting denominators remain unresolved.
+
+## 2026-12-22 · Switch submission
+
+[Revision 1464d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1464d0114fcc4165dc6e775ff979b7288b8d0ec2/problems/287)
+contains both proofs and the experiment. Public copies matched all
+three local files byte for byte. Erdős Problem a Day acknowledged
+receipt `subdqu` for David Rosa as a partial result. The submission
+disclosed AI development and review. Email review is pending.
