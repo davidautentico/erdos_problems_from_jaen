@@ -1,6 +1,8 @@
 # Erdős 302 · Sums of two unit fractions
 
-[Index](../../README.md) · [Original statement](https://www.erdosproblems.com/302) · [Research log](RESEARCH.md)
+[Problem index](../../README.md) · [Original statement](https://www.erdosproblems.com/302) · [Research log](RESEARCH.md) · [Proofs](proofs/) · [Code](code/)
+
+[Results](#what-the-results-tell-us) · [Reproduction](#reproduction) · [Submissions and review](#external-review-record--22-december-2026) · [Contribute](#contribute)
 
 ## Statement
 
@@ -9,6 +11,154 @@ $$
  1/a=1/b+1/c.
 $$
 In particular, is $f(N)=(1/2+o(1))N$? Cambie disproved this using the odd integers up to $N/4$ and all integers above $N/2$. The [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/302.lean) asks for the limiting value.
+
+**Open question.** The limiting density $\alpha=\lim_{N\to\infty}f(N)/N$ exists. What is its exact value? The latest work checks which omissions can be counted together when combining upper bounds.
+
+## What the results tell us
+
+### Why overlap matters
+
+Every forbidden triple must lose at least one member. A set of omitted integers meeting all triples is a *cover*, and the smallest cover has size $N-f(N)$. Two lower bounds on omissions can count the same integer. To add them we need to locate the omissions or bound the number counted twice.
+
+| Calculation | Conclusion | What it depends on |
+| --- | --- | --- |
+| [Overlap audit](proofs/overlap.md) | At least 57.562506493 omissions per million asymptotically outside two specified regions | Computer-assisted exterior enumeration, independent of the inherited rank tables |
+| [Terminal ranks](proofs/frontier.md) | $\alpha\le 0.827549195312679$ conditionally | Khanukov’s v0.4 draft, two Koch tables and the stated assumptions on where omissions occur |
+| [Separate reconstruction](proofs/overlap.md#6-what-the-reconstruction-recovers) | $\alpha\le 0.828333464205933$ conditionally | Specified ranks and v0.3 packing inputs, without the global coefficient from iteration 23 |
+| [Proposed combination](proofs/overlap.md#3-a-sufficient-condition-on-iterations-14-17-and-23) | **Target only** $\alpha\le 0.827495987423160$ | The allowable loss is 4.354616974 omissions per million. This has yet to be proved. |
+
+The audit excludes vertices in triples whose prime factors after dividing out the common gcd are all at most 160,000. It also excludes vertices with at least two prime factors in $(257,160000]$, counted with multiplicity. These exclusions account for the identified internal ranks from iteration 23. The remaining inherited omissions still need to be located.
+
+### Earlier numerical bounds
+
+The earlier [exterior construction](proofs/exterior.md) used a cutoff of 5,003 for primitive prime factors. It forced at least 58.721198407 omissions per million asymptotically outside the regions defined with that smaller cutoff and the same two-prime exclusion. Its twelve groups are new replacements. Koch's twelve individual contributions remain unavailable. With that earlier construction, reaching 0.827495987423160 would allow a loss of at most 0.000005513308888 when the new vertices are excluded. This remains open.
+
+The [height-by-height merger](proofs/frontier.md) gives a conditional upper bound of 0.827549195312679 using the v0.4 draft and two tables from Koch. It separates the gain beyond height 285,000. Applying that gain to Koch's exploratory 0.827498141106223 requires support data missing from Supplement U. The proof states a sufficient condition for that further step.
+
+The [combined upper bound](proofs/combined.md) addresses the overlap with Koch. Keeping the full November certificate gives an upper bound of 0.830302. Replacing its last exterior contribution gives 0.830300. Both depend on imported computations. Later work reports stronger conditional estimates. The [four reviewer replies](proofs/review-notes.md) include a reproducible separator count, exact source locations and a one-round example.
+
+**Correction to the numerical context.** The earlier comparisons missed [Koch's upper bound](https://doi.org/10.5281/zenodo.24447987) of 0.830311602828140 and stronger lower bounds including [Sokolenko](https://doi.org/10.5281/zenodo.25160008) and [Koch v2.0](https://doi.org/10.5281/zenodo.25133152), which reports a limiting density above 0.625481675466. Thus our prime-path, lower and middle notes do not set numerical records. Koch v2.0 also describes a qualitative two-hit removal and bounded-block argument around Theorem 5. No priority claim is made for that strategy. Further refinements with additional assumptions appear in the [Bitmatico reviews](https://erdosproblemaday.com/submission/qa6exv) and [follow-up](https://erdosproblemaday.com/submission/ggaaqh). The external computations have not all been independently replayed here.
+
+### Convergence and local estimates
+
+The [rate note](proofs/rate.md) proposes the following estimate for $N\ge2$.
+$$
+ \left|\frac{f(N)}N-\alpha\right|\le e^{300}\lceil\log_2 N\rceil^{-1/150}.
+$$
+Existence of $\alpha$ was known. The note gives a rational series with prescribed error. Even the first term requires an infeasible enumeration. The estimate leaves the known numerical interval for the optimal density unchanged.
+
+The [appendix on uniform truncation](proofs/odd.md#appendix-a-uniform-tail-cover) supplies the qualitative estimate used in the local stability argument. Its separate internal AI review leaves the stronger quantitative rate above unverified.
+
+## Reproduction
+
+Run the following from the repository root. Start with the small finite check using Python 3.9 or later and the standard library.
+
+```sh
+python3 problems/302/code/check.py
+python3 problems/302/code/greedy.py
+```
+
+The first program bounds logarithms with rational arithmetic and compares two counts for $1\le N\le48$. The final line of `check.py` should be `48 41`. The second tests greedy packings and reports the cutoff, traversal direction and finite bound. The asymptotic proof is analytic.
+
+### Replay the overlap arithmetic
+
+```sh
+python3 problems/302/code/exterior.py --tables
+python3 problems/302/code/overlap.py
+python3 problems/302/code/rebuild.py --table
+```
+
+The last two scripts report integer units of $10^{-15}$. Look for `57562506493` as the retained floor, `4354616974` as the spare units and `828333464205933` as the reconstructed ceiling. These checks use saved data. See [the full replay instructions](proofs/overlap.md#5-replaying-the-reconstruction) for the external inputs and C++ programs.
+
+### Connected components
+
+The [second note](proofs/components.md) gives a nonnegative series for the density deficit, a lower bound on truncation error and a proof that bounded components have vanishing asymptotic mass as the cutoff grows. The optimal value remains open.
+
+```sh
+python3 problems/302/code/components.py
+python3 problems/302/code/weights.py
+```
+
+The first program computes component sizes and verifies a triple packing. The second enumerates patterns and computes rational weights. Columns show the cutoff, maximum size, included mass and incremental density loss.
+
+### Local insertion decisions
+
+The [third note](proofs/local.md) gives a recursive criterion for a triple to reduce the optimum, a rational series obtained from local Boolean tests, and an error bound for limiting the depth. Even the first primitive type produces arbitrarily long chains with alternating decisions. The lower bound on unavoidable errors applies to normalized neighborhoods without absolute integer labels. The series has prohibitive cost and the numerical optimum remains open.
+
+```sh
+python3 problems/302/code/local.py
+```
+
+This checks all insertions through N = 48 against an exact cover search, verifies the path examples and evaluates small coefficients.
+
+### Boundary compression
+
+The [fourth note](proofs/boundary.md) reduces a loose path to one or two edges with an exact offset. It also bounds the size of a separator in the graph joining all pairs from reciprocal triples. This gives a polynomial-space exact algorithm for each finite instance with running time
+$$
+ 2^{O(N/(\log N)^{1/320})}.
+$$
+The limiting density remains open. The asymptotic guarantee does not imply a practical speedup at small sizes.
+
+```sh
+python3 problems/302/code/boundary.py
+python3 problems/302/code/check_boundary.py
+```
+
+The first script checks exponents, pinned paths and exact optima. The second compares the depth-two rule against exact elimination for every insertion at primitive levels 2 and 3 through N = 48.
+
+### Joint boundary optimization on prime progressions
+
+The [fifth note](proofs/prime-paths.md) gives an additional omission density greater than 1/100000 outside the regions charged by [Khanukov's v0.3.0 certificate](https://github.com/khanukov/erdos302/tree/4abf9b466b3e0d920ce918a8a7d7579ed4cf34ae/upper-0830783022367). Using that computer-assisted result as an input gives
+$$
+ \limsup f(N)/N < 0.830773022367.
+$$
+This is a partial result. The new computation checks the increment. It does not replay the earlier certificate. Run from the repository root with Python 3.9+ and GCC or Clang with signed 128-bit integer support.
+
+```sh
+python3 problems/302/code/joint.py
+c++ -std=c++17 -O3 problems/302/code/paths.cpp -o /tmp/erdos302paths
+python3 problems/302/code/paths.py /tmp/erdos302paths
+```
+
+The first command tests joint boundary elimination in small full instances. The last two check the extra omission density on a separate family of paths.
+
+### Lower construction and interacting path families
+
+The [sixth note](proofs/lower.md) proposes, for all sufficiently large N,
+$$
+ f(N)\ge (5/8+e^{-614})N.
+$$
+This strengthens the specific explicit increment in [Khanukov's overlay](https://github.com/khanukov/erdos302/tree/main/lower-lean/explicit-overlay). The gain is tiny and does not close the gap to the upper bound. The proof uses the prior truncation theorem and controls all new triples after adjoining selected even integers. Separately, an eight-state computation handles two interacting path layers.
+
+```sh
+python3 problems/302/code/lower.py
+```
+
+This checks rational inequalities, overlap and path examples, and the structure of conflicts at small roughness cutoffs. The proof of the asymptotic lower bound is analytical.
+
+### Grouping by the middle denominator
+
+The [seventh note](proofs/middle.md) proposes the improved eventual bound
+$$
+ f(N)\ge (5/8+e^{-62})N.
+$$
+It treats the divisor events for a given middle jointly and uses one prime-factor condition across scales. The full limiting value is still open. Even if every eligible addition worked, the template would have density at most 51/80.
+
+```sh
+python3 problems/302/code/middle.py
+```
+
+The program checks numerical margins with rational arithmetic and compares two exact enumerations of conflicts. It reports the number of additions, triples, distinct middle entries, middles spanning multiple scales, pairs within and across scales, and retained size.
+
+### Odd additions and local stability
+
+The [eighth note](proofs/odd.md) studies the restricted maximum among subsets of the odds and upper half. Forbidding all odd entries in any fixed subinterval of (1/4,1/2) of relative length λ costs at least exp(−37) λ^(5/4) N for all sufficiently large N. Near-optima must also omit a positive proportion of even entries in every fixed upper subinterval. This does not establish a new numerical density record.
+
+```sh
+python3 problems/302/code/odd.py
+```
+
+The finite experiment uses just the interval (N/4,N/3] for additions. It prints candidate counts, conflicting candidates, triples, size without upper deletions, upper deletions and final size.
 
 ## External review record · 22 December 2026
 
@@ -29,121 +179,15 @@ These are Erdős Problem a Day’s AI review verdicts on the submitted versions.
 
 The [four clarifications](proofs/review-notes.md) left the earlier verdicts unchanged. The terminal-rank review does not certify the exploratory 0.827495987423160. The separate exterior submission `f5deyb` has no public verdict recorded here.
 
-**Correction to the numerical context.** The earlier comparisons missed [Koch's upper bound](https://doi.org/10.5281/zenodo.24447987) of 0.830311602828140 and stronger lower bounds including [Sokolenko](https://doi.org/10.5281/zenodo.25160008) and [Koch v2.0](https://doi.org/10.5281/zenodo.25133152), which reports a limiting density above 0.625481675466. Thus our prime-path, lower and middle notes do not set numerical records. Koch v2.0 also describes a qualitative two-hit removal and bounded-block argument around Theorem 5. No priority claim is made for that strategy. Further refinements with additional assumptions appear in the [Bitmatico reviews](https://erdosproblemaday.com/submission/qa6exv) and [follow-up](https://erdosproblemaday.com/submission/ggaaqh). The external computations have not all been independently replayed here.
+The log also records two partial submissions awaiting external review on 22 December 2026.
 
-## Status and results
+| Submission | Revision | Receipt |
+| --- | --- | --- |
+| Uniform tail cover and attribution correction | [d3018a0](https://github.com/davidautentico/erdos_problems_from_jaen/blob/d3018a07bcf55c9af7d9bec412f8f908852bbeae/problems/302/proofs/odd.md#appendix-a-uniform-tail-cover) | `787j6q` |
+| Overlap audit and reconstruction | [7abf489](https://github.com/davidautentico/erdos_problems_from_jaen/blob/7abf489c70f4200f5064171d62fab7f56cc0d634/problems/302/proofs/overlap.md) | `94k8h2` |
 
-The [overlap audit](proofs/overlap.md) protects at least 57.562506493 omissions per million from every internal triple with primitive prime factors at most 160,000 and from the two-medium-prime region. This covers the explicitly identified internal ranks from iteration 23. The remaining inherited payments still need a location or loss bound. A separate [reconstruction](proofs/overlap.md#6-what-the-reconstruction-recovers) gives 0.828333464205933 under the stated rank and v0.3 packing assumptions, without the iteration 23 scalar. The target 0.827495987423160 is open.
+## Contribute
 
-The [exterior construction](proofs/exterior.md) forces at least 0.000058721198407 omissions per ambient vertex asymptotically outside the two specified regions. Its twelve groups are new replacements. Koch's twelve individual contributions remain unavailable. For the target 0.827495987423160 the inherited accounting must lose at most 0.000005513308888 when the new vertices are excluded. This remains open. Run `python3 problems/302/code/exterior.py --tables` to check the arithmetic from saved bins.
+Trace the omissions carried from iterations 14 and 17 through iteration 19. For each contribution still in use, record the supporting triples and test whether the vertices fall in either region excluded by the audit. Bound the total unmatched contribution without counting superseded entries. The [research log](RESEARCH.md#22-december-2026--locating-the-inherited-payments) lists the archives already checked.
 
-The [height-by-height merger](proofs/frontier.md) gives a conditional upper bound of 0.827549195312679 using the v0.4 draft and two tables from Koch. It separates the gain beyond height 285,000. Applying that gain to Koch's exploratory 0.827498141106223 requires support data missing from Supplement U. The proof states a sufficient condition for that further step.
-
-The [combined upper bound](proofs/combined.md) addresses the overlap with Koch. Keeping the full November certificate gives an upper bound of 0.830302. Replacing its last exterior contribution gives 0.830300. Both depend on imported computations. Later work reports stronger conditional estimates. The [four reviewer replies](proofs/review-notes.md) include a reproducible separator count, exact source locations and a one-round example.
-
-**Partial result.** The [first note](proofs/rate.md) proposes the following estimate for $N\ge2$.
-$$
- \left|\frac{f(N)}N-\alpha\right|\le e^{300}\lceil\log_2 N\rceil^{-1/150}.
-$$
-Existence of $\alpha$ was known. The note gives a rational series with prescribed error. Even the first term requires an infeasible enumeration. The estimate leaves the known numerical interval for the optimal density unchanged.
-
-## Reproduction
-
-Run from the root with Python 3.9 or later and no external dependencies.
-
-```sh
-python3 problems/302/code/check.py
-python3 problems/302/code/greedy.py
-```
-
-The first program bounds logarithms with rational arithmetic and compares two counts for $1\le N\le48$. The second tests greedy packings and reports the cutoff, traversal direction and finite bound. The asymptotic proof is analytic.
-
-## Connected components
-
-The [second note](proofs/components.md) gives a nonnegative series for the density deficit, a lower bound on truncation error and a proof that bounded components have vanishing asymptotic mass as the cutoff grows. The optimal value remains open.
-
-```sh
-python3 problems/302/code/components.py
-python3 problems/302/code/weights.py
-```
-
-The first program computes component sizes and verifies a triple packing. The second enumerates patterns and computes rational weights. Columns show the cutoff, maximum size, included mass and incremental density loss.
-
-## Local insertion decisions
-
-The [third note](proofs/local.md) gives a recursive criterion for a triple to reduce the optimum, a rational series obtained from local Boolean tests, and an error bound for limiting the depth. Even the first primitive type produces arbitrarily long chains with alternating decisions. The lower bound on unavoidable errors applies to normalized neighborhoods without absolute integer labels. The series has prohibitive cost and the numerical optimum remains open.
-
-```sh
-python3 problems/302/code/local.py
-```
-
-This checks all insertions through N = 48 against an exact cover search, verifies the path examples and evaluates small coefficients.
-
-## Boundary compression
-
-The [fourth note](proofs/boundary.md) reduces a loose path to one or two edges with an exact offset. It also bounds the size of a separator in the graph joining all pairs from reciprocal triples. This gives a polynomial-space exact algorithm for each finite instance with running time
-$$
- 2^{O(N/(\log N)^{1/320})}.
-$$
-The limiting density remains open. The asymptotic guarantee does not imply a practical speedup at small sizes.
-
-```sh
-python3 problems/302/code/boundary.py
-python3 problems/302/code/check_boundary.py
-```
-
-The first script checks exponents, pinned paths and exact optima. The second compares the depth-two rule against exact elimination for every insertion at primitive levels 2 and 3 through N = 48.
-
-## Joint boundary optimization on prime progressions
-
-The [fifth note](proofs/prime-paths.md) gives an additional omission density greater than 1/100000 outside the regions charged by [Khanukov's v0.3.0 certificate](https://github.com/khanukov/erdos302/tree/4abf9b466b3e0d920ce918a8a7d7579ed4cf34ae/upper-0830783022367). Using that computer-assisted result as an input gives
-$$
- \limsup f(N)/N < 0.830773022367.
-$$
-This is a partial result. The new computation checks the increment. It does not replay the earlier certificate. Run from the repository root with Python 3.9+ and GCC or Clang with signed 128-bit integer support.
-
-```sh
-python3 problems/302/code/joint.py
-c++ -std=c++17 -O3 problems/302/code/paths.cpp -o /tmp/erdos302paths
-python3 problems/302/code/paths.py /tmp/erdos302paths
-```
-
-The first command tests joint boundary elimination in small full instances. The last two check the extra omission density on a separate family of paths.
-
-## Lower construction and interacting path families
-
-The [sixth note](proofs/lower.md) proposes, for all sufficiently large N,
-$$
- f(N)\ge (5/8+e^{-614})N.
-$$
-This strengthens the specific explicit increment in [Khanukov's overlay](https://github.com/khanukov/erdos302/tree/main/lower-lean/explicit-overlay). The gain is tiny and does not close the gap to the upper bound. The proof uses the prior truncation theorem and controls all new triples after adjoining selected even integers. Separately, an eight-state computation handles two interacting path layers.
-
-```sh
-python3 problems/302/code/lower.py
-```
-
-This checks rational inequalities, overlap and path examples, and the structure of conflicts at small roughness cutoffs. The proof of the asymptotic lower bound is analytical.
-
-## Grouping by the middle denominator
-
-The [seventh note](proofs/middle.md) proposes the improved eventual bound
-$$
- f(N)\ge (5/8+e^{-62})N.
-$$
-It treats the divisor events for a given middle jointly and uses one prime-factor condition across scales. The full limiting value is still open. Even if every eligible addition worked, the template would have density at most 51/80.
-
-```sh
-python3 problems/302/code/middle.py
-```
-
-The program checks numerical margins with rational arithmetic and compares two exact enumerations of conflicts. It reports the number of additions, triples, distinct middle entries, middles spanning multiple scales, pairs within and across scales, and retained size.
-
-## Odd additions and local stability
-
-The [eighth note](proofs/odd.md) studies the restricted maximum among subsets of the odds and upper half. Forbidding all odd entries in any fixed subinterval of (1/4,1/2) of relative length λ costs at least exp(−37) λ^(5/4) N for all sufficiently large N. Near-optima must also omit a positive proportion of even entries in every fixed upper subinterval. This does not establish a new numerical density record.
-
-```sh
-python3 problems/302/code/odd.py
-```
-
-The finite experiment uses just the interval (N/4,N/3] for additions. It prints candidate counts, conflicting candidates, triples, size without upper deletions, upper deletions and final size.
+An independent check of the [uniform tail argument](proofs/odd.md#appendix-a-uniform-tail-cover) would also help. Its review is separate from the earlier verdict on local gains.

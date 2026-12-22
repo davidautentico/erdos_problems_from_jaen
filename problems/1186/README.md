@@ -1,10 +1,12 @@
 # Erdős 1186 · Monochromatic arithmetic progressions
 
-[Index](../../README.md) · [Original statement](https://www.erdosproblems.com/1186) · [Research log](RESEARCH.md)
+[Problem index](../../README.md) · [Original statement](https://www.erdosproblems.com/1186) · [Research log](RESEARCH.md) · [Proofs](proofs/) · [Code](code/)
+
+[Results](#what-the-results-tell-us) · [Reproduction](#reproduction) · [Submissions and review](#submissions-and-review) · [Contribute](#contribute)
 
 ## Statement
 
-For a fixed integer $k\ge 2$, minimize the number $A(n;k)$ of monochromatic
+For a fixed integer $k\ge 2$, let $A(n;k)$ be the minimum number of monochromatic
 $k$-term arithmetic progressions over all two-colorings of $\{1,\ldots,n\}$.
 Count each pair of integers $a,d\ge1$ with $a+(k-1)d\le n$ once if all
 its terms have the same color. Give reasonable bounds or an asymptotic
@@ -12,11 +14,19 @@ formula for $\delta_k=\liminf_{n\to\infty} A(n;k)/n^2$ as $k\to\infty$.
 This uses the [catalog's formal interpretation](https://erdosproblemaday.com/problem/1186)
 of the guaranteed coefficient, without assuming convergence.
 
-## Color-sensitive bound for length four
+**Open.** The notes give bounds for growing $k$ and a computer-assisted lower bound at $k=4$. The order of magnitude of $\delta_k$ as $k$ grows remains unknown.
 
-[Proof and method obstruction](proofs/chains.md) · [Chain verifier](code/dyadic.py) · [Matrix verifier](code/spectrum.py)
+## What the results tell us
 
-The third note proves $\delta_4>1/300$ by counting overlapping color
+| Question | Result | Evidence |
+| --- | --- | --- |
+| What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
+| How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
+| What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
+
+### Color-sensitive bound for length four
+
+The [chain argument](proofs/chains.md) proves $\delta_4>1/300$ by counting overlapping color
 patterns at steps $d,2d,4d$ and controlling their pair correlations.
 It also exhibits three-wise independent colorings that avoid monochromatic
 five-term progressions at every power-of-two step. Consequently, quadratic
@@ -24,7 +34,7 @@ lower bounds on these chains alone cannot give a positive guarantee at
 length five. The note extends this obstruction to higher moments and
 many more steps. The general growth problem remains open.
 
-## Upper bound for growing lengths
+### Upper bound for growing lengths
 
 [Proof and comparison lower bound](proofs/bound.md) · [Exact arithmetic checks](code/check.py)
 
@@ -36,18 +46,18 @@ $$
 \delta_k\le \frac{k^{-ck}}{2(k-1)}.
 $$
 
-The same argument gives $W_2(k)>\lfloor k^{bk}\rfloor$ for every fixed
+For the two-color van der Waerden number, the same argument gives $W_2(k)>\lfloor k^{bk}\rfloor$ for every fixed
 $0<b<1/8$ and sufficiently large $k$. The proof builds on
 [OpenAI's cyclic construction](https://github.com/openai/math/blob/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf).
 The lower bound in §6 depends on finite forcing lengths. The order of
 magnitude remains unresolved. The draft passed a separate AI review
 after correction and awaits external assessment.
 
-## Lower bound and a limit of the method
+### Lower bound and a limit of the method
 
 [Window averaging proof](proofs/windows.md) · [Finite tests](code/windows.py)
 
-For $J=\lfloor(m-1)/(k-1)\rfloor\to\infty$, the new note proves
+For $J=\lfloor(m-1)/(k-1)\rfloor\to\infty$, the window argument gives
 
 $$
 \delta_k\ge (C e^{-\gamma}-o(1))\frac{A(m;k)}
@@ -69,7 +79,7 @@ python3 problems/1186/code/check.py
 python3 problems/1186/code/windows.py
 ```
 
-These two programs test finite examples. The first two proofs are independent of them.
+These two programs test finite examples. The upper bound and the window argument are independent of these examples.
 
 For the length-four proof run both verifiers below. They require NumPy
 (tested with Python 3.12 and NumPy 2.5.5). The third command runs optional
@@ -82,13 +92,21 @@ python3 problems/1186/code/spectrum.py
 python3 -B problems/1186/code/test_chains.py
 ```
 
-## Submission
+The [chain verifier](code/dyadic.py) must give a residual lower bound above $0.01715$. The [matrix verifier](code/spectrum.py) checks four reflection blocks. Together the estimates give $\delta_4>108761/32400000>1/300$.
+
+## Submissions and review
+
+The [length-four proof](proofs/chains.md) has undergone internal AI review. External assessment and priority remain open. The two receipts below concern the earlier notes.
 
 [Revision 9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186)
-was submitted as a partial result on 22 December 2026. The site confirmed
+on the upper bound was submitted as a partial result on 22 December 2026. The site confirmed
 receipt under [yjakrp](https://erdosproblemaday.com/submission/yjakrp).
 That link becomes available if the site publishes its review.
 
 The lower-bound follow-up at [revision e4b061d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e4b061dd4db249792997479fb55db9302db7507e/problems/1186)
 was queued on 22 December 2026 as [aee7cs](https://erdosproblemaday.com/submission/aee7cs).
 The receipt confirms delivery. The review link will work if the site publishes a verdict.
+
+## Contribute
+
+At length five, test whether the local color distributions can agree on overlapping chains with step ratios 3 and 5. Include fourth moments on the intersections. A positive numerical result would still need an exact certificate and a proof that it applies to intervals. See the [experiment plan](RESEARCH.md#current-obstruction-and-next-experiment).

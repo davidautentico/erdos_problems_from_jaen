@@ -1,10 +1,26 @@
 # Erdős 142 · Sets without arithmetic progressions
 
-[Index](../../README.md) · [Statement](https://www.erdosproblems.com/142) · [Research log](RESEARCH.md)
+[Problem index](../../README.md) · [Original statement](https://www.erdosproblems.com/142) · [Research log](RESEARCH.md) · [Proofs](proofs/) · [Code](code/)
+
+[Results](#what-the-results-tell-us) · [Reproduction](#reproduction) · [Submissions and review](#submissions-and-review) · [Contribute](#contribute)
+
+## Statement
 
 For each fixed integer $k\ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\ldots,N\}$ containing no nonconstant arithmetic progression of length $k$. Find an asymptotic formula $f_k$ such that $r_k(N)/f_k(N)\to1$ as $N\to\infty$.
 
-**Open.** For composite $k\ge100$, let $p$ be the preceding prime and $s=\lfloor\sqrt k\rfloor$. Our [exact diagonal result](proofs/exact-diagonal.md) gives $W(k)=(k-1)p+3$ if $k\ge (6s+6)(k-p)$. This concerns a threshold with $k$ varying. The [review of the exact theorem](https://erdosproblemaday.com/submission/28b2n2) identifies the first case beyond the two previously known gaps as **$k=352$**, with $p=349$ and $W(352)=122502$. The formula also gives $W(1002)=998000$.
+**Open.** Two related questions guide the work here. One asks how many progression-free sets there are for a fixed length $k$. The other lets $k$ vary and asks when $k-1$ points can no longer hit every progression.
+
+## What the results tell us
+
+| Question | Result | Further reading |
+| --- | --- | --- |
+| Does counting recover the maximum size? | For fixed $k$, the base-two logarithm of the count is asymptotic to the maximum size outside an exceptional set of logarithmic density zero. | [Direct proof and prior work](proofs/counting-addendum.md) |
+| Could one step account for too many sets with a single progression? | A sharp entropy bound holds on intervals. Connected subsets show why a small entropy deficit alone is insufficient. | [Run argument](proofs/run-charge.md) · [Induced examples](proofs/step-obstruction.md) |
+| When do $k-1$ points cease to suffice? | The first such interval has 122,502 points for $k=352$. | [Exact threshold](proofs/exact-diagonal.md) |
+
+### Exact thresholds for varying lengths
+
+Write $W(k)=\min\{N:r_k(N)\le N-k\}$. For composite $k\ge100$, let $p$ be the preceding prime and $s=\lfloor\sqrt k\rfloor$. Our [exact diagonal result](proofs/exact-diagonal.md) gives $W(k)=(k-1)p+3$ if $k\ge (6s+6)(k-p)$. The [review of the exact theorem](https://erdosproblemaday.com/submission/28b2n2) identifies the first case beyond the two previously known gaps as **$k=352$**, with $p=349$ and $W(352)=122502$. The formula also gives $W(1002)=998000$.
 
 | Gap $g=k-p$ | First $k$ meeting the exact theorem's hypotheses | $W(k)$ | Prior work |
 | --- | ---: | ---: | --- |
@@ -14,9 +30,32 @@ For each fixed integer $k\ge 3$, let $r_k(N)$ be the largest size of a subset of
 
 The [diagonal bound](proofs/diagonal.md) concerns the first $N$ for which $r_k(N)\le N-k$. For composite $k\ge9$, let $p$ be the preceding prime and $s=\lfloor\sqrt k\rfloor$. If $(3s+1)(k-p)\le k$, then $N=(k-1)p+3s(k-p)$ suffices.
 
-Run `python3 problems/142/code/check.py` from the repository root with Python 3.9 or later to compute three small thresholds and check the arithmetic of the bounds.
+### Counting for fixed lengths
 
-## Fixed-length progressions
+Let $F_k(n)$ count all progression-free subsets of $\{1,\ldots,n\}$, including the empty set. Write $H(n)=\log_2 F_k(n)$. Extending $H(n)\sim r_k(n)$ to **every** sufficiently large interval is an intermediate goal. An explicit asymptotic formula would still require an estimate for one of these quantities.
+
+The [direct proof](proofs/counting-addendum.md) uses the decision tree to replace the external container theorem in the earlier argument. The [counting note](proofs/counting.md) relates $r_k(n)$ to the logarithm of the number of progression-free sets for each fixed $k\ge3$ outside an exceptional set of logarithmic density zero. The [research log](RESEARCH.md) explains the remaining obstacles.
+
+The [single-progression note](proofs/one-progression.md) gives a sufficient condition for removing the exceptional scales in the counting comparison. Let $F$ count subsets with no progression and $G$ those with exactly one. If $G=o(F\log F)$, then $r_k(n)\sim\log_2 F$. The note also gives an unconditional estimate for $\log_2 F$ using inclusion-exclusion on subsets in which each point lies in few progressions. The smallness condition and an explicit growth rate remain open.
+
+### How many sets have a single progression of a given step?
+
+Write $G_d(n)$ for the number of sets with exactly one progression, of step $d$. For a uniform free set $X$, put $B=\log_2 F_k(n)-2\mathbb E|X|$. The [run argument](proofs/run-charge.md) gives the sharp uniform bound
+$$
+ \max_d G_d(n)/F_k(n)\le
+ \frac{B}{(2^k-1)\log_2(2^k-1)-2k(2^{k-1}-1)}.
+$$
+It also bounds the peak by the blocking weight and by the local change of entropy density. This gives $o(\log F_k(n))$ outside a set of logarithmic density zero. The subpolynomial peak estimate for all intervals remains open.
+
+The [induced example](proofs/step-obstruction.md) shows why even a tiny counting deficit is insufficient on its own. For triples and **any** prescribed $1\le d\le N/400$, there exist connected subsets $S\subseteq[N]$ with $\log_2 F(S)-r(S)=o(1)$ but $G_d(S)/F(S)=N^{1-o(1)}$. Section 7 explains why the examples contribute exponentially little to the count on the full interval.
+
+### How large would two entropy drops have to be?
+
+The [blocking and entropy argument](proofs/blocking-entropy.md) compares entropy densities at $n$ and at shorter lengths down to $n/\ln n$. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
+
+The [fixed-step consequence](proofs/single-steps.md) tests the concentration without conditional weights. If the counting exponent fails by a fixed fraction while the density stays flat down to the shorter scale above, then for some step $d$, the number of sets containing exactly one progression, of step $d$, divided by $F_k(n)$ is at least $n^{\beta-o(1)}$.
+
+### Unions and intersections
 
 The [union criterion](proofs/union.md) relates the counting question to the probability that two independent uniform progression-free sets have a progression-free union. It also bounds the number of maximum sets. The criterion works at each scale. Establishing its probability estimate for every sufficiently large interval remains open.
 
@@ -27,20 +66,26 @@ The following notes investigate the contribution of large components.
 * [Actual union components](proofs/union-components.md) give an exact weighted sum. Section 4 proves that a natural estimate using only cover sizes loses too much on every sufficiently large interval.
 * [Simultaneous switches](proofs/switches.md) give an equivalent test on one sample and a consequence for the numbers of sets with exactly $j$ progressions. A proof that the test succeeds at all lengths is still missing.
 
-Run `python3 problems/142/code/union_check.py` from the repository root. The program checks interpolation and equality on all 7,580 families of inclusion-minimal nonempty forbidden sets on five labelled points. It tests the interval formulas against the saved size counts, including direct pair enumeration through n=11 and a subset transform through n=16. The last two columns give the probabilities of no triple and of at most one disjoint triple in the union. A dash means the latter probability was not computed.
+### Lower bounds for the overlap probability
 
-The [direct proof](proofs/counting-addendum.md) uses the decision tree to replace the external container theorem in the earlier argument. The [counting note](proofs/counting.md) relates $r_k(n)$ to the logarithm of the number of progression-free sets for each fixed $k\ge3$ outside an exceptional set of logarithmic density zero. The [research log](RESEARCH.md) explains the remaining obstacles.
+Write $H(n)=\log_2 F_k(n)$ and let $D$ be the intersection size of two independent uniform progression-free sets. The [fixed logarithmic comparison](proofs/grid-threshold.md) shows that $\Pr(D\ge H(n)/4)\ge2^{-o(H(n))}$ and $H(n)\sim r_k(n)$ along a sequence if either of the following holds for some fixed $\eta>0$.
 
-### How large can a single step be?
+* At some $m\le n/((1+\eta)\ln n)$, the shorter entropy density $H(m)/m$ is at most $(1+o(1))H(n)/n$.
+* At some $N$ with $N/((1+\eta)\ln N)\ge n$, the longer entropy density $H(N)/N$ is at least $(1-o(1))H(n)/n$.
 
-Write $G_d(n)$ for the number of sets with exactly one progression, of step $d$. For a uniform free set $X$, put $B=\log_2 F_k(n)-2\mathbb E|X|$. The [run argument](proofs/run-charge.md) gives the sharp uniform bound
-$$
- \max_d G_d(n)/F_k(n)\le
- \frac{B}{(2^k-1)\log_2(2^k-1)-2k(2^{k-1}-1)}.
-$$
-It also bounds the peak by the blocking weight and by the local change of entropy density. This gives $o(\log F_k(n))$ outside a set of logarithmic density zero. The subpolynomial peak estimate for all intervals remains open.
+The [quantitative estimates](proofs/lower-overlap.md) give a quadratic cost in the local density change with a separate error for the decision tree. At **every** length they give a subexponential probability cost for $D\ge x_nH(n)$ whenever $x_n\to0$. The fixed threshold $1/4$ at every length is still open. Section 7 explains why long grids can miss even a matching of forbidden progressions.
 
-The [induced example](proofs/step-obstruction.md) shows why even a tiny counting deficit is insufficient on its own. For triples and **any** prescribed $1\le d\le N/400$, there exist connected subsets $S\subseteq[N]$ with $\log_2 F(S)-r(S)=o(1)$ but $G_d(S)/F(S)=N^{1-o(1)}$. Section 7 explains why the examples contribute exponentially little to the count on the full interval.
+## Reproduction
+
+Start each command block at the repository root unless it continues in the same directory. Use Python 3.9 or later and keep assertions enabled. Some longer enumerations require a C++17 compiler with 128-bit integer support.
+
+```sh
+python3 problems/142/code/check.py
+```
+
+The first three lines give $W(4)=12$, $W(6)=28$ and $W(8)=52$. The remaining lines compare bounds. Larger thresholds rely on the mathematical argument.
+
+### Prescribed steps and induced examples
 
 Run these checks with Python 3.9 or later from the repository root.
 
@@ -56,25 +101,18 @@ python3 problems/142/code/step_instance.py
 * The third checks the replacement of the final digit for four prescribed steps, including the least common multiple through 41.
 * The last verifies the inequalities for the $D=64$ core in $[2^{1060}]$. The deficit is less than $0.023$ bits while $G_1/F>2^{304}$. This is an integer check of the counting bounds without enumerating the core.
 
-### How large would two entropy drops have to be?
+The last row of `run_charge.py` should read `69 0.4430426 8.1445574`. The second number is the observed maximum ratio and the third is its upper bound from $B$.
 
-The [blocking and entropy argument](proofs/blocking-entropy.md) reaches the endpoint $n/\ln n$ in the comparison below. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
+### Blocking entropy and fixed steps
 
 Run `python3 problems/142/code/blocking_entropy.py` to test (2)–(3) for $k=3,4$ through length 13. The program tests two reveal orders, every binary partition through length 9 and the two orientations of the strip partitions through 13. It exponentiates the entropy inequalities to compare integer products exactly. Only the displayed decimal summaries use floating point. Run `python3 problems/142/code/packing_check.py` to enumerate triples on the two interval packings through $l=100$.
-
-The [fixed-step consequence](proofs/single-steps.md) tests the concentration without conditional weights. If the counting exponent fails by a fixed fraction while the density stays flat down to the shorter scale above, then for some step $d$, the number of sets containing exactly one progression, of step $d$, divided by $F_k(n)$ is at least $n^{\beta-o(1)}$.
 
 * `python3 problems/142/code/single_steps.py` reconstructs each step total for triples from [the span data](code/triples.txt) through 73 and checks every step by direct enumeration through 16.
 * `python3 problems/142/code/witness_steps.py` uses the full uniform law for triples at seven lengths through 24. It splits a blocked site's weight equally among its witnessing progressions, including multiplicity when several have the same step. The output gives the fraction of weight with one witness, the entropy of the normalized step weights, the log of the number of available steps and the largest step mass. The logarithms are numerical.
 
-### Lower bounds for the overlap probability
+### Unions and overlap probabilities
 
-Write $H(n)=\log_2 F_k(n)$ and let $D$ be the intersection size of two independent uniform progression-free sets. The [fixed logarithmic comparison](proofs/grid-threshold.md) shows that $\Pr(D\ge H(n)/4)\ge2^{-o(H(n))}$ and $H(n)\sim r_k(n)$ along a sequence if either of the following holds for some fixed $\eta>0$.
-
-* At some $m\le n/((1+\eta)\ln n)$, the shorter entropy density $H(m)/m$ is at most $(1+o(1))H(n)/n$.
-* At some $N$ with $N/((1+\eta)\ln N)\ge n$, the longer entropy density $H(N)/N$ is at least $(1-o(1))H(n)/n$.
-
-The [quantitative estimates](proofs/lower-overlap.md) give a quadratic cost in the local density change with a separate error for the decision tree. At **every** length they give a subexponential probability cost for $D\ge x_nH(n)$ whenever $x_n\to0$. The fixed threshold $1/4$ at every length is still open. Section 7 explains why long grids can miss even a matching of forbidden progressions.
+Run `python3 problems/142/code/union_check.py` from the repository root. The program checks interpolation and equality on all 7,580 families of inclusion-minimal nonempty forbidden sets on five labelled points. It tests the interval formulas against the saved size counts, including direct pair enumeration through n=11 and a subset transform through n=16. The last two columns give the probabilities of no triple and of at most one disjoint triple in the union. A dash means the latter probability was not computed.
 
 Run the exact checks from the repository root with Python 3.9 or later.
 
@@ -98,10 +136,6 @@ python3 verify_counts.py < counts3.txt
 ```
 
 The arguments are k, first n and last n (inclusive, at most 127). Each line lists k, n and the counts for sizes zero through the maximum. The program visits every permitted subset, so runtime grows quickly. To regenerate the entire table, run `/tmp/count142 3 1 69 > /tmp/counts142.txt` and compare it with `counts3.txt` using `diff`. This can take hours. The Python script checks all coefficients by brute force through n=16, checks the coefficient of size k and tests reflection parity for triples. Its summary columns are k, n, maximum size, total count and the base-two logarithm of that count divided by the maximum size.
-
-## A test at every scale
-
-The [single-progression note](proofs/one-progression.md) gives a sufficient condition for removing the exceptional scales in the counting comparison. Let $F$ count subsets with no progression and $G$ those with exactly one. If $G=o(F\log F)$, then $r_k(n)\sim\log_2 F$. The note also gives an unconditional estimate for $\log_2 F$ using inclusion-exclusion on subsets in which each point lies in few progressions. The smallness condition and an explicit growth rate remain open.
 
 ### Decision tree and exact checks
 
@@ -134,9 +168,7 @@ To repeat the longer runs, use `sh sample_runs.sh > /tmp/linear142.txt` and `sh 
 
 Both [linear](code/samples.txt) and [logarithmic](code/log_samples.txt) tables begin with n, grid resolution, measurement sweeps per grid point, seed and mode. Mode 0 increases the weight from an empty start and mode 1 decreases it from a ternary start. The linear table then reports estimated log₂ F, G/F, mean size and G/(F log₂ F). The logarithmic table reports the two estimated endpoint sums in bits, including the tail allowance in the second, and estimated G/F.
 
-## Review history and diagonal checks
-
-On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2), the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) and the [union criterion](https://erdosproblemaday.com/submission/sf6wc7) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
+### Diagonal checks
 
 Run the following from the repository root with assertions enabled.
 
@@ -227,3 +259,21 @@ The arguments are the first and last n, inclusive, between 1 and 28. Each line s
 ### A connected obstruction
 
 The [connected induced example](proofs/connected-example.md) shows that the square-root dependence on the intersection loss is optimal in order even for connected induced progression hypergraphs of size comparable to the maximum free size in the ambient interval. One vertex has high degree. Run `python3 problems/142/code/connected.py` from the repository root to enumerate the induced progressions and compare the product formulas against exhaustive enumeration on examples of up to 19 sites.
+
+## Submissions and review
+
+On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2), the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) and the [union criterion](https://erdosproblemaday.com/submission/sf6wc7) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
+
+The log records five further partial submissions on 22 December 2026. A receipt confirms delivery. External review of the prescribed-step result is pending in the log.
+
+| Topic | Submitted revision | Receipt |
+| --- | --- | --- |
+| Overlap and fragmentation | [3e10b9f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/3e10b9f4386aac6fc1e4e250486692c329418b3c/problems/142) | `5r89ga` |
+| Connected example | [5fb6a39](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5fb6a394536834057ae43afecd77442a0b7fbe82/problems/142) | `k33pfn` |
+| Lower bounds for overlap | [d39d484](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d39d484ceab391fb36853123dddadfc8e5601099/problems/142) | `7gu5c5` |
+| Blocking entropy and fixed steps | [41fb3f6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/41fb3f6d18b722ab2d9adfc527888b2b9cdc4199/problems/142) | `qptbrh` |
+| Prescribed steps and induced examples | [eedb78f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/eedb78fcd609090ce1eac27500144c128fc4b7e8/problems/142) | `dq399k` |
+
+## Contribute
+
+The [next experiment](RESEARCH.md#2026-12-22--the-prescribed-step-peak-and-an-obstruction-to-entropy-arguments) concerns full intervals. Fix a step, condition on sites outside several parallel runs and count insertions that create exactly one progression. Track the probability of each exterior pattern. A pattern can permit many insertions yet be too rare to affect the full count.

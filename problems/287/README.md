@@ -1,254 +1,87 @@
 # Erdős 287 · Denominator gaps in Egyptian fractions
 
-[Index](../../README.md) · [Statement](https://www.erdosproblems.com/287) · [Tracker](https://erdosproblemaday.com/problem/287) · [Research log](RESEARCH.md)
+[Problem index](../../README.md) · [Original statement](https://www.erdosproblems.com/287) · [Research log](RESEARCH.md) · [Proofs](proofs/) · [Code](code/)
+
+[Results](#what-the-results-tell-us) · [Reproduction](#reproduction) · [Submissions and review](#submissions-and-review) · [Contribute](#contribute)
+
+## Statement
 
 For integers $k\ge 2$ and $1<n_1<\cdots<n_k$ satisfying
 $\sum_{i=1}^k 1/n_i=1$, must $\max_{1\le i<k}(n_{i+1}-n_i)\ge 3$?
 The example $(2,3,6)$ attains three.
 
-## Partial result
+**Open.** Write $M=n_k$. The [finite certificate](proofs/mandatory.md) covers every $M\le 2^{256}-1$, and the [asymptotic argument](proofs/packing.md) covers all sufficiently large $M$. The two ranges have yet to meet. The finite check here covers a smaller range than earlier work cited in the [research log](RESEARCH.md).
 
-[Disjoint obstructions for sparse gaps in Egyptian fractions](proofs/packing.md)
-uses the weighted estimates from [Peng, v1](https://hexagonmath.org/pdf/2612.00039v1).
-For sufficiently large $M$, it gives at least $CM/(\log M)^K$ disjoint
-adjacent pairs in $[M/e+1,M]$ with a distinct large prime assigned to
-each entry. Here $C>0$ is fixed and $K=26\cdot 2^{16000000}$.
+## What the results tell us
 
-If the reciprocal sum is one and ends at $M$, every such pair must be
-missing. More generally, if the first denominator is at most $M/e+1$
-and all gaps are at most two, the reduced denominator of the sum has
-at least that many distinct large prime factors. The paper gives a
-tradeoff covering intermediate cases. It leaves the finite range
-between known computations and the asymptotic argument unresolved.
+### Why missing pairs matter
+
+Every representation starts at or below $M/e+1$. Two consecutive integers missing between the first and last denominators force a gap of at least three. The [mandatory omission test](proofs/mandatory.md) finds such pairs by ruling out multiples of certain primes.
+
+For sufficiently large $M$, the [packing argument](proofs/packing.md) uses [Peng’s weighted estimates](https://hexagonmath.org/pdf/2612.00039v1) to force at least $CM/(\log M)^K$ disjoint missing pairs in $[M/e+1,M]$, where $C>0$ and $K=26\cdot2^{16000000}$. It also bounds the number of large prime factors left in the reduced denominator if all gaps are at most two.
+
+### Can individually feasible changes work together?
+
+The [sparse repair argument](proofs/sparse-repair.md) studies the narrower interval from $\lceil M/3\rceil$ to $M$. Group denominators divisible by a high power of the same prime into a **row**. To delete a site without creating a gap of three, both neighbors must stay. A lower prime-power level is **deficient** if too few candidate sites have both neighbors present.
+
+- Under the [modular repair hypotheses](proofs/sparse-repair.md#6-removing-the-size-condition-for-modular-families), a positive proportion of candidates at each deficient level must admit both neighbors together. With the stated bounds on local changes, repairs can then be made simultaneously, regardless of the number of deficient levels.
+- The [propagation theorem](proofs/sparse-repair.md#7-a-failure-propagates-through-many-high-rows) considers fixed row residues with no extra forced inclusions. If a target on the translated grid of sums is unreachable, at least $F^{2-\varepsilon}$ distinct high rows participate in the obstruction, where $F=(\log M)^a$, $0<\varepsilon<1$, $a$ is sufficiently large in terms of $\varepsilon$, and $M$ is sufficiently large. Such configurations have yet to be ruled out.
+
+### How the earlier results fit together
+
+| Approach | What it establishes | Remaining limitation |
+| --- | --- | --- |
+| [Small-prime completion](proofs/completion.md) and [square pairs](proofs/squares.md) | Compatible high powers allow small primes to be cleared under the stated tests. Adjacent high powers can obstruct completion. | Larger primes can survive in the reduced denominator. |
+| [Switches](proofs/switches.md) and [pruning](proofs/pruning.md) | For large composite $M$, sums with gaps at most two approach one from both sides within $\exp(-cM^{2/3})$. | Prescribed omissions can leave prime factors that prevent equality. |
+| [Mandatory omissions](proofs/mandatory.md) | For large $M$, multiples of primes above $2M/\log M$ must be absent. Compatible omissions permit approximation within $\exp(-M/(2\log^{12} M))$ on the prescribed interval. | The constructed grid misses one. [Section 1](proofs/mandatory.md#1-a-common-dilation-for-the-initial-levels) clarifies the candidate lists. |
+| [Prime rows](proofs/rows.md) and [dilations](proofs/dilations.md) | Row tests control the reduced denominator. Compatible choices yield a translated grid of sums near one. | Even one missing prime can prevent exact completion. |
+| [Simultaneous repairs](proofs/repairs.md) and [mixed parity](proofs/parity.md) | Allowing odd and even deletions resolves some conflicts. With only polylogarithmically many deficient levels, a further polylogarithmic set of sites suffices for the residual tests. | The number of deficient levels is uncontrolled. |
+
+The [repair theorem](proofs/repairs.md) allows up to $M^{1/5}$ lower levels to be corrected together under its compatibility and feasibility assumptions. The [mixed-parity argument](proofs/parity.md) shows that failure after passing the high tests requires a lower level where almost all eligible sites are blocked. For odd levels the obstruction must occur on both parities. The same note gives an asymptotically sharp [density threshold for incomplete modular reciprocal sums](proofs/parity.md#2-a-sharp-density-threshold-for-modular-reciprocal-sums).
 
 ## Reproduction
 
-From the repository root run
-
-```sh
-python3 problems/287/code/check.py
-```
-
-Python 3.10+ suffices. The [checks](code/check.py) use rational arithmetic
-for the probability margin, enumerate possible independent eight-sets
-up to rotation, verify a toy fourth moment and test a finite variant of
-the tradeoff on 518,732 sets. These checks do not verify the analytic
-estimates. See the [log](RESEARCH.md) for the precise scope.
-
-## Submission
-
-[Revision d99c9fd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d99c9fdd107eba2b83c7e0e07a92a4e8a4e4acf5/problems/287)
-was submitted as a partial result on 22 December 2026. Review is pending.
-
-## Completion of the small-prime tests
-
-The [completion theorem](proofs/completion.md) concerns the interval
-from $\lceil M/3\rceil$ to $M$. For sufficiently large $M$, after
-prescribing sites divisible by powers above $Y=M^{2/3}/100$ of
-primes at most $Y$, separate high-power tests and the endpoint and
-gap constraints suffice to clear **all** those primes from the
-reduced denominator. One can even arrange a sum strictly between
-$1$ and $1+2/M$. This result leaves the larger primes uncontrolled.
-
-The [square-pair note](proofs/squares.md) shows how adjacent high
-powers can prevent completion and bounds how many scales bounded
-multipliers of prime squares can cover. Both proofs are independent
-of Peng's estimates.
-
-```sh
-python3 problems/287/code/complete.py
-python3 problems/287/code/squares.py
-```
-
-See the [research log](RESEARCH.md) for the exact witnesses, review
-and remaining obstacle.
-
-[Revision 6a2c6c0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/6a2c6c008877bbf4d84810daf5349983e1d201c9/problems/287)
-was submitted separately as a partial result on 22 December 2026.
-Review is pending.
-
-## Multi-site switches and exponential approximation
-
-The [switch proof](proofs/switches.md) constructs, for every sufficiently
-large composite maximum $M$, sets starting at $\lceil M/3\rceil$ with
-successive gaps at most two and reciprocal sums strictly on either side
-of one, each within $\exp(-cM^{2/3})$ for an absolute $c>0$.
-Deleting $pj$ and $pk$ together when $j+k=p$ changes the sum by
-$1/(jk)$ while preserving cancellation at the prime $p$.
-
-The [extension](proofs/pruning.md) accommodates prescribed omissions
-with very large prime factors. It identifies an interval of primes
-that still divide every reduced denominator in that construction.
-The proof gives a limitation of this method. **Problem #287 remains open.**
-
-Run the [finite experiments](code/switches.py) from the repository root.
-
-```sh
-python3 -B problems/287/code/switches.py
-```
-
-All six reconstructed sums are checked with exact rational arithmetic.
-The parameters for these finite tests differ from those in the
-asymptotic proofs. See the [research log](RESEARCH.md) for the results.
-
-[Revision 1464d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1464d0114fcc4165dc6e775ff979b7288b8d0ec2/problems/287)
-was submitted as a partial result on 22 December 2026. Review is pending.
-
-## Mandatory omissions and simultaneous corrections
-
-The [new theorem and certificate explanation](proofs/mandatory.md)
-treat primes above $2M/\log M$. For sufficiently large $M$, no
-multiple of such a prime can appear if the reciprocal sum is one.
-Adjacent compulsory omissions in the required span prove the gap.
-
-For the interval from $\lceil M/3\rceil$ to $M$, if the prescribed
-large-prime omissions respect adjacency and endpoints, one can retain
-them and approach one on either side within
-$\exp(-M/(2\log^{12} M))$. The proof constructs a grid of attainable
-sums and determines which lower prime residues it can correct
-simultaneously. It also proves that the constructed grid misses one.
-
-The [exact checker](code/mandatory.py) and [216 certificate rows](code/mandatory.txt)
-verify #287 for every maximum through $2^{256}-1$. This independent
-check is below the previously reported finite range.
+Run these checks from the repository root with Python 3.10 or later.
 
 ```sh
 python3 -B problems/287/code/mandatory.py
-```
-
-See the [research log](RESEARCH.md) for verified scope and open cases.
-
-[Revision e236c99](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e236c9992753f496bf0f59224e5abdd227da878b/problems/287)
-was submitted as a partial result on 22 December 2026. The current
-[Section 1](proofs/mandatory.md#1-a-common-dilation-for-the-initial-levels)
-clarifies how the candidate lists cover both residue and width sites.
-
-## Prime rows and exact lifting
-
-The [row reduction](proofs/rows.md) tests whether the reduced
-denominator divides $D=\operatorname{lcm}(1,\ldots,\lfloor M/\log^a M\rfloor)$
-for fixed $a>1$. Short rows usually force omissions. Long rows
-usually let us prescribe every site adjacent to another row.
-An interval estimate for random reciprocal subset sums bounds the
-exceptional set. The test retains all prime powers above the cutoff.
-
-For first denominator $\lceil M/3\rceil$ and $a>12$, Section 4
-gives a sufficient condition for turning a passing assignment into
-sum one. If the test passes but exact completion is impossible,
-many exceptional rows must interfere with a single lower prime-power
-correction. The proof does not rule this out or settle #287.
-
-The [exact solver](code/rows.py) checks two minimal contradictions
-on selected rows and a finite example where the modular test passes
-but equality fails.
-
-```sh
-python3 -B problems/287/code/rows.py
-python3 -B problems/287/code/row_sweep.py
-```
-
-[Revision 9165635](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9165635e8c7fefa70f0f6bc66913c3f20f9ba4eb/problems/287)
-was submitted as a partial result on 22 December 2026. Review is pending.
-
-## Varying protecting primes and dilations
-
-The [new grid theorem](proofs/dilations.md) allows arbitrary compatible
-choices on all sites that do not divide the lcm $D$ through
-$V=M/\log^a M$, for any fixed $a>1$. With first denominator
-$\lceil M/3\rceil$, the attainable sums near one contain a translated
-grid of step $1/D_*$ with $D_*\mid D$ and $\log D_*\sim V$.
-The theorem bounds the loss in log modulus and shows that failure
-to reach one after passing the high tests requires a positive
-fraction of the possible neighbours at one lower level to be blocked.
-Even one missing prime can matter. **The full question is unresolved.**
-
-Run the [local experiments](code/dilations.py) with Python 3.10+.
-
-```sh
-python3 -B problems/287/code/dilations.py
-```
-
-The [research log](RESEARCH.md) describes the four tests and their limits.
-
-[Revision dcfecd5](https://github.com/davidautentico/erdos_problems_from_jaen/tree/dcfecd50d4be66b640be0e6b8dd0843fe20cae5c/problems/287)
-was submitted as a partial result on 22 December 2026. Review is pending.
-
-## Simultaneous repairs of blocked denominators
-
-The [repair theorem](proofs/repairs.md) allows the assignments on high
-prime-power rows to change. Fix a family of choices in each row so
-that any combination respects the gaps and endpoints. For sufficiently
-large $M$, up to $M^{1/5}$ lower prime-power levels can be repaired
-together if each has sufficiently few individually impossible requests
-as defined in Section 1. A failure beyond that range would require
-a large graph of competing requests. Neither that graph nor a level
-with many impossible requests has been excluded.
-
-The [finite search](code/repairs.py) finds three selected prime rows
-where two corrections work separately but conflict under the restriction
-to even deletions in the lower rows. Freeing a single odd site resolves
-the conflict. These are local modular tests. Problem #287 remains open.
-
-```sh
-python3 -B problems/287/code/repairs.py
-```
-
-[Revision bb87ec2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bb87ec27647aecf912617259eed375a12e554d77/problems/287)
-was submitted as a partial result on 22 December 2026. Review is pending.
-
-## Coordinating odd and even deletions
-
-The [mixed-parity proof](proofs/parity.md) lets both parities use
-the whole interval. Fix compatible high-site choices and endpoints
-$\lceil M/3\rceil,M$. If completion fails despite passing the high
-tests, some lower prime-power level has almost all eligible sites
-blocked by prescribed neighbours. At odd levels this holds on both
-parities simultaneously.
-
-If at most $(\log M)^C$ levels are deficient for a fixed $C$, the
-proof reduces exact completion to modular tests on a further
-polylogarithmic number of sites. It also determines an asymptotically
-sharp [density threshold](proofs/parity.md#2-a-sharp-density-threshold-for-modular-reciprocal-sums)
-for incomplete modular reciprocal subset sums. The number of
-deficient levels is uncontrolled in general. **#287 remains open.**
-
-Run the [checker](code/parity.py) for exact buffer counts, a case
-requiring two parity changes and small extremal computations.
-
-```sh
-python3 -B problems/287/code/parity.py
-```
-
-[Revision 84849ec](https://github.com/davidautentico/erdos_problems_from_jaen/tree/84849eccae61b3443ff7a8eb2100bd348d193eb8/problems/287)
-was submitted as a partial result on 22 December 2026. Review is pending.
-
-## Changing high rows to repair deficient levels
-
-The [sparse graph proof](proofs/sparse-repair.md) gives simultaneous
-repairs when each deficient level has a positive proportion of
-candidates whose two neighbours can be kept together. For a
-polylogarithmic number of deficient levels it reaches the original
-target of $2J/\sqrt{\log\log M}$ clear sites at each of them, under
-the block or local change condition of Sections 1 and 5.
-
-For modular row constraints and sufficiently large fixed $a$, the
-[modular repair theorem](proofs/sparse-repair.md#6-removing-the-size-condition-for-modular-families)
-removes the bound on the number of deficient levels. A separate
-[obstruction theorem](proofs/sparse-repair.md#7-a-failure-propagates-through-many-high-rows)
-does not assume any local repairs. Write $F=(\log M)^a$. If a
-point of the translated grid cannot be reached while preserving
-the modular values, at least $F^{2-\varepsilon}$ distinct high
-rows must participate in the obstruction, for $a$ sufficiently
-large in terms of $\varepsilon$ and then $M$ sufficiently large.
-The proof does not exclude such configurations or settle #287.
-
-The [finite checks](code/sparse_repair.py) distinguish forced
-omissions, restrictions created by pinning a site and conflicts
-between individually feasible repairs.
-
-```sh
 python3 -B problems/287/code/sparse_repair.py
 ```
 
-[Revision 443ffe0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/443ffe0a80501f6af2ca00649e20460d43f05aa6/problems/287)
-was submitted as a partial result on 22 December 2026. Review is pending.
+The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
+
+### Earlier experiments
+
+```sh
+python3 problems/287/code/check.py
+python3 problems/287/code/complete.py
+python3 problems/287/code/squares.py
+python3 -B problems/287/code/switches.py
+python3 -B problems/287/code/rows.py
+python3 -B problems/287/code/row_sweep.py
+python3 -B problems/287/code/dilations.py
+python3 -B problems/287/code/repairs.py
+python3 -B problems/287/code/parity.py
+```
+
+The [packing checks](code/check.py) include a finite tradeoff on 518,732 sets. The [switch experiment](code/switches.py) checks six sums with rational arithmetic. The [row solver](code/rows.py) includes an example where the modular test passes but equality fails. The [dilation tests](code/dilations.py) explore which lower levels can be corrected. The [repair search](code/repairs.py) finds three rows where two corrections conflict if only even deletions are allowed. Freeing one odd site resolves the conflict. The [parity checker](code/parity.py) includes a case requiring two parity changes. These experiments leave the asymptotic estimates to the proofs.
+
+## Submissions and review
+
+The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these partial submissions on 22 December 2026. The log records receipts, with external review pending for the latest submission.
+
+| Topic | Submitted revision | Receipt |
+| --- | --- | --- |
+| Disjoint pairs | [d99c9fd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d99c9fdd107eba2b83c7e0e07a92a4e8a4e4acf5/problems/287) | `3xf8tz` |
+| Small primes and squares | [6a2c6c0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/6a2c6c008877bbf4d84810daf5349983e1d201c9/problems/287) | `dfgw77` |
+| Switches and pruning | [1464d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1464d0114fcc4165dc6e775ff979b7288b8d0ec2/problems/287) | `subdqu` |
+| Mandatory omissions | [e236c99](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e236c9992753f496bf0f59224e5abdd227da878b/problems/287) | `gvuukt` |
+| Prime rows | [9165635](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9165635e8c7fefa70f0f6bc66913c3f20f9ba4eb/problems/287) | `3m5wn5` |
+| Dilations | [dcfecd5](https://github.com/davidautentico/erdos_problems_from_jaen/tree/dcfecd50d4be66b640be0e6b8dd0843fe20cae5c/problems/287) | `mq5wph` |
+| Simultaneous repairs | [bb87ec2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bb87ec27647aecf912617259eed375a12e554d77/problems/287) | `ses2v3` |
+| Mixed parity | [84849ec](https://github.com/davidautentico/erdos_problems_from_jaen/tree/84849eccae61b3443ff7a8eb2100bd348d193eb8/problems/287) | `ushd5s` |
+| Sparse repairs | [443ffe0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/443ffe0a80501f6af2ca00649e20460d43f05aa6/problems/287) | `wcphz3` |
+
+## Contribute
+
+Start with the [remaining obstruction](proofs/sparse-repair.md#9-remaining-obstruction). For each short row segment left after the removal procedure, enumerate the choices that give the required residue. Propagate those choices across adjacent rows and compare the result with exhaustive enumeration. The $M=42259$ example is a useful test of whether the method detects conflicting choices.
