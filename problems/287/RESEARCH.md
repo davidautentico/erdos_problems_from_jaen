@@ -713,3 +713,120 @@ Erdős Problem a Day acknowledged partial submission `mq5wph` signed
 David Rosa. The submission disclosed AI development and review,
 described the average bound and the missing-prime obstruction, and
 included the two unsuccessful small trials. Email review is pending.
+
+## 2026-12-22 · Repairing blocked corrections by changing high rows
+
+[Proof](proofs/repairs.md) · [Search and checker](code/repairs.py)
+
+### From fixed choices to simultaneous repair
+
+The last construction avoided every high neighbour when selecting
+corrections for a common grid. This loses a digit if an entire lower
+level is too crowded. I now ask for high neighbours of selected
+multiples to be included, allowing the high assignments to change.
+
+Freezing every even bit separates the rows but can destroy a repair.
+Instead, starting with a feasible high assignment, designate one
+included endpoint on each adjacent pair of high sites. Fix only
+those inclusions and the required endpoints of the interval. Any
+combination of the remaining modular choices across rows is safe.
+A request can be individually impossible for these designations
+and possible for others. A site omitted in one particular assignment
+is not automatically impossible.
+
+For $L=\log M$, $a\ge12$, $F=L^a$, the lower levels considered
+are prime powers $M/F^{12}<q\le M/F$. The [precise requests](proofs/repairs.md#1-statement)
+use cofactors with a large prime divisor and exclude neighbours
+carrying very large prime powers. Put $J=M/q$. If each selected
+level has at most $\delta J$ impossible requests for a sufficiently
+small fixed $\delta$, any collection of at most $M^{1/5}$ levels
+can be repaired together for sufficiently large $M$. A repair
+provides available even sites covering all residues at the level.
+It need not meet every request.
+
+For a failure with more levels, a dyadic group $Y\le J<2Y$ with
+$Y<F^4$ must contain a bipartite graph with more than $M^{1/5}$
+vertices on each side. Every high row in this graph needs more
+than $\lceil Y^{1/4}\rceil$ assignments to cover its possible
+requests in the group. The minimum degrees are of order at least
+$Y$ on the level side and $Y^{1/4}$ on the high side.
+
+### Key steps and dependencies
+
+* As in [the dilation proof](proofs/dilations.md), use many
+  packets of prime columns. Insisting on a prime divisor of the
+  cofactor in $[J^{0.94},J^{0.945}]$ still leaves a positive
+  proportion of the sites across packets. This divisor bounds
+  both the number of quiet rows and the multiplicity of walks.
+  The Fourier method develops the quiet-row argument of
+  [Chen, Lemma 7.1](https://hexagonmath.org/pdf/2611.01291v1).
+* Hall's theorem allocates requests to short lists of high-row
+  choices while permitting bounded losses at each lower level.
+  Random independent choices from the lists have independent
+  site effects within each level, by the one-hit property.
+  Concentration of the Fourier energy then works across all
+  levels. Descending through the levels only requires residues.
+  The [earlier grid](proofs/mandatory.md) through $M/F^{12}$
+  handles the final mass.
+* Failure of the allocation gives the minimum-degree graph.
+  Along short walks the product of the rational ratios of
+  adjacent cofactors is determined by the two endpoint labels.
+  Excluding a small number of choices prevents cancellation of
+  the large prime divisors. These divisors give the lower bound
+  on the number of possible last levels.
+* The theorem works for general nonempty families of high bits
+  with the stated compatibility. The particular high tests for
+  #287 are already eventually obstructed under
+  [Peng's preprint](https://hexagonmath.org/pdf/2612.00039v1).
+  This proof does not reduce that explicit threshold.
+
+### Exact experiments
+
+Run `python3 -B problems/287/code/repairs.py`. Each example concerns
+selected rows at first denominator $\lceil M/3\rceil$. They do
+not impose the asymptotic cofactor filter. The checker uses the
+[row solver](code/rows.py) and separate enumeration with integer
+weights after clearing the cofactor lcm.
+
+* At $M=1340$ the two requests in the row of 67 conflict when
+  all even multiples must remain. Allowing one of 536, 804 or
+  1072 to be omitted resolves the conflict.
+* At $M=10697$ the row of 563 has seven endpoint-compatible choices.
+  Either requested site is available but the pair is impossible
+  even with both parities free.
+* A search at selected maxima near multiples of a prime finds
+  $M=339128$. The two lower rows 7937 and 9277 have unique choices
+  under even deletions. The five choices in the high row 14431
+  cannot meet the resulting two inclusions together. Every proper
+  subsystem is feasible. Releasing just one odd multiple works in
+  12 ways in the first lower row and three in the second. The
+  checker prints an explicit recovery for $17\cdot7937$.
+
+### Review, mathematical blocker and next step
+
+A separate Codex subagent checked the analytic deductions, the
+supply of large prime divisors, the allocation, the random choice,
+the walk count and the descending correction order. It independently
+enumerated the finite choices and the single-site releases and
+recovered the same witness. No substantive objection remains in
+this AI review. Priority and external verification are open.
+
+The earlier upper bound $O_a(M\exp(-c_a L/\log L))$ on levels
+with many high neighbours still permits more than $M^{1/5}$ of
+them. The walk argument needs the accumulated rational ratios to
+be distinguishable at relative scale $1/M$. Increasing the walk
+length without changing that estimate loses the endpoint count.
+In addition, a single level with sufficiently many impossible
+requests lies outside the repair theorem. Even a general lifting
+theorem at these endpoints would still need a passing assignment
+to give a counterexample. There is no uniform exclusion of all
+maxima in the remaining finite range.
+
+Next, allow odd as well as even lower deletions while preserving
+independence. Try assigning disjoint subintervals of the correction
+band to the two parities with a buffer site at every boundary.
+Measure how often every such split still forces incompatible
+requests, starting with the three-row example. For a proof, check
+whether this makes a failed level require dense obstructions of
+both parities and whether the final enlargement of the initial
+grid survives the added odd omissions.

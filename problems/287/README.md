@@ -172,3 +172,23 @@ The [research log](RESEARCH.md) describes the four tests and their limits.
 
 [Revision dcfecd5](https://github.com/davidautentico/erdos_problems_from_jaen/tree/dcfecd50d4be66b640be0e6b8dd0843fe20cae5c/problems/287)
 was submitted as a partial result on 22 December 2026. Review is pending.
+
+## Simultaneous repairs of blocked denominators
+
+The [repair theorem](proofs/repairs.md) allows the assignments on high
+prime-power rows to change. Fix a family of choices in each row so
+that any combination respects the gaps and endpoints. For sufficiently
+large $M$, up to $M^{1/5}$ lower prime-power levels can be repaired
+together if each has sufficiently few individually impossible requests
+as defined in Section 1. A failure beyond that range would require
+a large graph of competing requests. Neither that graph nor a level
+with many impossible requests has been excluded.
+
+The [finite search](code/repairs.py) finds three selected prime rows
+where two corrections work separately but conflict under the restriction
+to even deletions in the lower rows. Freeing a single odd site resolves
+the conflict. These are local modular tests. Problem #287 remains open.
+
+```sh
+python3 -B problems/287/code/repairs.py
+```
