@@ -12,6 +12,10 @@ Run `python3 problems/142/code/check.py` from the repository root with Python 3.
 
 ## Fixed-length progressions
 
+The [union criterion](proofs/union.md) relates the counting question to the probability that two independent uniform progression-free sets have a progression-free union. It also bounds the number of maximum sets. The criterion works at each scale. Establishing its probability estimate for every sufficiently large interval remains open.
+
+Run `python3 problems/142/code/union_check.py` from the repository root. The program checks interpolation and equality on all 7,580 families of inclusion-minimal nonempty forbidden sets on five labelled points. It tests the interval formulas against the saved size counts, including direct pair enumeration through n=11 and a subset transform through n=16. The last two columns give the probabilities of no triple and of at most one disjoint triple in the union. A dash means the latter probability was not computed.
+
 The [direct proof](proofs/counting-addendum.md) uses the decision tree to replace the external container theorem in the earlier argument. The [counting note](proofs/counting.md) relates $r_k(n)$ to the logarithm of the number of progression-free sets for each fixed $k\ge3$ outside an exceptional set of logarithmic density zero. The [research log](RESEARCH.md) explains the remaining obstacles.
 
 ### Reproduce the counts

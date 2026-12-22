@@ -86,3 +86,15 @@ Erdős Problem a Day acknowledged two partial submissions based on [revision 7af
 | --- | --- | --- |
 | `28b2n2` | Exact diagonal theorem following j6nvfu, with a note correcting the smallest original example | Awaiting review |
 | `8e2d2z` | Single-progression criterion and direct density-one proof following dq5mu5 | Awaiting review |
+
+## 2026-12-22 · Two random sets and the counting gap
+
+The public tracker returned no review page for 28b2n2 or 8e2d2z at this check. The email draft was left unsent.
+
+**Question.** The previous criterion controls the counting gap from one side using sets with exactly one progression. I tried replacing this statistic with the probability that the union of two independent uniform free sets is free. If F counts the sets, this probability is Z(3)/F², where Z enumerates them by size. A single-coordinate argument gave a weak positive constant. The sharp comparison comes from branching on a whole forbidden edge until the first absent vertex. Picking the least likely remaining vertex makes the branch weights a mixture of truncated geometric distributions.
+
+**Proof and review.** The [union note](proofs/union.md) gives the general weighted inequality and its equality cases. One reviewer identified the need to choose an inclusion-minimal edge so that every earlier conditioning is possible. Reviewers contributed the integral comparison for geometric sums and the analytic equality argument. An independent reviewer checked the written proof. The result gives a necessary and sufficient condition for the sharp counting exponent, including a version allowing a small disjoint family of progressions. A further consequence is a subexponential bound in r on the number of maximum sets off exceptional scales. The literature search found related work on independent sets and biased measures but no matching statement. Priority remains unverified.
+
+**Experiment.** The five-vertex checks use exact counts with floating-point comparisons of the logarithmic inequalities. The exact size table at k=3 and n=69 gives F=188000082396 and Z(3)=399107370150523846. Thus the probability is about 0.0000112921 and its negative binary logarithm about 16.4343. The criterion concerns the growth of that logarithm relative to log₂ F. These small sizes do not demonstrate the required decay of the ratio.
+
+**Blocker and next test.** A union of separated blocks taken over a progression-free high digit set can have degree one and still attain the sharp obstruction. Thus a bound using only the number of free coordinates and the maximum residual degree cannot suffice on arbitrary induced subsets. The next test is to weight the leaf pairs by their true completion counts and quantify the contribution of leaves with many isolated residual edges. A family of such leaves carrying probability at least 2 raised to minus o(r) behaves very differently from an individual leaf of exponentially small mass. Establishing a sufficiently likely small-matching event for the full interval and estimating the growth of F independently are both open.
