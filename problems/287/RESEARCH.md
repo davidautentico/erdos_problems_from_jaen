@@ -1381,3 +1381,14 @@ than the list length. Measure the two neighbour divisor products
 jointly, and try averaging the remainder terms over factorisations
 of the moduli. Even success in this band would leave the shorter
 levels and the gap between the finite and eventual bounds.
+
+## 2026-12-22 · Variable cutoff submission
+
+The published [proof, checker and notes at f31e04a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f31e04ab4762ad48f49106d136711054563746cd/problems/287)
+matched the committed files byte for byte. After the hourly limit
+cleared, Erdős Problem a Day acknowledged partial submission
+`4hsky7` signed David Rosa for email review only. It described
+the transfer rule, path and node bounds, sharpness for certificates
+covering every refinement, the four-row example and the limits of
+the modular test. AI development and adversarial review were
+disclosed. External review is pending.
