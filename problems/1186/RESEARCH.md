@@ -145,3 +145,14 @@ the scale needed here. A concrete next experiment is to penalize the
 relative steps separately, use weighted finite coloring minima as in
 Dano's general program and test whether normalized gains over the
 whole-host ceiling grow with the number of step classes.
+
+## 2026-12-22 · Window averaging submission
+
+The public proof and code matched the local files at
+[revision e4b061d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e4b061dd4db249792997479fb55db9302db7507e/problems/1186).
+After the shared hourly rate limit cleared, Erdős Problem a Day returned
+HTTP 200 and confirmed that [aee7cs](https://erdosproblemaday.com/submission/aee7cs)
+was queued for #1186. The submission was labeled partial, signed David
+Rosa and disclosed AI involvement. This follows the earlier upper-bound
+submission yjakrp. No public verdict was available for either at this check.
+The lower-bound obstruction and next experiment above remain current.

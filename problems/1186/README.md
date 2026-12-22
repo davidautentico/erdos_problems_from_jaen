@@ -65,3 +65,7 @@ Both programs test finite examples. The asymptotic proofs are independent of the
 was submitted as a partial result on 22 December 2026. The site confirmed
 receipt under [yjakrp](https://erdosproblemaday.com/submission/yjakrp).
 That link becomes available if the site publishes its review.
+
+The lower-bound follow-up at [revision e4b061d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e4b061dd4db249792997479fb55db9302db7507e/problems/1186)
+was queued on 22 December 2026 as [aee7cs](https://erdosproblemaday.com/submission/aee7cs).
+The receipt confirms delivery. The review link will work if the site publishes a verdict.
