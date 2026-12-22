@@ -31,6 +31,31 @@ Run `python3 problems/142/code/union_check.py` from the repository root. The pro
 
 The [direct proof](proofs/counting-addendum.md) uses the decision tree to replace the external container theorem in the earlier argument. The [counting note](proofs/counting.md) relates $r_k(n)$ to the logarithm of the number of progression-free sets for each fixed $k\ge3$ outside an exceptional set of logarithmic density zero. The [research log](RESEARCH.md) explains the remaining obstacles.
 
+### How large can a single step be?
+
+Write $G_d(n)$ for the number of sets with exactly one progression, of step $d$. For a uniform free set $X$, put $B=\log_2 F_k(n)-2\mathbb E|X|$. The [run argument](proofs/run-charge.md) gives the sharp uniform bound
+$$
+ \max_d G_d(n)/F_k(n)\le
+ \frac{B}{(2^k-1)\log_2(2^k-1)-2k(2^{k-1}-1)}.
+$$
+It also bounds the peak by the blocking weight and by the local change of entropy density. This gives $o(\log F_k(n))$ outside a set of logarithmic density zero. The subpolynomial peak estimate for all intervals remains open.
+
+The [induced example](proofs/step-obstruction.md) shows why even a tiny counting deficit is insufficient on its own. For triples and **any** prescribed $1\le d\le N/400$, there exist connected subsets $S\subseteq[N]$ with $\log_2 F(S)-r(S)=o(1)$ but $G_d(S)/F(S)=N^{1-o(1)}$. Section 7 explains why the examples contribute exponentially little to the count on the full interval.
+
+Run these checks with Python 3.9 or later from the repository root.
+
+```sh
+python3 problems/142/code/run_charge.py
+python3 problems/142/code/step_obstruction.py
+python3 problems/142/code/prescribed_geometry.py
+python3 problems/142/code/step_instance.py
+```
+
+* The first program exhausts $k=3,4,5$ through length 14 at five activities. Prefix inequalities are checked by integer products. The Jensen and coefficient checks use floating point. Rational logarithm bounds check the first inequality for triples against the stored tables through 69.
+* The second reconstructs all triples of four small cores and their enlargements. It computes the counts by a cyclic transfer and checks the smallest case by enumerating the choices in the triple layer. The finite models use $s=1,2,3$ and a small free filler to check geometry and counting. The asymptotic construction uses $s=D^3$.
+* The third checks the replacement of the final digit for four prescribed steps, including the least common multiple through 41.
+* The last verifies the inequalities for the $D=64$ core in $[2^{1060}]$. The deficit is less than $0.023$ bits while $G_1/F>2^{304}$. This is an integer check of the counting bounds without enumerating the core.
+
 ### How large would two entropy drops have to be?
 
 The [blocking and entropy argument](proofs/blocking-entropy.md) reaches the endpoint $n/\ln n$ in the comparison below. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
