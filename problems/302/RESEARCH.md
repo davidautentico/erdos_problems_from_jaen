@@ -120,3 +120,7 @@ There is no matching lower bound. If a number can play several roles in distinct
 ### Review
 
 An independent GPT-6 reviewer reproduced the full new path computation and all 94 small comparisons, checked the support of the imported result against the pinned manuscript, and reported no open mathematical objections. The C++ standalone default was aligned with the explicit 5000000 argument already used by the verifier. Neither the review nor the new certificate constitutes a human review or a replay of Khanukov's ledgers.
+
+### Fifth submission
+
+Erdős Problem a Day acknowledged the [prime-path note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/3f92857fda29da3a1ff2aa3c5e844a95a7cfd26d/problems/302/proofs/prime-paths.md) as partial submission `k3awka`, signed David Rosa with AI assistance disclosed. External evaluation pending.
