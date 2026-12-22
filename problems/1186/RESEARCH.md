@@ -226,3 +226,14 @@ Next, test whether requiring consistent distributions on overlapping
 chains with odd ratios 3 and 5 rules out the local witnesses at length
 five. Include fourth moments on the intersections. A positive numerical
 optimum would still need an exact certificate and an interval transfer.
+
+## 2026-12-22 · Chain proof submission
+
+The public proof, both verifiers and the small tests at
+[revision 0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186)
+matched the reviewed local files byte for byte. After the hourly limit
+cleared, Erdős Problem a Day returned HTTP 200 and confirmed that
+[pna9ce](https://erdosproblemaday.com/submission/pna9ce) was queued for
+#1186 as a partial result under David Rosa with AI involvement disclosed.
+The external verdict is pending. The obstruction and next experiment
+above still apply.

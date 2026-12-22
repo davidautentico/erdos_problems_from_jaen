@@ -96,7 +96,9 @@ The [chain verifier](code/dyadic.py) must give a residual lower bound above $0.0
 
 ## Submissions and review
 
-The [length-four proof](proofs/chains.md) has undergone internal AI review. External assessment and priority remain open. The two receipts below concern the earlier notes.
+The [length-four proof](proofs/chains.md) has undergone internal AI review. External assessment and priority remain open. The site queued [revision 0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186)
+as a partial result on 22 December 2026 under [pna9ce](https://erdosproblemaday.com/submission/pna9ce).
+The receipt confirms delivery. The link becomes active if the site publishes a verdict.
 
 [Revision 9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186)
 on the upper bound was submitted as a partial result on 22 December 2026. The site confirmed
