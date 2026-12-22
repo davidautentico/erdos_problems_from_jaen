@@ -14,15 +14,29 @@ formula for $\delta_k=\liminf_{n\to\infty} A(n;k)/n^2$ as $k\to\infty$.
 This uses the [catalog's formal interpretation](https://erdosproblemaday.com/problem/1186)
 of the guaranteed coefficient, without assuming convergence.
 
-**Open.** The notes give bounds for growing $k$ and a computer-assisted lower bound at $k=4$. The order of magnitude of $\delta_k$ as $k$ grows remains unknown.
+**Open.** The notes give bounds for growing $k$, a computer-assisted lower bound at $k=4$ and a theorem on prescribed differences at $k=5$. The order of magnitude of $\delta_k$ as $k$ grows remains unknown.
 
 ## What the results tell us
 
 | Question | Result | Evidence |
 | --- | --- | --- |
+| Can we force five terms at restricted steps? | Yes, using differences of any 315 integers and eight possible multipliers | [Fourth moments](proofs/overlap.md) and [exact verifier](code/overlap.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
+
+### Overlapping progressions of length five
+
+Take any set of 315 distinct integers. In every two-coloring of the
+integers, some monochromatic five-term progression has step equal to
+a positive difference from the set times one of $1,2,3,4,5,6,8,10$.
+The [proof](proofs/overlap.md) compares two windows of 21 colors at
+steps $d$ and $2d$. Requiring agreement of fourth moments on their
+intersection rules out examples that survive every test through degree
+three. The threshold 315 is exact for the specified moment conditions.
+Whether fewer integers suffice for actual colorings remains open here.
+The resulting interval estimate falls short of elementary averaging,
+even after reweighting the ten tests with the same boundary estimate.
 
 ### Color-sensitive bound for length four
 
@@ -94,6 +108,18 @@ python3 -B problems/1186/code/test_chains.py
 
 The [chain verifier](code/dyadic.py) must give a residual lower bound above $0.01715$. The [matrix verifier](code/spectrum.py) checks four reflection blocks. Together the estimates give $\delta_4>108761/32400000>1/300$.
 
+For length five the first command verifies both directions of the exact
+threshold using the [integer data](code/five/). The second independently
+evaluates sampled words and checks the numerical comparisons. Both need
+only Python 3.10 or later. To repeat the optional linear programs on the
+99 supplied periods, add the flag `--fit` to the second command with
+NumPy and SciPy installed.
+
+```sh
+python3 problems/1186/code/overlap.py
+python3 -B problems/1186/code/test_overlap.py
+```
+
 ## Submissions and review
 
 The [length-four proof](proofs/chains.md) has undergone internal AI review. External assessment and priority remain open. The site queued [revision 0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186)
@@ -111,4 +137,6 @@ The receipt confirms delivery. The review link will work if the site publishes a
 
 ## Contribute
 
-At length five, test whether the local color distributions can agree on overlapping chains with step ratios 3 and 5. Include fourth moments on the intersections. A positive numerical result would still need an exact certificate and a proof that it applies to intervals. See the [experiment plan](RESEARCH.md#current-obstruction-and-next-experiment).
+At length five, test the six offsets $0,1,2,3,5,6$ on the intersection.
+The extremal pair of laws disagrees on that product. Allow new periods
+when testing whether the optimum changes. See the [research log](RESEARCH.md).

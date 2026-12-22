@@ -237,3 +237,116 @@ cleared, Erdős Problem a Day returned HTTP 200 and confirmed that
 #1186 as a partial result under David Rosa with AI involvement disclosed.
 The external verdict is pending. The obstruction and next experiment
 above still apply.
+
+## 2026-12-22 · Fourth moments and overlapping five-term progressions
+
+The [overlap proof](proofs/overlap.md) establishes a restricted-difference
+theorem and an exact optimum for two stationary 21-coordinate laws.
+The original question remains open. The steps tested are $jd$ and $2jd$
+for $1\le j\le5$. The two windows share 11 positions. This keeps the
+odd multipliers 3 and 5 inside each window and compares moments across
+the ratio 2. It does not impose separate matching against windows based
+at $3d$ or $5d$.
+
+### References and search
+
+The [problem](https://www.erdosproblems.com/1186) asks for interval
+bounds. [Lu and Peng](https://arxiv.org/abs/1107.2888) study cyclic
+progression counts. [Dano's submission](https://erdosproblemaday.com/submission/mj72zs)
+includes a length-five upper bound. For the elementary interval comparison
+we used the [forcing length 178](https://www.sciencedirect.com/science/article/pii/0012365X79900906)
+and [§6 of our first note](proofs/bound.md). Searches for recent work on
+length five, prescribed differences and fourth moments did not establish
+priority. The three previous submission links had no public verdict when
+checked during this investigation.
+
+### Searches and failed approaches
+
+1. Short isolated words did not separate the local laws. Averaging over
+   translations without enforcing stationarity loses information. A
+   dense linear program for that approach stalled. We stopped it and
+   switched to a graph of overlapping words. No inference depends on
+   solver failure.
+2. Keep length-21 words avoiding all five steps internally. Link their
+   length-20 prefix and suffix, identifying simultaneous sign flips.
+   Repeatedly pruning vertices without a predecessor or successor left
+   86,571 states and 136,693 edges. Periodic walks supply stationary
+   trial laws, sometimes requiring two traversals to return to the
+   original sign. A mixture of 21 periods annihilates all pairs, even
+   with steps 3 and 5 included. A fair global flip kills all odd moments.
+3. Enforcing only selected fourth moments already gave a positive
+   inequality. The initial rounded certificate gave 0.001288 with unit
+   total pair weight. Allowing signed contributions at coincident lags
+   and all shapes on the overlap gave a stronger objective. For each
+   window, search over mixtures of periodic walks. Maximize the least
+   pair correlation subject to equal overlap moments and unit mass at
+   each level. Symmetrize by reversal and sign. For each quartic shape
+   $0,i,j,h$ with $h\le10$ include its reflection. Use a longest-path
+   recurrence with the current dual weights to find further cycles
+   violating the dual inequalities, then refit. The final pool in this
+   search had 1,008 cycles. We solved the active equations over the
+   rationals by fraction-free elimination and cleared denominators.
+   The resulting small supports and dual coefficients suffice to
+   reproduce both bounds without replaying the heuristic search.
+
+### Exact evidence and further experiments
+
+[The verifier](code/overlap.py) uses the [three data files](code/five/).
+It reproduced the fraction in (1), with 51 and 48 periods for the two
+laws. It also checked the 21-period comparison and all 1,048,576 edges
+per level up to global flip. The potential computation took 223 and
+158 updating passes with this implementation. The edge check includes words
+containing monochromatic progressions. No solver tolerance enters the
+proof.
+
+[The second script](code/test_overlap.py) agreed on 5,002 direct word
+tests per level. It also checks the interval constants by fractions.
+Its optional linear programs used Python 3.12, NumPy 2.5.5 and SciPy
+1.18.1. Running the following from the repository root ignores the given
+mixture weights and optimizes on the supplied periods.
+
+```sh
+python3 problems/1186/code/overlap.py
+python3 -B problems/1186/code/test_overlap.py --fit
+```
+
+The degree-four fit returned approximately $-0.00318023645$. Adding
+the single sixth moment on $H=\{0,1,2,3,5,6\}$ changed the fit to
+approximately $-0.01447308942$ **on that support only**. In the exact
+witness the difference of the moments on $2H$ and $H$ is
+
+$$
+\frac{327358534700655700153905226727968}
+{183798996979894735230395123500872467}.
+$$
+
+That difference excludes this witness from full consistency. Other
+mixtures may attain the same objective.
+
+### Current obstruction and next experiment at length five
+
+The model forces a hit at 315 integers using the parity of the sum of
+315 signs. At 314 the local conditions allow avoidance. The obstruction
+is stronger for the unrestricted interval estimate. Mixing the optimal
+laws with constant words bounds the output of the triangular averaging
+argument with full endpoint losses by $9.43\cdot10^{-7}$, even after
+any nonnegative reweighting of the ten tests. The elementary host bound
+exceeds $2.30\cdot10^{-6}$. The mixing example has no asserted global
+realization.
+
+Next run cycle generation again with equality on $H$ imposed. Check
+whether any new cycles recover the previous optimum. Separately, retain
+endpoint positions when applying (2) to finite chains. Charging every
+lost endpoint the maximum possible cost is a distinct source of loss.
+
+### Adversarial review
+
+Codex (GPT-6) developed and ran the argument and experiments. A separate
+GPT-6 referee identified an improvement from 316 to 315 by keeping the
+odd-square lower bound. We incorporated it and the referee checked the
+revised proof. The referee reran both scripts, independently checked
+the scores on all $2^{21}$ words per level, reconstructed the three
+witness distributions and tested 90,114 small cyclic cases. It found
+no outstanding mathematical objection. We clarified multiplicities,
+edge orientation and the count of updating passes. This was internal
+AI review. Priority and external assessment remain open.
