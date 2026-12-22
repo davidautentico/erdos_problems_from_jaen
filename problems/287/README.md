@@ -114,6 +114,7 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Sparse repairs | [443ffe0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/443ffe0a80501f6af2ca00649e20460d43f05aa6/problems/287) | `wcphz3` |
 | Actual residues and cycles | [db892d4](https://github.com/davidautentico/erdos_problems_from_jaen/tree/db892d4a9cef6ed1104f7d120db5d4d7ae3c0c4b/problems/287) | `ge4tvh` |
 | Variable prime-power cutoffs | [f31e04a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f31e04ab4762ad48f49106d136711054563746cd/problems/287) | `4hsky7` |
+| Single progressions and exact lifting | [7615254](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7615254482d1c8b0cee9dd0fe261da6320fccee1/problems/287) | `7urxzk` |
 
 ## Contribute
 

@@ -1513,3 +1513,14 @@ uses sparsity of actual holes, which need not hold for the union
 of positions omitted in different solutions. Look for an incidence
 bound on that union, or a family forcing it to be large. This
 would isolate what must be excluded in a finite certificate.
+
+## 2026-12-22 · Single-progression submission
+
+The published [proof, checker and notes at 7615254](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7615254482d1c8b0cee9dd0fe261da6320fccee1/problems/287)
+matched the committed files byte for byte. After the hourly limit
+cleared, Erdős Problem a Day acknowledged partial submission
+`7urxzk` signed David Rosa for email review only. The submission
+covered the high congruence, exact lifting with mass margins,
+preservation of prescribed short rows, moment estimates and finite
+checks. It stated the remaining gap and disclosed AI development
+and review. External review is pending.
