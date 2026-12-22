@@ -150,6 +150,14 @@ python3 -B problems/1186/code/refit_hosts.py
 
 ## Submissions and review
 
+The [endpoint and three-chain results](proofs/endpoints.md) at
+[revision 5f3ae58](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5f3ae58a48be751fad9ce24aaf968a70a0c77d2b/problems/1186)
+were queued as a partial contribution on 22 December 2026 under
+[2frqkk](https://erdosproblemaday.com/submission/2frqkk).
+The [research log](RESEARCH.md) describes the two internal AI reviews.
+The receipt confirms delivery. External review is pending and the
+submission link becomes active if the site publishes its verdict.
+
 The site queued the [length-five result](proofs/overlap.md) at
 [revision 4ba1f86](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ba1f8660f3e9bf45c285bc1e4da765e6c4288aa/problems/1186)
 as a partial result on 22 December 2026 under

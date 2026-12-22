@@ -576,3 +576,13 @@ unsatisfiability certificate. Such exclusions could replace the uniform
 one-hit constraint by information about the coloring. For the three
 chains a separate possibility is to couple the endpoint states before
 maximizing their total contribution.
+
+## 2026-12-22 · Endpoint and three-chain submission
+
+All 13 changed files in [revision 5f3ae58](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5f3ae58a48be751fad9ce24aaf968a70a0c77d2b/problems/1186)
+and the two earlier dependencies matched the public GitHub copies
+byte for byte. At 18:33 UTC Erdős Problem a Day returned HTTP 200
+and confirmed that [2frqkk](https://erdosproblemaday.com/submission/2frqkk)
+was queued for #1186 under David Rosa with AI assistance disclosed.
+The submission is partial. External assessment and priority remain
+open. The method limitations and next experiment above still apply.
