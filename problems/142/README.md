@@ -98,6 +98,12 @@ A small partition cost improves this range. The unconditional estimate allows ra
 
 The [partition comparison](proofs/pair-partitions.md) bounds all pairs crossing a residue partition at once and counts completions in a single residue class. The [conditional criterion](proofs/pair-repetition.md) expresses the probability of bounded repetition using a graph computed before hiding sites. The [moment calculation](proofs/pair-moments.md) identifies the first possible coefficient in the masking probability and compares it with counts of disjoint progressions.
 
+### What do the residue classes tell us under the actual exterior law?
+
+For a prime $q>k$ and one class $V$, fix the sampled exterior $U=X\setminus V$. The sites $A_U$ of $V$ individually insertable into $U$ admit exactly $F(A_U)$ free completions. A second count restores certain blocked sites with a witness of step $d$. The [ratio comparison](proofs/residue-ratios.md) caps each ratio at two, sums its logarithm over classes and averages over primes near $n/\exp(\sqrt{\ln n})$. The resulting scores $S_d$ recover the test for bounded repetition at each fixed masking exponent and threshold in [Section 4](proofs/residue-ratios.md#4-a-fixed-repetition-threshold). Their joint distribution remains the obstacle.
+
+The [entropy comparison](proofs/residue-entropy.md) uses smaller primes up to $2\ln n$. It compares the log count on the entire interval with the sum of log counts given each class's exterior. Keeping the decision-tree answers fixed gives an equivalent probability test for $H\sim r$ along any sequence. Removing those answers gives a sufficient test with a stronger probability requirement. No entropy plateau is assumed in either direction.
+
 ### How large would two entropy drops have to be?
 
 The [blocking and entropy argument](proofs/blocking-entropy.md) compares entropy densities at $n$ and at shorter lengths down to $n/\ln n$. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
@@ -214,6 +220,14 @@ python3 problems/142/code/pair_repetition.py
 ~~~
 
 Both programs use $k=3,4,5$ through $n=10$. The first checks the partition and class bounds with integer weights at $p=1/3$. Its last two columns give the mass of $J_*\ge2$ and the total mass in the same units. At $k=3,n=10$ the probability is $120528/16415622$. The program also checks a separate tie at $k=3,n=14$. The second checks the three possible fillings, the product lower bound at $p=1/3$, the factorial moments by mask size and the leading coefficients. The fourth column counts sample-mask pairs without weights. These computations check finite steps of the proofs.
+
+### Completion counts
+
+~~~sh
+python3 problems/142/code/residue_counts.py
+~~~
+
+Use Python 3.10 or later with assertions enabled. The checker enumerates all free rows for $k=3,4,5$ and $k+2\le n\le12$. It checks the conditional path weights, both edits, the class ratios and their cap, and the losses from removing a class. It also checks all simultaneous resamplings and the repair rule for the tested primes through $q=5$ and $n=9$. It uses primes $q>\max(k,\sqrt n)$ up to $n$ to exercise the finite inequalities at small sizes. The asymptotic prime range and probability estimates rely on the proofs.
 
 ### Blocking entropy and fixed steps
 
@@ -397,4 +411,4 @@ The tracker published nine more AI reviews on 23 December 2026. Each verdict cov
 
 ## Contribute
 
-The [current question](proofs/pair-repetition.md#1-a-graph-before-masking) asks whether for each fixed $0<a<1/2$ some fixed $l>1/(2a)$ gives $\Lambda_l(X)=O(\ln n)$ on at least an inverse polynomial fraction of the free samples on $[n]$. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
+The [current question](proofs/residue-ratios.md#4-a-fixed-repetition-threshold) asks whether for each fixed $0<a<1/2$ some fixed $l>1/(2a)$ gives $\sum_d\min((n^{-2a} S_d)^l,n^{-2a}S_d)=O(\ln n)$ on at least an inverse polynomial fraction of the free samples on $[n]$. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
