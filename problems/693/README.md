@@ -1,0 +1,38 @@
+# Erdős 693 · Gaps between integers with a divisor in (n, 2n)
+
+[Index](../../README.md) · [Catalogue](https://www.erdosproblems.com/693) · [Research log](RESEARCH.md) · [Proof](proofs/gaps.md)
+
+## Statement
+
+For integers $k\ge2$ and $n$ sufficiently large depending on $k$, list in increasing order all integers in $[n,n^k]$ divisible by at least one integer $d$ with $n<d<2n$. Estimate the largest consecutive difference $G_k(n)$ in this list. Is there an absolute $C$ such that $G_k(n)\le(\log n)^C$ for every fixed $k$ and all sufficiently large $n$ depending on $k$?
+
+[Erdős, 1979, p. 78](https://www.renyi.hu/~p_erdos/1979-21.pdf#page=6) also asks how far forward one must go from each integer $n<m<n^k$ to find a strictly later multiple. This can involve one more gap than the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/693.lean).
+
+## Results and submissions
+
+**Partial result.** For $n\ge256$, $G_2(n)\le3\sqrt n$. The proof rounds a point on a line parallel to a tangent to the hyperbola $bd=x$. For $k=3$ we obtain $G_3(n)\ll n^{6/7}$. For fixed $k\ge4$ and every $\epsilon>0$ we obtain
+
+$$
+G_k(n)\ll_{k,\epsilon} n^{1-1/(k(k-1)+1)+\epsilon}.
+$$
+
+The same estimates cover forward waits. The [proof](proofs/gaps.md) also shows that the chosen line alone can incur a square-root error. The polylogarithmic question is unresolved even for $k=2$. These are analytic results. The computations below test examples.
+
+## Reproduction
+
+Run from the repository root with Python 3.9 or later and the standard library.
+
+```sh
+python3 problems/693/code/check.py
+```
+
+Each row reports $k$, the inclusive upper limit for $n$ starting at 3, the largest internal gap across that range and the largest gap allowing the last hit to cross the cutoff.
+
+```text
+2 320 20 20
+3 60 18 18
+4 25 15 15
+All checks passed
+```
+
+The [script](code/check.py) cross-checks the sieve by trial division when the search endpoint is at most 10,000. It also checks the published $G_2(811)=30$, tests gap midpoints for the quadratic range with $n\ge256$, tests every half-integer grid point from $n$ through $n^2+(n+1)/2$ for four specified sizes, and checks the obstruction for $3\le r\le10000$.
