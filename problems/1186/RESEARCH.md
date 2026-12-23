@@ -1350,3 +1350,18 @@ choices, allow all hits with either normalized label and repeat the
 178-term search, retaining explicit witnesses when it fails. For
 surviving pairs test whether their mixed hit probabilities can be
 realized on every eleven-test family and across steps simultaneously.
+
+## 2026-12-23 · Completed reruns
+
+The [timed log](code/runs/2026-12-23.txt) now contains all outputs.
+The four comparisons with `rare-178.txt`, `rare-180.txt`,
+`rare-182.txt` and `joint.txt` were byte-identical. The first
+two runs took 33.84 and 597.48 seconds. The common seed generator
+took 1169.21 seconds. The completion runs for 182 and 185 took
+1159.567 and 42.552 seconds respectively. The 182 run found 301,
+1180 and zero leaves after fixing zero, one and two internal hits.
+The 185 run found no surviving completion. The explicit witness
+and packing checks in `plateau.py` and `joint_packing.py` also
+passed. The two independent searches for the new restricted
+178-term result finished in 44.22 and 57.85 seconds. These
+timings describe the local machine and concurrent workload.

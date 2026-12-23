@@ -71,7 +71,16 @@ exit 0, matched rare-178.txt
 c20cee19d3006f89810fdfa2b85113cd9eb87d1f0c4fd03def67187d43e40cce  rare-178.txt
 Fixed hits 0 seeds 66554 leaves 122184
 Wed Dec 23 15:49:54 UTC 2026
-180 in progress
+Wed Dec 23 15:49:54 UTC 2026
+rare 180 3
+real 597.48
+user 1548.77
+sys 2.82
+exit 0, matched rare-180.txt
+f36a129caf06e5f797f5ceae584330bfa15688bf6f3eb3a8174e2d99de63599f  rare-180.txt
+Fixed hits 0 seeds 55944 leaves 46950
+Fixed hits 1 seeds 522304 leaves 299636
+Wed Dec 23 15:59:52 UTC 2026
 
 4. Completion searches using saved input, compared above with fresh input
 python3 -B replay.py --seeds /tmp/185seeds.bin --workers 4
@@ -98,7 +107,12 @@ joint185 exit 0, elapsed seconds 42.552
 No surviving completion
 dcbb4d42d9f7adec55a1558475dd52b8df1406617d7af7e53395b481781fefd9 matched joint.txt
 2026-12-23T15:39:51+00:00 rare182
-182 in progress
+rare182 exit 0, elapsed seconds 1159.567
+Fixed hits 0 seeds 50988 leaves 301
+Fixed hits 1 seeds 428465 leaves 1180
+Fixed hits 2 seeds 2543195 leaves 0
+Verified 182 and both one-point extensions using the bound for 181
+62f86d2fced6b7fc7ea5e0035cb6b0bd8bf6b3a4c708c54048f99a3651951fea matched rare-182.txt
 
 5. New 178-term obstruction with step 33 excluded
 c++ -O3 -std=c++17 -pthread off_label.cpp -o /tmp/off33
