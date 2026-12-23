@@ -244,3 +244,53 @@ For $n=811$, $H=64$ the maximum is $222591935/18793326<12$, strictly below the t
 ### Publication and queue status
 
 The proof, checker, README and research log in [revision 63d74b2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/63d74b24a98b2160aa298b822c09773537c83037/problems/693) matched the public copies byte for byte. I added the new results to the existing unsent `693-denominators` follow-up under David Rosa with AI assistance disclosed. It supersedes the earlier draft at `7bc3bea`. The queue still checks intake from 24 December at 01:30 Madrid time, subject to earlier entries and site limits. No new submission was made during this investigation. Receipt `c566s4` covers the earlier work only.
+
+## 23 December 2026 · Uniform estimates under exponential weights
+
+**Status.** The maximum-gap problem is still open. I obtained uniform control on an initial range of tilts and proved two limitations of the transfer methods. The [catalogue](https://www.erdosproblems.com/693) and [working report](https://erdosproblemaday.com/report/693) were checked for context.
+
+### Arithmetic estimates
+
+The [sparse-window note](proofs/tilts.md) uses $M\asymp n^k$ consecutive starts within $[n,n^k]$, including the upper half at $k=2$. Write $L=\log n$, $\delta=0.086071\ldots$ and $H=\lceil L^C\rceil$ with fixed $C>1+\delta$. Let $N$ count distinct hits and $Y$ count selected large prime witnesses, so $Y\le kN$. A positive score certifies a hit. A zero score can miss hits.
+
+With $m=\mathbb E N$, $\lambda=\mathbb E Y=H L^{-\delta+o(1)}$ and $r=\max(1,\lfloor(k-1)/2\rfloor)$, for each fixed $0<c<1$ we get
+
+$$
+\Pr(N\le c\lambda/k)\ll\lambda^{-r}.
+$$
+
+The exponent improves on the second-moment estimate for $k\ge5$. Under weights $e^{-tN}$ the probability is at most a constant times $e^{tm}\lambda^{-r}$. Hence the contribution of this sparse set to the tilted variance is $o(m^2/\log M)$ uniformly through $tm\le r\log\lambda-\log L-\omega_n$ for arbitrarily slowly diverging $\omega_n$. The **whole** variance estimate on this scale holds for the score $Y$ weighted by $e^{-tY}$. The change of measure is different. The result does not control every pair of separated counts in the original sample.
+
+The score and its lower mass estimate come from [B. L. Koch](https://doi.org/10.5281/zenodo.25129874), especially the section on selecting divisors by their large prime. I used the local source to check the pattern construction. In the quadratic case I followed his separate treatment of distinct shifts using [Duke, Friedlander and Iwaniec, Theorem 2](https://www.math.ucla.edu/~wdduke/preprints/bilinear.pdf#page=2). For $k\ge3$ counting residue classes directly transfers mixed moments up to degree $k-1$. Repeated shifts are allowed in that transfer. At degree $k$ the crude sum of errors no longer supplies a power saving.
+
+For the original distinct counts, [§7](proofs/tilts.md) combines the estimate with Koch's two-point bound. Under the common tilt, the contribution to half the expected squared difference from **all pairs with at least one count at most $c\lambda/k$** is $o(m^2/\log M)$ when $0\le tm\le r\log\lambda-\log L-\omega_n$. A reviewer observed that once $tm\ge1$, a direct exponential tail bound controls the tilted second moment and removes the extra loss from the two-point estimate. This includes the separated pairs in that class. It does not cover separated pairs for which both counts exceed the cutoff.
+
+### Two limitations
+
+**Exact finite moments.** The [integer construction](proofs/tilt-limit.md) matches the observed moments of $Y$ through $\max(2,k-1)$, including the odd order when $k\ge4$ is even. One integer histogram stays within a constant number of standard deviations of the mean and passes the variance test at all tilts. Another with the same moments puts a fraction comparable to $\lambda^{-r}$ at zero and first reaches the threshold at
+$$
+t\lambda=r\log\lambda-\log\log M+O(1).
+$$
+A finite convex hull around the Gaussian moments supplies real masses. A reserve at consecutive integers and the determinant-one binomial matrix give exact integer masses. These are comparison histograms. They do not have to be realizable on overlapping windows. This identifies a limit on deduction from these moments of the selected score.
+
+**Full period versus actual starts.** [Sections 5–6](proofs/tilts.md) compare the period law with independent prime selections at each position. The Laplace transform for the score agrees with the independent product up to relative error $O(H^2/z)$ at every nonnegative tilt, including the empty-score limit, where $z=\exp(\exp(\sqrt{\log\log n}))$. In particular the period probability of missing all selected witnesses is exponentially small in $\lambda$. On the finite block the observed binary witness vectors have relative entropy at least a constant times $\lambda\log\log n$ with respect to the period law. The empty-score event has negative log probability of order $\lambda$ on the period. Every global Hölder estimate on this full vector therefore gives an upper bound exceeding one. A transfer based on a more specific statistic remains possible.
+
+### Reproducible checks and review
+
+The [checker](code/tilts.py) gives identical counts by direct enumeration and the Chinese remainder theorem on a toy period of 64,515. It checks matching binomial moments in nine synthetic examples and their reflected odd-order versions. Numerical bisection locates a crossing in the unreflected examples. The first-crossing assertion in the proof is asymptotic and independent of bisection.
+
+In a block of 131,072 windows with $n=16384$ and $H=16$, the first inspected integer is $3n^2/4$. There are 244 windows with no actual hit. A finite illustrative pattern with one small prime $16<p\le31$ gives 79,058 windows without a selected witness. Under weights $(1/4)^N$ the mass at zero for actual hits rises from about 0.00186 to 0.14516. The score uses different weights and cutoffs. These counts illustrate why transferring a variance estimate directly between the two measures would be unsafe.
+
+Two adversarial AI reviewers checked the source inputs, mixed moments, tilts, integer correction, relative comparison, entropy argument and checker. I restricted starts to $[n,n^k]$, made the integer orders and the primes used by the comparison explicit, and wrote the zero-to-central mass ratio directly for the odd-order construction. This work has no independent human verification yet.
+
+### Remaining blocker and next step
+
+The new uniform estimates stop at a scaled tilt of order $\log\log n$. The real variance test needs control up to $2\log M$, of order $\log n$. The gap between those scales cannot be closed by the transferred score moments alone. I have neither proved nor refuted the conjecture. The uniform quadratic upper bound in this repository is still $3\sqrt n$.
+
+[Section 8](proofs/tilts.md) establishes the adjacent-count comparison in the period model. Let $W$ count positions with at least one selected witness and $\nu$ be its period mean, comparable to $\lambda$. Every binary pattern has the independent probability up to uniform relative error $o(1)$ over the period. Thus the period variance under weights $e^{-tW}$ is bounded by the matching tilted binomial variance times $1+o(1)$ for every $t\ge0$. This pointwise comparison on vectors is impossible on the finite block since there are more patterns than starts.
+
+**Next step.** Target only the cumulative counts $A(j)=\#\{x:W(x)\le j\}$ on the upper half. The period inequality is $A(j)\le4(j+1)A(j+1)/\nu$ in the low range, with counts taken over a period. If the same inequality held on the block through $j+1\le\nu/8$, iteration would give $A(0)\le M 2^{-\lfloor\nu/8\rfloor}<1$. One would need an arithmetic comparison of how often moving the start adds a witness while retaining the other hits. The period law alone gives no such comparison. A bound for the upper half would leave the other ranges to handle.
+
+### 23 December 2026 at 18:06:30 UTC · Website retry
+
+I attempted the pending `693-denominators` follow-up at [revision 63d74b2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/63d74b24a98b2160aa298b822c09773537c83037/problems/693) through the [submission form](https://erdosproblemaday.com/submit). The site returned HTTP 400 with its five-per-hour intake notice. The response was saved privately. No new receipt was issued. The earlier confirmed submission `c566s4` was excluded. No email was sent.

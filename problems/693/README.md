@@ -34,6 +34,8 @@ Two further notes examine [the divisor moment and dependency graph](proofs/momen
 
 **What consecutive orders determine.** The [moment recovery note](proofs/orders.md) starts with the actual histogram of hits in windows of length $H=\lceil(\log n)^C\rceil$. For every fixed $C>1$, even exact aggregate moments through more than any constant times $\log n$ can be shared by an integer histogram with additional empty windows. The alternative histogram is not known to be realizable by divisors. For $1<C\le1+\delta$, $\delta=0.08607\ldots$, the least order determining the empty count among nonnegative integer histograms is $(\log n)^{(C+1)/2+o(1)}$. The proof also gives a recovery threshold with additional data for larger $C$.
 
+**Sparse windows under exponential weights.** The [tilted estimates](proofs/tilts.md) control the contribution of very sparse starts to the variance of the distinct hit count for an initial range of weights. A related count of selected divisors admits a bound for its whole variance in that range. The [integer moment obstruction](proofs/tilt-limit.md) shows that the available fixed moments alone cannot extend this control to the scale required by the maximum-gap test.
+
 After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The external verdict is pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
@@ -80,3 +82,7 @@ The first script tests local sieve factors and enumerates intervals in the upper
 ### Consecutive moments
 
 Run `python3 problems/693/code/orders.py`. The two samples use all starts from $n$ through $n^2$, and starts whose windows lie wholly in $[n^2/2,n^2]$. At order $j$ the script displays the next-to-current ratio for the aggregate moments and for the errors after subtracting the independent model with the observed hit rate. These ratios use $p=1$. After the vertical bar are the last matched order, number of added empty windows, product exponents, stride and reciprocal truncation degree. The finite search provides witnesses without claiming optimality. The script also checks the discrete polynomial identities and a separate example with exponentially weighted counts. Its final tables compare the two halves of each window and compute an upper bound valid for all positive weights of the form $z^{N(x)}$.
+
+### Exponential weights
+
+Run `python3 problems/693/code/tilts.py`. The first calculation compares full-period enumeration with independent choices of residues at each prime. The next nine examples match integer moments exactly and locate a variance threshold numerically. The last calculation compares distinct hits and a restricted divisor count in a finite block. Its cutoffs illustrate the construction. The asymptotic proof uses different cutoffs.
