@@ -1,0 +1,184 @@
+Erdos 1186 | 23 December 2026 | Local checks, UTC
+Darwin arm64, Apple clang 15.0.0, Python 3.12.4
+Paths relative to problems/1186/code. Temporary paths abbreviated.
+Times are from /usr/bin/time -p. Other concurrent work affects wall times.
+
+1. The parity condition on 186 positions
+Input regenerated in section 1 of 2026-12-23.txt and reused here.
+python3 -B compare_seeds.py /tmp/185seeds.bin /tmp/words.bin
+3962235 distinct records, exact match after numeric sorting
+d2be246d919d92c862eeebc685be9e99ec4aa88ba963c41302ef63621dc3a4b4 sorted 16-byte seed records
+
+c++ -O3 -std=c++17 -pthread -DNEXT_LENGTH joint.cpp -o /tmp/run186
+/usr/bin/time -p /tmp/run186 3 < /tmp/words.bin > /tmp/186.txt
+cmp joint186.txt /tmp/186.txt
+c10d806299e6a79034721f1187972917422b75ee1896bfea7e6fd8549bbbfcf1  seeds.cpp
+4dd5b9a96934eb138e9d5957795a2de6ef3d7d77de209e4e72fd558342c0cc2a  joint.cpp
+8fabdf12f49951ba4101ea6a8e45e097cbabafdb111c76125c30d92bca2bf0d3  joint186.txt
+Wed Dec 23 16:58:23 UTC 2026
+real 81.27
+user 139.55
+sys 0.45
+Exit status 0
+Matched joint186.txt
+Wed Dec 23 16:59:44 UTC 2026
+0 hits, 55944 seeds
+1 hits, 522304 seeds
+2 hits, 3383987 seeds
+93 positions, 0 hits, 43046 classes, 348696775 visits, 9 completions
+93 positions, 1 hits, 371604 classes, 941641680 visits, 33 completions
+93 positions, 2 hits, 2262558 classes, 1418994476 visits, 198 completions
+All 186 completions have seven short hits and a step-45 hit
+
+2. Label certificates
+Compiler flags -O3 -Wall -std=c++17 for both.
+label_patterns.cpp (no arguments), followed by comparison to label-patterns.txt.
+label_conflicts.cpp with label-conflicts.txt on standard input.
+real 12.78
+user 6.27
+sys 0.02
+Matched label-patterns.txt
+275 pairs excluded on 91 positions, nodes 35279607
+real 62.59
+user 31.15
+sys 0.11
+Wed Dec 23 17:05:36 UTC 2026
+
+3. All supports of size at most two on 178 terms and extensions
+c++ -O3 -std=c++17 -pthread -Wall label_pairs.cpp -o /tmp/pairs
+/usr/bin/time -p /tmp/pairs 8 > /tmp/clean.txt
+f2c047bb2a218757580cf72f549954662398d1486b5829bab20dc68af2e80b65  label_pairs.cpp
+64979cb70e1e69b16f684f8de4f683f91760c319c0655939171a79dad7a715a5  label-pairs.txt
+47ab0ffb82ae6a2fd54cf4275c53a9e9be95c08f275e6b6e918c5c64089f814f  label-pair-ranges.csv
+e49e5efb6aecc4fc96966cbda43c3480afa879b433e6a542d89cb7034218d04b  label-extremizers.txt.gz
+Wed Dec 23 16:31:26 UTC 2026
+0 / 8192
+128 / 8192
+256 / 8192
+384 / 8192
+512 / 8192
+640 / 8192
+768 / 8192
+896 / 8192
+1024 / 8192
+1152 / 8192
+1280 / 8192
+1408 / 8192
+1536 / 8192
+1664 / 8192
+1792 / 8192
+1920 / 8192
+2048 / 8192
+2176 / 8192
+2304 / 8192
+2432 / 8192
+2560 / 8192
+2688 / 8192
+2816 / 8192
+2944 / 8192
+3072 / 8192
+3200 / 8192
+3328 / 8192
+3456 / 8192
+3584 / 8192
+3712 / 8192
+3840 / 8192
+3968 / 8192
+4096 / 8192
+4224 / 8192
+4352 / 8192
+4480 / 8192
+4608 / 8192
+4736 / 8192
+4864 / 8192
+4992 / 8192
+5120 / 8192
+5248 / 8192
+5376 / 8192
+5504 / 8192
+5632 / 8192
+5760 / 8192
+5888 / 8192
+6016 / 8192
+6144 / 8192
+6272 / 8192
+6400 / 8192
+6528 / 8192
+6656 / 8192
+6784 / 8192
+6912 / 8192
+7040 / 8192
+7168 / 8192
+7296 / 8192
+7424 / 8192
+7552 / 8192
+7680 / 8192
+7808 / 8192
+7936 / 8192
+8064 / 8192
+real 2368.52
+user 8961.63
+sys 37.40
+Exit status 0
+Wed Dec 23 17:10:55 UTC 2026
+prefixes 726956067533 first 6375745 second 36940485002
+
+The output above refers to the published source after initializing the
+worker word and reserving the vector. The full transcript label-pairs.txt
+matches the earlier exploratory build byte for byte. The two builds share
+the search algorithm. Only the corrected build is used for the proof.
+python3 -B label_pairs.py --csv > /tmp/clean.csv
+cmp label-pair-ranges.csv /tmp/clean.csv
+Matched label-pair-ranges.csv
+python3 -B label_pairs.py
+n singles exact allowed exact_closed allowed_closed words
+178 5 176 275 32 49 2010415
+179 1 63 63 11 11 1949211
+180 1 54 54 10 10 2059685
+181 1 54 54 10 10 2231396
+182 1 54 54 10 10 2368425
+183 1 54 54 10 10 2441867
+184 1 54 54 10 10 2535138
+185 1 54 54 10 10 2605126
+186 1 54 54 10 10 2718783
+187 1 42 54 8 10 1467930
+188 0 3 3 0 0 1283798
+189 0 1 1 0 0 1342354
+190 0 1 1 0 0 1424983
+191 0 1 1 0 0 1507612
+192 0 1 1 0 0 1601408
+193 0 1 1 0 0 1706287
+194 0 1 1 0 0 1788877
+195 0 1 1 0 0 1859018
+196 0 1 1 0 0 1935588
+197 0 1 1 0 0 2012413
+198 0 1 1 0 0 209725
+199 0 1 1 0 0 15416
+No secondary hits, suffix candidates 179 [(17, 48), (22, 46), (29, 47), (30, 39), (31, 44), (32, 47), (34, 38), (34, 42), (39, 42), (39, 51), (42, 43), (42, 47), (42, 48), (44, 54)]
+No secondary hits, suffix candidates 180 []
+Good residues per tuple, minimum 30
+Off-pair coefficient 2.5160937320457356e-07
+
+4. Extension of the 199-term list
+python3 -B label_extensions.py
+Additional labels at 200
+(1, 21, 30) 4651
+(1, 21, 30, 31) 238
+(1, 21, 30, 31, 46) 88
+(1, 21, 30, 46) 4304
+(21, 30) 1076
+(21, 30, 31) 308
+(21, 30, 31, 46) 166
+(21, 30, 46) 2176
+(30,) 645
+(30, 46) 1764
+(44,) 15416
+201 [(44, 15416)]
+202 [(44, 14251)]
+203 [(44, 14251)]
+204 [(44, 14251)]
+205 [(44, 13793)]
+206 [(44, 1042)]
+207 [(44, 1042)]
+Example 011101000101101111011010001011100001000010000111010001111011110110100010111000010000100001110100010110111101111000101110100100001000011101000111101111011110001011101001000010000111010001011011110111000010111
+208 []

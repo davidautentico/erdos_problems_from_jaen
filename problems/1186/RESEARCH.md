@@ -1377,3 +1377,191 @@ cap. The request identified David Rosa, marked the result partial,
 disclosed AI involvement and linked both proofs, the timed log and
 the project. No receipt was issued. A local email draft was prepared
 and left unsent. Check intake before resubmitting to avoid duplicates.
+
+## 2026-12-23 · Several residue labels
+
+There are three distinct questions. A coloring may be allowed to
+hit only within a set of labels, it may have to hit **every** test
+of those labels, or each small family may get its own coloring law
+with positive hit probabilities on the designated tests. Confusing
+the latter two with the first would give false exclusions.
+
+* [Residue classification](proofs/labels.md). One monochromatic
+  31-term progression contains all 55 labels. Counting relative
+  steps alone in the reverse incidence would miss the eleven
+  possible starts for each step. The resulting lower bound for
+  each label is $\delta_{31}/55$. It rules out every fixed proper
+  support asymptotically but is very small. For the deterministic
+  rule the 618 periodic patterns become exhaustive at 45 primary
+  positions, and all steps allow only all or no hits from 110.
+  For positive uniform marginals with pairwise independence on
+  triples there are exactly 2,103 sets, including 275 pairs.
+* [Two-label law](proofs/mixed.md). For 110 pairs one can isolate
+  two kept tests even at the same exponent in one fiber. This gives
+  a ceiling below $0.000108238$ for the stated conditioned method.
+  The new rational incidence check controls the cases where the
+  elementary probability and transversal arguments fail. The proof
+  does not extend unchanged to all 275 pairs. For example, two
+  adjacent disjoint runs of five positions have type $(1,5)$.
+  Coloring both runs red would also color intervening tests red.
+  This invalidates that construction, without excluding a law.
+* [Actual colorings](proofs/label_pairs.md). Instead of a separate
+  run for each possible partner of label 28, share each partial
+  word until a third label appears. Retain both the exact support
+  and which pairs contain it. A singleton can make many different
+  allowed pairs feasible.
+
+We next compared each surviving support with the probability
+restrictions on overlapping windows.
+
+## 2026-12-23 · Whole intervals and incompatible pairs
+
+The [complete two-label classification](proofs/label_pairs.md)
+gives 176 exact and 275 allowed pairs at length 178. The older
+label 28 can occur with 42 or 44. Only 42 lasts with 28 beyond
+178, up to 187. Checking both notions matters. For instance
+$(32,47)$ first appears as an exact pair at 179 in this range.
+Shifting suffixes as if every test were primary would give a
+false 180 cutoff. It is valid when no secondary hit occurs.
+With secondary hits included, the last surviving pair is
+$(42,43)$ and the sharp threshold is 200.
+
+The 275 allowed pairs at 178 and the 275 closed pairs for
+three-test laws coincide only in cardinality. The intersection
+has 49 elements. In fact there are [two incompatible primary
+targets](proofs/label_conflicts.md) for every pair on 91
+positions if no third label may hit. One either uses an
+intersecting pair whose union contains a third test, or fixes
+both target colors and propagates the other tests that must miss.
+This rules out a single law with all cross-label pairs independent
+and positive primary marginals. It permits individual colorings
+using both labels. A scratch attempt to build arbitrary correlated
+laws from exact singletons did not suffice. Feasibility of a target
+pair by itself does not give a common distribution.
+
+For the interval bound we first considered preserving both digits
+by the identity modulo 121 on 200 positions. A shorter construction
+uses 178 positions with specially chosen residues, so the possible
+secondary steps avoid the prescribed labels. The initial estimate
+charged two hosts per hit. Their starts are exactly 121 step sizes
+apart, allowing a higher total by alternating strips of full and
+zero weight followed by half weight. Taking disjoint pairs of
+11-adic valuations gives the final coefficient. This off-pair
+bound and the total bound cannot be added.
+
+### Internal review and checks
+
+* One independent reader rederived the three-test rules by
+  enumerating integer progressions directly on 91 positions. It
+  checked all 28,119 deterministic-pattern witnesses by residue
+  sets and used a separate class-merging and clause search for
+  rejected patterns. It reran the 275 conflict certificates and
+  checked the two sharp deterministic thresholds.
+* A second reader reviewed the mixed isolation proof, checked
+  the exceptional configurations and the cost calculation and
+  ran the supporting scripts. We made the finite cases and the
+  scope of the moment assumptions explicit.
+* A third reader checked the odd and even search stages, including
+  the 8,192 jobs, the masks on random inputs and an independently
+  enumerated small instance. It noticed a possible uninitialized
+  read on moving worker records during vector reallocation.
+  The published program initializes the word and reserves the
+  vector before adding workers. We restarted the full run from
+  scratch. The reader also rechecked the 687 example words, every
+  field of the pair table, the 1,760 residue tuples and the strip
+  calculation. The order of the two target labels in the lifting
+  proof was clarified.
+
+## 2026-12-23 · A larger lower bound for the total
+
+The [new packing](proofs/residue_packing.md) proves
+$\delta_5>4.57145\cdot10^{-5}$. This is a separate argument
+from the two-label obstruction. It uses parity and the position
+of each hit within its possible containing windows.
+
+The first idea was to overlap two 185-term windows by more than
+four positions, and to charge a new hit if their common test had
+step one. That does not automatically control double charges
+across a whole chain. The useful fact was the old enumeration
+at length 186. When there are just six short hits, none can
+cross parity classes. This gives weight $6/7$ to odd steps
+through 44. Using the extra step-45 hit in every seven-hit
+exception improves this to $3/4$ through 45. A proposed $6/7$
+certificate from the first numerical fit included a negative
+unit after rounding a near-zero solver variable. The checker
+rejected it. The generator now removes negative noise before
+normalizing, and the proof accepts only positive integer entries.
+
+The larger gain came from varying how many adjacent starts in
+each period are used, so a large relative step consumes less
+capacity. A preliminary fit keeping the old weights for the
+far tail gave about $4.13\cdot10^{-5}$. The first exact table
+with the $6/7$ rule gave $4.46517\cdot10^{-5}$. The final
+certificate uses 214 bands, including the unbounded one, and
+26,217 integer entries. These are lower certificates, with no
+optimality claim. The optional generator used NumPy 2.5.5 and
+SciPy 1.18.1. The proof checks require neither package.
+
+The [timed log](code/runs/2026-12-23-labels.txt) adds the
+186-term search using the regenerated seeds. The output matches
+`joint186.txt`. A separate [independent verifier](code/residue_independent.py)
+recomputes the charge of every relative step by circular shifts
+and integrates by interpolating between chain lengths. Its largest
+charge is $909999997/910000000$. A further check by a second
+reader integrated differences of positive parts and used a third
+rounding convention. Both obtained $4.571450591621892\cdot10^{-5}$
+to the displayed precision. Both reviewers caught a misstatement
+that step 46 cannot fit. It can. The 186 search uses even steps
+through 44 and the extra odd step 45. The corrected statement
+matches the implementation. These were internal AI reviews.
+The larger finite computations were run locally, without a new
+independent exhaustive replication by either of these reviewers.
+
+### What remains blocked
+
+No pair can support the hits of an actual 200-term coloring,
+even with arbitrary correlations. On the other hand, adjusting
+just the placements and weights of the new windows, even with
+all linear constraints valid on eleven tests, cannot certify
+$7.61\cdot10^{-5}$ by §5 of the new proof. A preliminary attempt
+to enlarge the old set of 66 marked starts to 88 while retaining
+the old prices gave a weaker numerical ceiling near
+$7.86\cdot10^{-5}$ and was discarded. These are obstacles to
+specific methods. Neither gives the true value of $\delta_5$
+or the order for growing $k$ in [Erdős #1186](https://www.erdosproblems.com/1186).
+
+Next, in the untested six-hit case at 186, both classes must
+have three short internal hits. For each partial class build
+the two-variable prohibitions imposed on the other class by
+its monochromatic triples. Check for an implication cycle forcing
+both colors of one position before enumerating the remaining
+three-hit prefixes. For a third label the remaining task is to
+control prefixes which already use three labels by 199.
+
+### Third labels and final review
+
+The [extension check](proofs/label_pairs.md#5-when-the-third-label-first-appears-at-200)
+starts with all 15,416 two-label extremizers of length 199.
+Of their 30,832 extensions, 645 add only 30, 15,416 add only
+44, and the rest add at least two labels. Only the branch adding
+44 reaches 201. Exactly 1,042 words reach 207, none 208.
+An independent reader checked the first 199 points by explicit
+five-point masks and repeated each extension by scalar comparisons.
+
+A reviewer also strengthened the method ceiling. After scaling
+the old vector by $4/3$, every entry is below $1/8$. The new
+marginal lemma in §5 of the [packing note](proofs/residue_packing.md)
+retains eleven local tests by realizing all corners of that cube.
+A second reader checked the argument, including the case of nine
+positive and two zero coordinates. In negative controls the
+independent verifier rejected an overloaded test, and the conflict
+checker rejected an altered target label. All mathematical
+objections raised in internal review have been addressed. External
+review of these new results remains pending.
+
+The corrected two-label search took 2,368.52 seconds with eight
+workers. All 687 positive cells and the counters matched the
+exploratory output byte for byte. Rebuilding the table from the
+corrected transcript gave the same CSV. The two full runs share
+one algorithm. The independent small searches and witness checks
+do not by themselves prove completeness at 178.

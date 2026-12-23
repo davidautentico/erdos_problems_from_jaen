@@ -20,7 +20,11 @@ of the guaranteed coefficient, without assuming convergence.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
-| How many monochromatic five-term progressions must occur? | $\delta_5>3.733\cdot10^{-5}$ | [Proof](proofs/joint.md) and [packing verifier](code/joint_packing.py) |
+| How many monochromatic five-term progressions must occur? | $\delta_5>4.57145\cdot10^{-5}$ | [Parity and sliding windows](proofs/residue_packing.md) and [exact verifier](code/residue_packing.py) |
+| How long can two labels contain all hits? | 199 terms, or 179 if all hits must have step prime to 11 | [Proof](proofs/label_pairs.md) and [all 1,485 pairs](code/label-pair-ranges.csv) |
+| Can a pair carry positive independent hit probabilities? | Every pair fails on 91 positions | [Joint-hit obstruction](proofs/label_conflicts.md) and [certificate](code/label-conflicts.txt) |
+| Which label patterns can a coloring realize? | 618 primary patterns from length 45, only all or no hits from 110 with all steps | [Classification](proofs/labels.md) and [counts](code/label-patterns.txt) |
+| Can two labels work locally? | 110 pairs give a conditioned method ceiling below $0.000108238$ | [Coloring laws on eleven tests](proofs/mixed.md) |
 | Can correlated hits lower the three-window threshold? | The minimum falls to $3/32$ for both configurations | [Exact distributions and separation proofs](proofs/three_windows.md) |
 | Can all hits of an actual coloring have one label? | At least $(2/2696595)n^2-O(n)$ hits lie outside any prescribed label | [Counting argument](proofs/off_label.md) and [independent search](code/off_label_check.cpp) |
 | What survives conditioning and global positivity? | Each window, and even any two windows, admit common second moments at the costs below | [Proof](proofs/conditioned.md) and [coupling certificates](code/couplings.txt) |
@@ -31,6 +35,38 @@ of the guaranteed coefficient, without assuming convergence.
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
+
+### Parity and sliding windows
+
+In a length-186 window either both parity classes have at least
+three internal hits of steps at most 44, or there are at least
+eight hits through step 45. This lets us count odd-step hits
+with weight $3/4$ and still guarantee a total weight of six.
+A hit of large step is also available to fewer window starts.
+The [new packing](proofs/residue_packing.md) combines both savings.
+It improves the earlier $3.733\cdot10^{-5}$ lower bound by about
+22%. Its finite inputs use the previous searches through 186.
+
+### Which labels occur together?
+
+For a test of step $t$, divide each position by the largest
+power of 11 dividing $t$, take floors and record the residue set
+modulo 11. These sets are the 55 labels. At length 178 exactly
+176 pairs occur as the full set of hit labels. Allowing just one
+member of a pair to occur gives 275 feasible pairs. Only 49 of
+these 275 also pass the [three-test probability criterion](proofs/labels.md).
+By length 189 the only feasible pair is $(42,43)$, and it dies
+out at 200. The [counting proof](proofs/label_pairs.md) forces
+at least $2.51609\cdot10^{-7}n^2-O(n)$ hits outside any given
+pair. Its hits can be among those already counted above.
+
+The [two-label construction](proofs/mixed.md) gives actual coloring
+laws on every family of at most eleven tests for one orbit of
+110 pairs. Yet in the first 91 positions [two selected hits](proofs/label_conflicts.md)
+force a hit off the pair. Thus one law on all tests cannot have
+those same moments. With arbitrary correlations and only primary
+hits permitted, [180 positions suffice](proofs/label_pairs.md#3-a-shorter-obstruction-when-secondary-hits-are-forbidden)
+to rule out all pairs.
 
 ### Conditional minima and global second moments
 
@@ -345,6 +381,23 @@ for the shared inputs and their validation.
 python3 -B problems/1186/code/replay.py --workers 7
 ```
 
+For the new lower bound and label results, run the following
+checks from the repository root. See the [91-term check](proofs/label_conflicts.md),
+[pattern enumeration](proofs/labels.md#5-verification) and
+[paired search](proofs/label_pairs.md#6-reproduction) for the
+C++ commands. The Python audit of the witnesses alone cannot
+establish that no other pair survives. The [additional timed log](code/runs/2026-12-23-labels.txt)
+includes the 186-term rerun and the full two-label enumeration.
+
+```sh
+python3 -B problems/1186/code/residue_packing.py
+python3 -B problems/1186/code/residue_independent.py
+python3 -B problems/1186/code/labels.py
+python3 -B problems/1186/code/mixed.py
+python3 -B problems/1186/code/label_pairs.py
+python3 -B problems/1186/code/label_extensions.py
+```
+
 ## Submissions and review
 
 The [triple thresholds, residue proof and timed reruns](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4dc6b3dec0e142cf759e15866cbf664acabdaa5d/problems/1186)
@@ -383,6 +436,8 @@ The local reruns above do not change the site's verdicts.
 At 186 terms a six-hit word would have exactly three hits in each
 parity class and none crossing the two classes. Try exploiting the
 mixed tests to exclude partial words before generating every
-three-hit class. For simultaneous hits, allow a second label and
-determine which pairs of labels can support all hits on 178 terms.
+three-hit class. For simultaneous hits, try to force a fourth
+label on a short interval. The [extension check](proofs/label_pairs.md#5-when-the-third-label-first-appears-at-200)
+reaches 207 when the third label first appears at 200. Try
+attacking the cases where all three occur earlier.
 See the [research log](RESEARCH.md).
