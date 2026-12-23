@@ -88,6 +88,16 @@ The [restriction theorem](proofs/hidden-pairs.md) shows that the polynomial lowe
 
 The [sample-wise cut bound](proofs/sample-cuts.md) gives another sufficient condition using the log probabilities of the observed restrictions to opposite sides of a random cut. For the interval grids above it bounds $\tau_0$ by a constant times the partition cost plus $\exp(O(\sqrt{\ln n}))$ outside an arbitrarily small inverse polynomial fraction of the samples.
 
+### How often can an isolated pair repeat a step?
+
+Write $J_*$ for the largest number of isolated pairs carrying a common step, and let $p$ be the hiding probability. With $H=\log_2 F(n)$ and any fixed $\gamma>0$, the [full interval tail bound](proofs/pair-tail.md) gives $J_*=O_{k,\gamma}(1)$ with probability tending to one whenever
+$$
+ p^2H\le \exp\big(-\gamma\sqrt{\ln(2n/H)}\big).
+$$
+A small partition cost improves this range. The unconditional estimate allows rates above $n^{-1/2}$ by a growing factor. It leaves open every fixed $p=n^{-a}$ with $0<a<1/2$ at arbitrary lengths.
+
+The [partition comparison](proofs/pair-partitions.md) bounds all pairs crossing a residue partition at once and counts completions in a single residue class. The [conditional criterion](proofs/pair-repetition.md) expresses the probability of bounded repetition using a graph computed before hiding sites. The [moment calculation](proofs/pair-moments.md) identifies the first possible coefficient in the masking probability and compares it with counts of disjoint progressions.
+
 ### How large would two entropy drops have to be?
 
 The [blocking and entropy argument](proofs/blocking-entropy.md) compares entropy densities at $n$ and at shorter lengths down to $n/\ln n$. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
@@ -193,6 +203,17 @@ python3 problems/142/code/sample_cuts.py
 ~~~
 
 For $k=3,4,5$ the first checker compares the surviving constraints with all completions through $n=10$. It counts each mask once per sample. Its last column counts sample-mask pairs having at least two isolated components carrying the same step. These raw counts give equal weight to all masks. The second checker tests the adaptive decoder and the conditional likelihood estimates for every oriented cut through $n=8$ using exact arithmetic. Neither tests asymptotic rates.
+
+### Repeated steps
+
+Run with Python 3.10 or later and assertions enabled.
+
+~~~sh
+python3 problems/142/code/pair_partitions.py
+python3 problems/142/code/pair_repetition.py
+~~~
+
+Both programs use $k=3,4,5$ through $n=10$. The first checks the partition and class bounds with integer weights at $p=1/3$. Its last two columns give the mass of $J_*\ge2$ and the total mass in the same units. At $k=3,n=10$ the probability is $120528/16415622$. The program also checks a separate tie at $k=3,n=14$. The second checks the three possible fillings, the product lower bound at $p=1/3$, the factorial moments by mask size and the leading coefficients. The fourth column counts sample-mask pairs without weights. These computations check finite steps of the proofs.
 
 ### Blocking entropy and fixed steps
 
@@ -375,4 +396,4 @@ The tracker published nine more AI reviews on 23 December 2026. Each verdict cov
 
 ## Contribute
 
-The [current question](proofs/hidden-pairs.md#1-the-test-and-the-result) asks whether, with at least inverse polynomial probability, every step occurs on only a bounded number of isolated pairs after a sparse random restriction of the full interval. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
+The [current question](proofs/pair-repetition.md#1-a-graph-before-masking) asks whether for each fixed $0<a<1/2$ some fixed $l>1/(2a)$ gives $\Lambda_l(X)=O(\ln n)$ on at least an inverse polynomial fraction of the free samples on $[n]$. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
