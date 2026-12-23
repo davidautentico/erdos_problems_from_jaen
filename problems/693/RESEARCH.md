@@ -78,3 +78,52 @@ The [finite experiment](code/slopes.py) compared unrestricted and strip-restrict
 **Next mathematical step.** For $R$ just above $n^{1/3}$, estimate the number of short intervals containing products only from the exceptional small-denominator strips in the converse. Counting the exceptional pairs globally does not control their concentration in a single interval.
 
 **Submission status.** The email draft was never sent. The website form supersedes that plan. The reviewed partial result and this follow-up are prepared as one submission for 24 December 2026, subject to the site's intake limit. No receipt has been issued yet.
+
+## 23 December 2026 · Long gaps on a set of logarithmic density one
+
+### Main theorem and provenance
+
+The [abundance proof](proofs/abundance.md) gives many gaps in the actual set. Fix $\epsilon>0$. For a set of integers $n$ of logarithmic density one, there are $n^{1-o(1)}$ or more indices with gap at least
+
+$$
+F_\epsilon(n)=\frac{\log n\,\log_2 n}
+{\log_4 n\,(\log_5 n)^{1+\epsilon}}.
+$$
+
+Subscripts here mean iterated natural logarithms. These gaps already occur below $O(nF_\epsilon(n))$, so they work simultaneously for every $k\ge2$. The assertion permits repeated gap lengths and exceptional values of $n$. Section 5 gives a family of fixed-depth refinements.
+
+I obtained the source of [Koch's 12 December preprint](https://doi.org/10.5281/zenodo.25129874) and checked the construction against its recursive section. Koch uses simultaneous approximate divisibility to get a subsequence bound with denominator $(\log_4 n)^{1+\epsilon}$. The labels, the recurrence and the idea of transferring to cofactors come from that work and its [predecessor](https://we-solve.github.io/contributions/erdos-problem-693-713b93d3/attempt-3/r1/). The proposed additions are the collision argument across a family of scales, the simultaneous count of many distinct gaps, the finer majorants and the matching hierarchy of lower bounds on label costs. Priority beyond the checked sources is unconfirmed.
+
+A first attempt used one pigeonhole difference and tried to move it to any desired scale by multiplication. Multiplication enlarges the residue error at exactly the point where a fixed small error is needed. Instead, form sums of a sparse sequence of weights associated with the scales having few good differences. On a large label class the highest bit that varies controls both sides of a split. This bounds the number of deficient scales. It still permits all exceptions to concentrate in a short range of scales. Thus the proof gives logarithmic density one, with no deduction of ordinary density one.
+
+### Three limits on current approaches
+
+1. **Forcing longer gaps.** The [CRT packing](proofs/label-cost.md) encodes independent child packings in the residues at larger primes. Even allowing arbitrary labels, a guarantee based on the total number of labels for the approximate-divisibility condition costs at least $\exp(ca/\log a)$ for cofactor scale $a$. The deeper lower bounds quantify the extra iterated-log factors. This rules out reaching superpolylogarithmic $a$ by keeping that total label count polynomial in $n$. A much earlier individual collision could still exist.
+2. **Using a dependency graph.** I checked [Roy's proposed conditional approach](https://doi.org/10.5281/zenodo.23051607), especially Definitions 7–8 and sections 4–6. The [moment note](proofs/moments.md) proves $S_2(X)\asymp(\log X)^{14}$ under the printed unrestricted definition. The size of this bound does not give the needed exponential saving. Even replacing the graph does not suffice in the stated finite sampling model. Mutual independence of edgeless families forces an independence number at most $k$, making the joint-probability penalty quadratic in a growing mean. I do not use the preprint's claimed subpower upper bound.
+3. **Local Fourier estimates.** Localizing to an arc of radius $H/n$ might avoid the cost of full discrepancy. The [frequency note](proofs/frequencies.md) applies [Robert and Sargos, Theorem 2](https://perso.univ-st-etienne.fr/rool6510/robert-2006-crelle.pdf) with exponent $-1$. At some target in every sufficiently long test interval, the absolute contribution of a whole frequency block exceeds the constant term even for a nonnegative test localized to the arc. A triangle inequality across the frequencies cannot prove uniform positivity this way.
+
+### Review and finite tests
+
+Two AI reviewers independently checked the long-gap and packing proofs. I clarified the dependence on the cutoff in the packing base case and the distinction between different indices and different lengths. The other proofs also passed adversarial AI review. This is separate from external human verification.
+
+The [abundance checker](code/abundance.py) checks modulus coverage through 256. At level 32 both a direct skip search and a CRT search found 709581600 as the first good integer starting at 204800. A reviewer independently confirmed it by sieving. In an initial 128-word test all four collisions shared the same bits. I added a forced sparse sample with 120 cross-bit pairs to exercise the other branch. The hand-chosen packing cutoff illustrates only the lift. The periodic examples exhibit nine distinct gaps for each of three test values of $n$. None of these computations prove a density statement.
+
+The [moment checker](code/moments.py) reconstructs 65,735 tuples through 512 and tests the graph inequality for 12,450 graph and length combinations. The $H=n$ examples stress the graph inequality with larger means. They are outside the asymptotic small-window hypothesis. The code enumerates graphs already having independence number at most two.
+
+### Remaining obstacle and next step
+
+The new lower bound remains smaller than $(\log n)^{1+c}$ for each fixed $c>0$. A proof of the conjecture must control every interval for each fixed $k$ with a common exponent. In particular, even in the top half of the quadratic range there is no uniform short-arc positivity estimate here. The earlier square-root bound remains our best uniform quadratic estimate.
+
+One concrete next test is to fix a nonnegative smooth bump $f$ of integral one supported at distance at most $H/n$ from zero modulo one. Group the signed terms $\widehat f(h)\sum_{n<d<2n}e(hx/d)$ over dyadic blocks **before** estimating them. For this test positivity requires that twice the real part of the sum over positive frequencies exceed $-(n-1)$. The absolute-value obstruction explains why separate estimates on each frequency do not suffice. The missing step is a lower estimate retaining cancellation between frequencies uniformly in the target $x$, including targets inside unusually long gaps. A finite experiment should measure these signed blocks at actual gap midpoints and at matched control points.
+
+The website retry for 24 December will use one updated partial entry for #693. No email was sent and no form receipt has been received for this revision.
+
+### Signed block experiment and precise threshold
+
+I ran the proposed [signed-block comparison](code/blocks.py) at the first largest gap with both endpoints in the upper half of the quadratic interval for each of $n=128,256,512,811$. The control is the left endpoint. With tent radius one quarter of the gap divided by $n$, at $n=811$ the interval is $(495520,495550)$. At the midpoint the two signed blocks for frequencies 9–16 and 17–32 contribute about $-0.5163$ and $-0.6242$ after normalization. The control gives $-0.2541$ and $-0.1556$. The total absolute contributions through the cutoff are about 3.86 and 3.76. The midpoint tent vanishes by construction. The experiment illustrates cancellation and supplies no evidence that a particular exponent works.
+
+The last section of the [frequency note](proofs/frequencies.md) makes the remaining target exact. For $H=(\log n)^C$ one needs a signed normalized sum through $\lceil4n^2/H\rceil$ exceeding $1/(4H)$ uniformly, for some absolute $C$. The equivalence allows changing $C$. The explicit tail estimate removes truncation as an issue. The test still contains the original difficulty of simultaneous cancellation in the real parts at adversarially chosen targets.
+
+An adversarial reviewer caught a missing power of the radius in the initial Fourier tail estimate. The normalized tent has coefficients bounded by $1/(\pi^2r^2h^2)$. The corrected cutoff $\lceil4n^2/H\rceil$ makes the tail at most $1/(2\pi^2H)$. I corrected the diagnostic bound too. The diagnostic uses a shorter cutoff and a correspondingly weaker error bound. None of its block values changed.
+
+A smoother alternative recovers a shorter rigorous test. Both the reviewer and I identified the box convolution. Its central lower bound follows from symmetry, and the tail is negligible at $B=\lceil2m/r\rceil$ with $m=\lceil2\log n\rceil$. This reduces the target to order $n\log n/H$ frequencies while retaining the same positivity threshold. The signed lower estimate itself is still missing.
