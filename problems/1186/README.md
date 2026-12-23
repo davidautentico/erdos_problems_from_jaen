@@ -462,6 +462,7 @@ The local reruns above do not change the site's verdicts.
 
 | Submission | Site verdict | Scope | Revision |
 | --- | --- | --- | --- |
+| Relative colors and intersections | QUEUED | Receipt `jjchwa` for the affine minimum and the cyclic method obstruction. | [34ebb45](https://github.com/davidautentico/erdos_problems_from_jaen/tree/34ebb45ca9570fb1001c5fb0c0cb7df7d0f5c60d/problems/1186) |
 | Nearly monochromatic progressions | QUEUED | Receipt `xjqjyc` for the effective cutoff and the previous local estimates. | [fbbbbd8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/fbbbbd8a8b630f8cc82e6c5f8e9a89403ca0484b/problems/1186) |
 | [Consistent pairs and triples](https://erdosproblemaday.com/submission/p8gz2c) | VERIFIED | Method ceiling and local laws. The $UV\ge36$ application uses the earlier 185-term search. | [5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186) |
 | [185-term search and joint constraints](https://erdosproblemaday.com/submission/3qa62p) | PARTIAL | Packing and ceiling checked. Searches giving $A(183;5)\ge5$ and $A(185;5)\ge6$ were not rerun by the site. | [842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186) |

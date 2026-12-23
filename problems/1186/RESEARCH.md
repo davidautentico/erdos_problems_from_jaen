@@ -1768,3 +1768,14 @@ The form initially rejected the [effective upper bound](proofs/robust.md)
 at the hourly limit. On 23 December at 18:06:27 UTC the retry
 returned receipt `xjqjyc` for [revision fbbbbd8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/fbbbbd8a8b630f8cc82e6c5f8e9a89403ca0484b/problems/1186).
 This is a queue acknowledgment. Review is pending.
+
+### Submission of the dependency result
+
+Both internal reviewers checked §§7–8. The revisions specify the
+fixed margin, the order of the selections and the two-sided
+likelihood comparison, including events of probability zero.
+All six public files checked at [revision 34ebb45](https://github.com/davidautentico/erdos_problems_from_jaen/tree/34ebb45ca9570fb1001c5fb0c0cb7df7d0f5c60d/problems/1186)
+matched local copies byte for byte. After an hourly limit rejection,
+the form accepted the dependency note as a partial result at
+20:39:00 UTC on 23 December 2026 with receipt `jjchwa`.
+Both this note and `xjqjyc` are awaiting external review.
