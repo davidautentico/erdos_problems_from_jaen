@@ -2286,3 +2286,13 @@ including 486 distinct expressions at 4073 after deleting 14.
 The independent check at 1409 tested all 7,177 prescriptions.
 Exactly the 33 requiring both 13 and 17 failed in the proposed
 family. No objections remain in this AI review.
+
+## 2026-12-23 · Deletion review draft
+
+The [public revision aab3ce3](https://github.com/davidautentico/erdos_problems_from_jaen/tree/aab3ce389590f817a3373779f74b11da1acc9252/problems/287)
+matched the proof, checker, README and research log byte for
+byte. I prepared the partial-result draft for 24 December and
+checked it against the review form alongside the reciprocal-offset
+draft. Both are set up for email-only review. The propagation
+receipt `wpp87f` is excluded from the pending drafts. I did not
+send or schedule either entry.
