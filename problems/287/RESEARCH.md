@@ -1864,3 +1864,13 @@ configurations via disjoint paths. The latter counts by type
 1/2/3 and 2/2/2) were 310, 92, 342, 30 and 2653, 574, 2517, 243.
 The revised argument and finite checks passed with no open
 objection. This is AI review.
+
+## 2026-12-23 · Reciprocal cycle submission
+
+The [public revision c323473](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c323473cea8a2f7c8d2c4aa150decb7d0d7e68bc/problems/287)
+matched the proof, checker, README and research log byte for byte.
+Erdős Problem a Day acknowledged partial submission `4hzyfd`
+signed David Rosa for email review only. It covers the counting
+theorem, marking argument, two quadrilaterals and finite checks.
+It discloses AI development and review and the unresolved
+mathematical gap. External review is pending.

@@ -126,7 +126,7 @@ The [packing checks](code/check.py) include a finite tradeoff on 518,732 sets. T
 
 ## Submissions and review
 
-The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these partial submissions on 22 December 2026. The log records receipts, with external review pending for the latest submission.
+The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these partial submissions on 22–23 December 2026. The log records receipts, with external review pending for the latest submission.
 
 | Topic | Submitted revision | Receipt |
 | --- | --- | --- |
@@ -144,6 +144,7 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Single progressions and exact lifting | [7615254](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7615254482d1c8b0cee9dd0fe261da6320fccee1/problems/287) | `7urxzk` |
 | Assignment-independent rows | [2f7a842](https://github.com/davidautentico/erdos_problems_from_jaen/tree/2f7a842e6d495d2dbb6ba097f39c830ca757d055/problems/287) | `rdfgpa` |
 | Minimal forbidden requests | [f9aa56e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f9aa56e81fe35723f3181f829b09d41d911071d8/problems/287) | `q464jm` |
+| Reciprocal cycle identities | [c323473](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c323473cea8a2f7c8d2c4aa150decb7d0d7e68bc/problems/287) | `4hzyfd` |
 
 ## Contribute
 
