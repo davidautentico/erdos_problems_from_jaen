@@ -44,7 +44,7 @@ def integrate(rows, labels=('previous','single','joint')):
     print('gap ceiling',-((-(1-totals[2]-ext-Q('0.827495987423160'))*10**15)//1))
 
 
-def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None,release=None,verifier=None,*,attribute=False,bands=None):
+def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None,release=None,verifier=None,*,attribute=False,bands=None,carry=None):
     with TemporaryDirectory() as tmp:
         w=Path(tmp)
         with zipfile.ZipFile(archive) as z:
@@ -70,6 +70,16 @@ def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchang
         if release:
             from rotation import project_and_check
             project_and_check(run,w,command,exchange,release,verifier)
+            if carry:
+                from carry import verify_full,ROWS,HERE
+                verify_full(w,*carry)
+                run('audit',args+[w/'extended',ROWS,w/'prefix',w/'gaps'])
+                run('propagated',args+[w/'extended',ROWS])
+                assert len(records(w/'audit'))==128
+                assert records(w/'audit')==records(w/'propagated')[:128]
+                assert (w/'gaps').read_bytes()==(HERE/'gaps719.tsv').read_bytes()
+                assert (w/'prefix').read_bytes()==(HERE/'prefix719.tsv').read_bytes()
+                return records(w/'propagated')
             if bands:
                 from crossings import verify_full
                 plain,expanded=verify_full(w,*bands)

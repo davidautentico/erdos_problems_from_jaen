@@ -23,9 +23,13 @@ int main(int argc,char**argv){
     return 2;
 #endif
     ios::sync_with_stdio(false);cin.tie(nullptr);
-    if(argc!=3 && argc!=5 && argc!=6 && argc!=8)return 1;
-    JointRank single,joint;
-    if(argc>=6){
+    if(argc!=3 && argc!=5 && argc!=6 && argc!=9 && argc!=7 && argc!=8)return 1;
+    JointRank<> single,joint;
+    JointRank<Carry> carry;
+    if(argc==7 || argc==9){
+        carry.load(argv[5],true);
+        carry.bands.init(argv[6],argc==9);
+    }else if(argc>=6){
         single.load(argv[5],argc==8);
         if(argc==8){
             single.bands.load(argv[6]);
@@ -141,7 +145,25 @@ int main(int argc,char**argv){
         for(int i=1;i<=X;i+=max(1,min(1024,i/1024)))
             samples.write(reinterpret_cast<char*>(&base[i]),4);
         cout<<q<<" ";show(total);
-        if(argc>=6){
+        if(argc==7 || argc==9){
+            carry.step(q,base);
+            if(argc==9 && q==719){
+                ofstream out(argv[7]);
+                for(int h:carry.bands.original)out<<h<<" "<<carry.rank[h]<<"\n";
+                assert(out);
+                ofstream gap(argv[8]);
+                int best=0;
+                for(int h=1;h<271943;++h)if(carry.bands.gaps[h]>best){
+                    best=carry.bands.gaps[h];
+                    gap<<h<<" "<<best<<"\n";
+                }
+                gap<<271943<<" "<<best<<"\n";
+                assert(gap);
+                cout<<endl;
+                return 0;
+            }
+        }
+        else if(argc>=6){
             single.step(q,base);
             joint.step(q,base);
         }

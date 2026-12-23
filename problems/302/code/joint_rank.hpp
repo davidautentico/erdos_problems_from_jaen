@@ -1,8 +1,10 @@
+#include <type_traits>
 // Forward closure of the final profiles with a new list of projected ranks.
 // Included after the constants and exact interval routines in sweep.cpp.
 #include "band_rank.hpp"
-struct JointRank {
-    BandRank bands;
+#include "carry.hpp"
+template<class Solver=BandRank> struct JointRank {
+    Solver bands;
     vector<int> rank;
     vector<vector<pair<int,int>>> anchors;
     void load(const char* path,bool all){
@@ -19,7 +21,7 @@ struct JointRank {
         assert(in.eof());
     }
     void step(int q,const vector<int>& floor){
-        bool active=!bands.rows.empty() && q!=3 && q<727;
+        bool active=!bands.rows.empty() && q!=3 && (q<727 || is_same<Solver,Carry>::value);
         if(active)bands.prepare(q);
         size_t sample=0;
         auto& a=anchors[q];
@@ -34,7 +36,13 @@ struct JointRank {
                 int v=max({split,floor[i],rank[i-1]});
                 if(a[k].first==i)v=max(v,a[k++].second);
                 if(active && sample<bands.grid.size() && bands.grid[sample]==i){
-                    if(q!=2)v=max(v,bands.proposal[sample]+z);
+                    int candidate=q==2?0:bands.proposal[sample]+z;
+                    if constexpr(is_same<Solver,Carry>::value){
+                        auto& g=bands.original;
+                        if(g.empty() || i>=271943 || binary_search(g.begin(),g.end(),i))
+                            v=max(v,candidate);
+                        else if(q==719)bands.gaps[i]=max(0,candidate-v);
+                    }else v=max(v,candidate);
                     ++sample;
                 }
                 rank[i]=v;

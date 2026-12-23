@@ -18,7 +18,7 @@ struct BandRank {
         map<int,int> labels;
         for(int h=1;h<=X;h+=max(1,min(1024,h/1024)))grid.push_back(h);
         while(f>>t.cut>>t.stage>>t.l>>t.r>>t.edge[0]>>t.edge[1]>>t.edge[2]){
-            assert(2<t.cut && t.cut<=t.stage && t.stage<727 && t.l<t.r && t.r<=X+1);
+            assert(2<t.cut && t.cut<=t.stage && t.stage<=5003 && t.l<t.r && t.r<=X+1);
             int k=rows.size();
             for(auto& x:t.edge){
                 auto it=labels.emplace(x,int(labels.size()));
@@ -27,7 +27,7 @@ struct BandRank {
                 inc[x].push_back(k);
             }
             rows.push_back(t);
-            grid.push_back(t.l);
+            if(t.stage<727)grid.push_back(t.l);
             events.push_back({t.l,k+1});
             events.push_back({t.r,-k-1});
         }

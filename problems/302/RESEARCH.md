@@ -491,3 +491,72 @@ already paid there. Keep only the excess and repeat the terminal
 integration. The eight single-split repairs alone cannot close the gap.
 
 Independent rational integration confirmed all three ceilings and the rounding allowances. Erdős Problem a Day acknowledged partial submission `keurhj` for the [incompatible cover note](https://github.com/davidautentico/erdos_problems_from_jaen/blob/b1be31766981786084af48f32fe3cf12185813bc/problems/302/proofs/crossings.md), signed David Rosa with AI assistance disclosed. External review pending.
+
+## 23 December 2026 · Carrying constraints through prime 5003
+
+[Proof and replay](proofs/carry.md) · [interval certificate](code/carry.tsv) · [chain envelope](code/chain.tsv)
+
+I extended the isolation and equal-rank search to all 542 remaining
+primes, using the same inputs as the [previous calculation](proofs/crossings.md).
+I also checked the public [Khanukov repository](https://github.com/khanukov/erdos302)
+for context. This calculation still uses the locally pinned versions.
+
+At the first absorbing stage, 727, the prior gain over the multiple
+replacements loses about 0.408 per million (the raw correction delta
+is about −4.806 per million before coprime weighting). Carrying the
+constraints adds about 0.882 per million there over the previous
+sweep. A restart at base 719 can miss new edges, while adding all
+the new edges to an old count can pay twice for a shared endpoint.
+The example at height 1031219 shows both failures.
+
+The new solver partitions height and base into rectangles where
+the change in minimum cover size on arrival of a row is constant.
+An independent static component calculation matched all 1658954
+boundary coefficients. Divisor enumeration reproduced the extended
+list with the pinned rank file. Removing the imported ranks gives
+a standalone lower bound of 0.000227811264574 on the increase in
+limiting minimum cover density for primitive prime cutoffs 719 to
+5003. This overlaps previous payments.
+
+Trying to add more sampled heights runs into a quantitative
+obstruction. First count every late row independently and allow
+the best nondecreasing sequence of heights. The resulting ceiling
+on the gain on the original grid is 570.944758877 per million.
+Bounding growth between samples and charging expiring old rows
+raises it to 610.131226568 for all heights from 271943 onward
+plus the grid. A naive interpolation from height one gave an
+allowance above 803 per million and failed to exclude the target.
+
+I therefore checked the best transfer into stage 719 at every
+smaller integer height without changing the original profiles.
+The maximum uncredited excess is zero. This removes the grid
+restriction. Even all integer heights through 63000000 with
+these rows and fixed earlier profiles, anchors and exterior
+cannot give a ceiling below 0.827553890847521. This is a
+limitation of the forward recurrence and has no implication
+that the target is false.
+
+Two GPT-6 adversarial reviewers checked the transfer solver, the
+independent cover calculations, the all-height majorant and the
+unchanged-profile audit. They reproduced both standalone estimates,
+the chain sums and the method floor including rounding. The
+original and enlarged audit grids give identical samples on the
+original grid at 719 and identical corrections for the first 128
+stages. The earlier short checks for crossings and rotation passed.
+
+[Propagated corrections](code/propagated.tsv) through all 670
+stages give **0.828123330190505** conditionally. All reference
+samples match byte for byte. The net improvement over the previous
+reconstruction is at least 40.691883585 per million after rounding.
+The gap to 0.827495987423160 is 627.342767345 per million. This
+improves only the separate reconstruction. The earlier conditional
+calculation using the inherited coefficient gives 0.827549195312679.
+
+Next, change the fixed earlier profiles. Run a reverse projection
+from the enhanced profiles through 5003 to bases below 719. For
+each height and base subtract an upper bound on the net price of
+the intervening stages. Test the positive surplus over the earlier
+anchor, then close again with the forward crossing transfers.
+Before a full integration bound the weighted running maximum
+of the surplus to check how much one such pass could gain. Adding
+more sample heights alone cannot reach the requested ceiling.

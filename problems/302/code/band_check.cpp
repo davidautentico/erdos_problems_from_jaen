@@ -36,7 +36,7 @@ int main(int argc,char**argv){
     };
     int q,p,l,r,x,y,z,n=0,contacts=0;
     while(cin>>q>>p>>l>>r>>x>>y>>z){
-        assert(5<=q && q<=p && p<727 && factor[p]==p && factor[q]==q);
+        assert(5<=q && q<=p && p<=5003 && factor[p]==p && factor[q]==q);
         assert(x>0 && y>0 && z>y && max(x,z)<=l && l<r && r<=X+1);
         assert(factor[x]<p && factor[y]==p && factor[z]==p);
         int a=min(x,y),c=max(x,z),b=x+y+z-a-c;

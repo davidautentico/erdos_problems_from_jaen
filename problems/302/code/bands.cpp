@@ -14,10 +14,12 @@ int main(int argc,char**argv){
     return 2;
 #endif
 
-    if(argc>2)return 1;
+    bool full=argc==3 && string(argv[2])=="--carry";
+    if(argc>2 && !full)return 1;
+    int limit=full?5004:727;
     vector<int> rank(1782);
     bool pairs=argc==2 && string(argv[1])=="--pairs";
-    if(argc==2 && !pairs){
+    if(argc>=2 && !pairs){
         ifstream file(argv[1]);
         for(int i=1;i<=1781;++i){
             int h,f;file>>h>>f;assert(file && h==i);
@@ -30,11 +32,11 @@ int main(int argc,char**argv){
         for(int i=p;i<=X;i+=p)last[i]=p;
     for(int v=2;v*v<=X;++v)for(int u=1;u<v && v*(u+v)<=X;++u){
         int c=v*(u+v),p=max(last[u],last[c]);
-        if(p<727 && gcd(u,v)==1)
+        if(p<limit && gcd(u,v)==1)
             seed[p].push_back({u*v,u*(u+v),c});
     }
     vector<int> primes{3,2};
-    for(int p=5;p<727;++p)if(last[p]==p)primes.push_back(p);
+    for(int p=5;p<limit;++p)if(last[p]==p)primes.push_back(p);
     vector<int> first(X+1,X+1),common(X+1,X+1);
 
     // Second pass records all changes of the birth height for
@@ -77,7 +79,7 @@ int main(int argc,char**argv){
 
             // Below the first possible crossing above p, compute exact
             // ranks by removing disjoint larger-prime copies.
-            if(!pass && argc==2 && !pairs && p>=5){
+            if(!pass && argc>=2 && !pairs && p>=5){
                 int H=min(1781,p*(p+1)/2-1);
                 vector<int> exact(rank.begin(),rank.begin()+H+1),next(H+2,H+1);
                 for(int q=p+1;q<=H;++q)if(last[q]==q)
@@ -106,7 +108,7 @@ int main(int argc,char**argv){
         }
         if(pairs)return 0;
     }
-    assert(queries.size()==(argc==1?20429:20736));
+    assert(queries.size()==(full?251370:argc==1?20429:20736));
     for(auto t:queries){
         // At earlier cut i only the nonmultiple can be in the residual base.
         int h=t.h;
