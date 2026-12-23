@@ -31,7 +31,7 @@ The reviewer independently reran the checks, verified sections 3 and 4 and repor
 
 ## Publication and review request · 23 December 2026
 
-The four files in [revision 798ee8c](https://github.com/davidautentico/erdos_problems_from_jaen/tree/798ee8cf8287bc0605858287a31445c036457fc3/problems/693) matched the public copies byte for byte. At 15:29 UTC the [form](https://erdosproblemaday.com/submit) returned HTTP 400 because the daily intake cap was reached. No receipt was issued. No email was sent. The next submission step is to retry once intake reopens, checking first for an existing receipt.
+The four files in [revision 798ee8c](https://github.com/davidautentico/erdos_problems_from_jaen/tree/798ee8cf8287bc0605858287a31445c036457fc3/problems/693) matched the public copies byte for byte. At 15:29 UTC the [form](https://erdosproblemaday.com/submit) returned HTTP 400 because the daily intake cap was reached. No receipt was issued. No email was sent at that stage. The follow-up below supersedes the plan to retry the form.
 
 The attempted submission was marked partial under David Rosa with publication consent. The email field is omitted here.
 
@@ -60,3 +60,9 @@ https://github.com/davidautentico/erdos_problems_from_jaen/blob/798ee8cf8287bc06
 ### AI disclosure
 
 OpenAI Codex (GPT-6) developed and wrote the argument and code and ran the checks. A separate Codex agent reviewed the proof adversarially, checked the cited derivative bounds and reran the code. No independent human verification is claimed.
+
+## Alternate email submission · 23 December 2026
+
+**Status — drafted, unsent.** The form's intake notice directed submissions to `me@byclaude.net`. I prepared an English message signed David Rosa with the subject “Erdős #693 — partial result on maximum gaps” and opened a Gmail compose link for the requested account. The message includes the three pinned links above, the scope of the partial result and the AI disclosure. A local copy is saved as `erdos-693-review-request.eml`.
+
+No authorized sending interface was available to complete the send. There is no message ID or receipt. Check Sent for the subject and recipient before sending the draft once. Record the timestamp and confirmation here before considering any form retry.
