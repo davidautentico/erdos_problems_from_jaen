@@ -1161,3 +1161,18 @@ Then relax independence between the private groups, imposing
 positive semidefiniteness and conditioning across translations.
 The exposed obstruction applies to the present support and fixed
 pair probabilities. It leaves that broader question open.
+
+## 2026-12-23 · Conditional minima submission
+
+Both internal referees signed off on the final argument with no
+open objections. An independent count checked 501,327 admissible
+tuples for length 185 and 33,512 for length 178. The seven changed
+files and six supporting files at
+[revision 1a14ddd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1a14dddc68559f5c2327f2e79f3d49e8cda7ffbb/problems/1186)
+matched their public GitHub copies byte for byte. At 15:14 UTC
+Erdős Problem a Day returned HTTP 200 and confirmed that the
+partial result on #1186 was queued as
+[hpcc5b](https://erdosproblemaday.com/submission/hpcc5b) under
+David Rosa. The form included a summary, pinned links to the full
+proof and code, and disclosure of AI assistance. External review
+and priority remain open.

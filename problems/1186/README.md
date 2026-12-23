@@ -304,6 +304,13 @@ python3 -B problems/1186/code/couplings.py
 
 ## Submissions and review
 
+The [conditioned minima and window thresholds](proofs/conditioned.md)
+at [revision 1a14ddd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1a14dddc68559f5c2327f2e79f3d49e8cda7ffbb/problems/1186)
+were queued as a partial contribution on 23 December 2026 under
+[hpcc5b](https://erdosproblemaday.com/submission/hpcc5b).
+External assessment is pending. The receipt link becomes public
+if the site publishes a verdict.
+
 The [research log](RESEARCH.md) records the internal adversarial
 reviews. On 23 December 2026 Erdős Problem a Day published the
 following assessments. Its AI-assisted reviews have the scope
