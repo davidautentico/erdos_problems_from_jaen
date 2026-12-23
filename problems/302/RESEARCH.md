@@ -560,3 +560,11 @@ anchor, then close again with the forward crossing transfers.
 Before a full integration bound the weighted running maximum
 of the surplus to check how much one such pass could gain. Adding
 more sample heights alone cannot reach the requested ceiling.
+
+Independent rational integration confirmed all 670 corrections
+against the reference columns and reproduced the final ceiling
+and gain. The [public proof and code](https://github.com/davidautentico/erdos_problems_from_jaen/blob/bada209c1250a3b0266eacf81838dd4d9dd59c77/problems/302/proofs/carry.md)
+are available. On 23 December the Erdős Problem a Day form
+returned HTTP 400 because its daily intake cap had been reached.
+There is no receipt or pending external review for this result.
+An email draft was prepared locally and left unsent.
