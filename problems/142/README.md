@@ -355,7 +355,7 @@ The [connected induced example](proofs/connected-example.md) shows that the squa
 
 On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2), the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) and the [union criterion](https://erdosproblemaday.com/submission/sf6wc7) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
 
-The tracker published nine more AI reviews on 23 December 2026. Each verdict covers the claims examined in the linked review. For example, the blocking entropy review excluded the fixed-step supplement. The latest submission is awaiting review.
+The tracker published nine more AI reviews on 23 December 2026. Each verdict covers the claims examined in the linked review. For example, the blocking entropy review excluded the fixed-step supplement. The two latest submissions are awaiting review.
 
 | Topic | Submitted revision | Tracker review or receipt |
 | --- | --- | --- |
@@ -369,6 +369,7 @@ The tracker published nine more AI reviews on 23 December 2026. Each verdict cov
 | Interval moments and typical maxima | [95aaac6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/95aaac64c66c050038a0abcbb47b022282cba9ca/problems/142) | [VERIFIED · mbxkqp](https://erdosproblemaday.com/submission/mbxkqp) |
 | Small maxima and trace covers | [57998f5](https://github.com/davidautentico/erdos_problems_from_jaen/tree/57998f518029134918c00d28a47c4119ef0821fd/problems/142) | [VERIFIED · 6whtv7](https://erdosproblemaday.com/submission/6whtv7) |
 | Adaptive and weighted trace covers | [9da978e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9da978e57b94a01ba4ed02b71f77c844d96d5d8a/problems/142) | Pending · `42r6nf` |
+| Sparse restrictions and sample-wise cuts | [ed99e28](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ed99e2845363accd59fd9827ec468e2c38b71951/problems/142) | Pending · `5ca3cd` |
 
 **Counting convention for [6whtv7](https://erdosproblemaday.com/submission/6whtv7).** The review describes $\Phi$ using disjoint progressions. The [definition](proofs/extension-cubes.md) and [histograms](code/small_maxima.txt) count all progressions of a fixed step, allowing overlaps, then maximize over steps. For $k=3$, $n=4$ and $X=\varnothing$, both $(1,2,3)$ and $(2,3,4)$ are available. Here $\Phi=2$ and the largest disjoint family has size one. The review reports independent histogram checks through $n=18$ and a rerun of the submitted program through $n=40$.
 
