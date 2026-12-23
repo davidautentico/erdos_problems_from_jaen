@@ -2630,3 +2630,18 @@ to move the hole.
 was explicitly rejected again at the shared hourly limit at
 18:14:53 and 18:26:37 UTC. Neither attempt generated a receipt.
 Previously confirmed submissions were left untouched.
+
+## 2026-12-23 · Signed moment publication and form status
+
+All seven files in [revision 573d54f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/573d54f5d20c512bf2bb2a0ccee3a6fe9ae39afd/problems/287)
+matched the public copies byte for byte. Both checkers passed
+from a clean export. The new private submission combines the
+two notes in this revision. It is separate from the earlier
+parity and exact-size submission at a4472a7.
+
+At the next check, five other submissions had received receipts
+at 19:38 UTC, filling the shared hourly quota again. No additional
+POST was made against that known limit. Neither #287 note has
+a receipt. Both are in the existing private queue for the run
+beginning 24 December at 01:30 Madrid time, subject to prior
+entries and intake limits.
