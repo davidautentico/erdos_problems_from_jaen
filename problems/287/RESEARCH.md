@@ -2747,3 +2747,16 @@ excluding this particular mixture.
 HTTP 400 with the shared five-per-hour limit for the parity
 and exact-size note. No receipt was issued. I stopped at that
 explicit limit and left the signed moment note in the queue.
+
+## 2026-12-23 · Fourier publication and submission status
+
+The seven files at [revision 7125149](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7125149a0c1720a6c24fd91a168126a475337cb3/problems/287)
+matched the public copies byte for byte. Both exact checks
+passed from a clean Git export. The optional numerical search
+also reproduced the archived integers in that export.
+
+The Fourier note is prepared for private review and follows
+the parity and signed moment notes in the existing queue.
+The scheduled run begins on 24 December at 01:30 Madrid time,
+subject to the earlier entries and intake limits. None of these
+three notes has a receipt at this check.
