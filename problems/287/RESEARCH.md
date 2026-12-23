@@ -2176,3 +2176,14 @@ rebuilt the sample from the path data and reproduced the table,
 the five examples and the two exact averages. The reviewer
 also tested all 168 antichains of four contacts for the abstract
 construction. No objections remain in this AI review.
+
+## 2026-12-23 · Prepared for 24 December
+
+The [public revision ff6bcd0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ff6bcd03cef4705e406bad71a21394c713d996d0/problems/287)
+matched the proof, checker, README and research log byte for
+byte. I prepared the reciprocal-offset form entry alongside
+the earlier unsent long-path entry. Both private drafts were
+checked against the submission fields for partial results and
+email-only review. The competing sums entry already has receipt
+`5w6md5` and was left out of the queue. No entry was sent or
+scheduled during this step.
