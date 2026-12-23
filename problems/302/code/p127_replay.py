@@ -22,7 +22,7 @@ def checks(w,binary=None):
     assert jp.records(w/'finite127')==jp.records(HERE/'p127_finite.tsv')
 
 
-def extend(w,run,forward,reverse):
+def extend(w,run,forward,reverse,*,blocks=False):
     checks(w,w/'profile89')
     for label,files in [('return',['actual127']),('limit',['upper127']),
                         ('union',['optimist','middle89','upper89','upper127'])]:
@@ -32,6 +32,12 @@ def extend(w,run,forward,reverse):
         if label=='return':
             run('reverse127',[reverse[0],w/'profile127',*reverse[2:]])
             assert not (w/'reverse127').stat().st_size
+            if blocks:
+                (w/'merged127').rename(w/'blockbase')
+                (w/'profile127').rename(w/'blockprofile')
+        if blocks and label=='union':
+            from block_replay import extend as replay_blocks
+            replay_blocks(w,run,forward)
 
 
 def compare():

@@ -22,11 +22,11 @@ def witnesses(band):
     yield 127,8191,1007,list(read(HERE/'p127_local.tsv'))
 
 
-def transport(band=False):
+def transport(band=False,lower=4096,extra=()):
     E=layers(8191)
     stage={t:p for p in primes for t in E[p]}
     out={p:[0]*8192 for p in primes}
-    for target,height,rank,rows in witnesses(band):
+    for target,height,rank,rows in (*witnesses(band),*extra):
         loads=Counter()
         groups=[]
         for w,*D in rows:
@@ -64,9 +64,9 @@ def transport(band=False):
                     room[a]-=w
                     room[b]-=w
                     room[c]-=w
-            total=sum(jumps[:4096])
+            total=sum(jumps[:lower])
             best=out[p]
-            for h in HEIGHTS:
+            for h in range(lower,8192):
                 total+=jumps[h]
                 best[h]=max(best[h],(total+capacity-1)//capacity)
     return out

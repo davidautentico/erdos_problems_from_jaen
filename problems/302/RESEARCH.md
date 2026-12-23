@@ -963,3 +963,48 @@ This is more informative than simply doubling the interval.
 
 Queue the prime-127 result after the prior stage-89 note.
 The new note has no website receipt yet.
+
+## 2026-12-23 · Height blocks and joint transport
+
+The shared-products submission returned HTTP 400 at 17:55:59
+and 18:06:34 UTC. The latter was after the 17:06 receipt aged
+past one hour. Both responses explicitly cited the five-per-hour
+limit. Neither issued a receipt. Keep 302-shared next in the
+problem queue and preserve the existing receipts.
+
+See [the block study](proofs/blocks.md). The diagnostics cover
+every height from 1782 through 8191. Restricting the covers by
+assigning each new uncovered edge to one selected vertex, together
+with 132 smaller covers, raises the unconditional lower bound on
+f(8191) to 6734. Joint integer transport with 75 further families
+gives 6734 through 6802 at 8191 and maximum interval width 83.
+The verifier reproduced both input lists exactly from the saved
+upstream profile. Three adversarial reviewers checked the cover
+restrictions, integer charges, input matching, group logic, replay
+wiring and finite statistics. The text now distinguishes the
+cofactor upper bound 90 from the attained maximum 88.
+
+The most changed samples occur at heights 2816 through 3071.
+The greatest sum of local rank increments occurs at 6912 through
+7167. Neither statistic measures the density effect. Across all
+4,150 local regular increases the last affected prime is 103.
+
+Omitting each residue class of eight blocks separately still
+leaves the old optimistic comparison below target. Thus there
+is no single decisive 256-height block in that test. Both broad
+ranges are necessary relative to the prime-89 baseline. The
+new combined method floor is 0.827311386290679, leaving at most
+184.601132481 per million of optimistic margin. The actual
+conditional ceiling is **0.828122803969262**, missing the target
+by 626.816546102 per million. The subsequent reverse pass with
+the saved prices returned zero increases. We ran the six new
+forward integrations using saved intermediates. Upstream
+hypotheses remain conditional.
+
+Next, measure the first prime where each improved rank loses
+to a competing split. At heights 2816 through 3071 and 6912
+through 7167, test a joint weighted certificate which includes
+the winning split's two child ranks as constraints, plus
+crossing edges. Require a strict improvement at the first
+lost stage before expanding the search. Queue 302-blocks after
+302-p127. No receipt yet for this study.
