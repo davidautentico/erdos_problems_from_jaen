@@ -30,6 +30,8 @@ The [follow-up on rational slopes](proofs/slopes.md) shows that a search near ta
 
 Two further notes examine [the divisor moment and dependency graph](proofs/moments.md) and [absolute Fourier estimates](proofs/frequencies.md). They identify obstacles to uniform upper bounds. The [research log](RESEARCH.md) records the source comparisons, objections and remaining problem.
 
+**Signed cancellation and reweighting.** [Splitting by reduced denominator](proofs/denominators.md) can create opposing contributions larger than any fixed power of $\log n$ even after summing each part with its sign. The [oscillation proof](proofs/oscillation.md) treats both signs and finite families. On a shorter scale the examples occur inside [actual gaps](proofs/empty.md). A separate [variance calculation](proofs/variance.md) keeps the frequencies together and gives the optimal exponent $0.16656\ldots$ for the raw variance divided by interval length over a full period, allowing arbitrary fixed nonnegative divisor weights of normalized mean. Neither method settles the maximum.
+
 After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The external verdict is pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
@@ -63,3 +65,12 @@ python3 problems/693/code/moments.py
 The first script tests the residue labels, a finite CRT packing, both branches of the scale argument and gap witnesses. Its final line gives 709581600 as the first qualifying integer at or above 204800 for level 32. The second reconstructs 65,735 divisor tuples, computes the weighted moment through 512 (280.265489 rounded) and checks 12,450 graph and length combinations. The proofs do not depend on these examples.
 
 Run `python3 problems/693/code/blocks.py` for the floating-point Fourier diagnostic. Each row gives the endpoints, target type, normalized direct tent sum, signed and absolute nonconstant contributions, a tail bound and signed blocks ending at successive powers of two. This is an experiment only.
+
+### Denominator sums and divisor weights
+
+```sh
+python3 problems/693/code/denominators.py
+python3 problems/693/code/variance.py
+```
+
+The first script tests local sieve factors and enumerates intervals in the upper half of the quadratic range. For each length with empty intervals it reports the minimum and maximum contribution from $q\le n$ among them, with the corresponding starts. It compares exact rationals and rounds for display. The second script checks 55 full-period variances by enumeration and bounds the optimal variance at 15 finite parameter pairs using supporting planes. The lower and upper endpoints are rounded outwards. The final column uses equal probability weights and is rounded to nearest.

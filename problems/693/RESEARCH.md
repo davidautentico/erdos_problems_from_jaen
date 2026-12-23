@@ -131,3 +131,53 @@ A smoother alternative recovers a shorter rigorous test. Both the reviewer and I
 ## 2026-12-23 16:44:58 UTC · Website receipt for 693-gaps
 
 The [submission form](https://erdosproblemaday.com/submit) accepted the partial result at [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) under David Rosa with AI assistance disclosed. HTTP 200 confirmed queue receipt `c566s4`. External review is pending. The [submission page](https://erdosproblemaday.com/submission/c566s4) may become available upon publication. Do not resubmit this revision.
+
+## 23 December 2026 · Keeping the signs and optimizing the weights
+
+**Status.** The maximum-gap question remains open. The following partial results were obtained after receipt `c566s4` and are outside that submission. They concern two distinct attempts to establish uniform positivity.
+
+### Signed sums over reduced denominators
+
+Reducing the frequencies of all the divisibility indicators first gives a finite Ramanujan sum expansion. I tested whether one can get a uniform lower bound by adding separate lower bounds for the low and high denominators. In [the first note](proofs/denominators.md) the two parts retain every sign. For any fixed nonconstant nonincreasing cutoff and every integer length $1\le H\le(\log n)^C$, some interval in the upper half of the quadratic range has low contribution at least
+
+$$
+B_n=\exp\left(\frac{\log n}{100\log\log n}\right)
+$$
+
+and high contribution at most $-B_n$. The actual divisor count is at most $(\log n)^{C+5}$. The minimum low contribution is at most a constant times $H$, so the separate lower bounds cannot add up to a positive number. This covers smooth monotone cutoffs too. It leaves open estimates that couple the parts on the same interval.
+
+The mechanism is a product $Auv$ where $A$ has many prime factors very close to one another and $u,v$ are larger primes in two prescribed ranges. Divisors coming from half the prime factors of $A$ give many contributions of the same sign. Möbius inversion and [the Mertens function estimate](https://webpages.charlotte.edu/aroy15/image/krr-class.pdf) control the other layers. Recombining all terms simply recovers the original strict divisor indicator.
+
+I then allowed fixed signed weights of bounded variation constant near zero. [The oscillation argument](proofs/oscillation.md) uses the [Riemann–von Mangoldt zero count](https://mathworld.wolfram.com/Riemann-vonMangoldtFormula.html) and [Landau's argument](https://mathworld.wolfram.com/LandausOscillationTheorem.html). A nonconstant weight modulo equality almost everywhere gives both signs. For finitely many weights independent modulo constants the convex hull contains a ball of radius $B_n$. The statement about convex combinations gives no simultaneous prescription on one interval.
+
+### Testing on genuine gaps
+
+[The empty interval proof](proofs/empty.md) forces the actual count to vanish for $H\le(\log n)^{\delta-\epsilon}$, where $\delta=0.08607\ldots$ and $0<\epsilon<\delta$. There are at least $n^{29/16+o(1)}$ starts in each single-direction construction, possibly overlapping. The conditional probability of a hit at each neighboring shift is at most $(\log n)^{-\delta+o(1)}$ when sampling the two large primes. The proof uses a prime-factor split, even inclusion-exclusion and the fixed-rectangle estimate for [modular hyperbolas](https://arxiv.org/pdf/1103.2879#page=14). The multiplication-table context comes from [Ford](https://arxiv.org/abs/math/0607473) and [Koch](https://doi.org/10.5281/zenodo.25129874).
+
+The union bound loses control once the number of shifts exceeds this probability scale. The construction gives no improvement to our maximum-gap lower bound. In particular the larger lengths in the first note only have a small **total count**, which need not vanish.
+
+### Keeping all frequencies together
+
+I next optimized nonnegative weights on the divisors themselves. [The variance note](proofs/variance.md) adapts [de la Bretèche, Munsch and Tenenbaum, Theorem 1.1 and §2.2](https://arxiv.org/pdf/1906.12203#page=2) to the strict dyadic range and the covariance of interval counts. The latter vanishes for common divisors dividing $H$. Restricting the lower-bound test to primes greater than $2H$ shows that this loss leaves the exponent unchanged.
+
+With mean normalized to $H$, the smallest raw mean square about $H$ is $H(\log n)^{0.166563\ldots+o(1)}$ on a full common period or on any block of at least $40n^2$ consecutive starts. For blocks of at least $n^2/4$ we prove only the upper estimate. [Koch's Theorem 1](https://doi.org/10.5281/zenodo.25129874) gives a better typical waiting-time exponent in the initial segment. The point here is the precise limitation on this class of estimates. Dividing the optimal mean square by $H^2$ cannot exclude even one missed start on the longer blocks at any fixed polylogarithmic length.
+
+### Experiments and adversarial review
+
+- [Exact denominator checks](code/denominators.py) compare two expansions for $4\le n\le24$, $H=1,2,3$ and test 16 local residue products. For $n=811$, $H=8$, there are 7,259 empty starts. With the cutoff $q\le n$, the minimum is about $-0.404823$ at 632532 and the maximum about $4.176625$ at 360345. For $H=16$ the 95 empty starts all have positive low contribution. These finite lengths lie outside the empty interval theorem's range.
+- [Variance checks](code/variance.py) match 55 full-period enumerations. At $n=811$, $H=8$ the optimal variance divided by $H$ lies in $[2.424338,2.560960]$. Equal weights give approximately $3.504115$. The finite bounds use convexity and exact arithmetic.
+- Two adversarial AI reviewers checked the proofs. I corrected a one-sided inequality for the minimum, gave a direct Fourier verification of the fixed-rectangle input, specified the two block-length thresholds and corrected the decimal for $\beta$. A reviewer independently reproduced the extrema over the 7,259 starts and reran the variance tests. The optimizer now rounds the two endpoints outwards. No mathematical objections remain from these reviews. Independent human verification is pending.
+
+### Remaining obstacle and next step
+
+The signed split loses a cancellation that can exceed every power of the logarithm. The full variance method pays for positive spikes even when the only event of interest is zero. Neither obstruction excludes a one-sided estimate. Our best uniform upper bound here is still $3\sqrt n$ in the quadratic range.
+
+### One-sided test and next step
+
+[Section 5](proofs/variance.md) counts distinct hits $N(x)$ in the next $H$ integers and tests whether $\sum_{x=n}^{n^k}\exp(-N(x))<1$. This is equivalent to the original question after a possible increase in the exponent. I tried to control the sum by direct even Bonferroni truncation. For polylogarithmic $H$ growing faster than $\log n$, the transition in the degree divided by $H$ is approximately $0.86458008$. At a fixed positive limiting ratio below it the upper bound exceeds one just from the first window. Above it the total error tends to zero, but we would need correlations of order proportional to $H$. Even after removing the initial range the required degree in the upper half cannot be $o(H/(\log n)^{\delta+\epsilon})$ when that scale diverges. Both reviewers checked the remainder and the use of Koch's theorem. I made the polylogarithmic restriction explicit. The [checker](code/variance.py) also tests the remainder inequalities with rational parameter $63/100$ for counts through 80.
+
+[Section 6](proofs/variance.md) avoids that linear degree by truncating the characteristic function of a Poisson number of random signs. For $A>k$ it gives a polynomial majorant of degree $O_A(\sqrt{H\log n})$ with total excess $o(1)$. But forward differences force **every** polynomial accurate to $n^{-A}$ on these counts to have binomial coefficients whose absolute values, weighted by the number of shift subsets, sum to more than any fixed power of $n$. A common fixed power saving per subset followed by the triangle inequality cannot certify the desired bound.
+
+Both adversarial AI reviewers checked the Poisson construction, the forward difference bound and the scope of the error estimate without outstanding objections. For the approximation background see [Aggarwal and Alman](https://arxiv.org/abs/2205.06249).
+
+**Next step.** For $j$ near $\log n$ study the aggregate count $\sum_x\binom{N(x)}j$ via a generating function before isolating individual shift sets. In particular test whether errors for adjacent orders cancel after weighting by the polynomial coefficients. The missing estimate concerns the signed total at precision below one missed start. None of the obstructions here rules out a different one-sided test or proves that a superpolylogarithmic gap exists.
