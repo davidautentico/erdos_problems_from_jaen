@@ -1980,3 +1980,101 @@ on 23 December because the daily intake cap was reached.
 There is no receipt or pending external review for this result.
 The form suggested email as an alternative. A local email draft
 was prepared and left unsent.
+
+## 2026-12-23 · Common prime divisors of competing sums
+
+[Proof](proofs/competing.md) · [Checker](code/competing.py) · [Path data](code/propagation.txt)
+
+**Relative to the previous step.** For each pin set I built the
+three lists of distinct rational sums, containing just the first
+contact, just the second, or both. The lcm through the interval
+clears all denominators. Intersect the prime divisors of the first
+two products by gcd, remove the divisors of the last product, then
+remove primes hitting the rational intersection of the first two
+lists. The survivors have a conflict with distinct rational sums
+for every pair of opposing witnesses.
+
+**Finite test.** At $M=157995$, taking the 55 path templates over
+all primes in their exact cofactor classes gives 1,110 trials.
+The third list removes 531 of 684 simultaneous hits. Of 153
+conflicts, 147 are separated. Requiring every chosen pin to
+have an unsupported neighbor and both contacts to have supported
+neighbors leaves 61 separated conflicts including the original
+55. These filters allow unused adjacencies. As a different test,
+I used each of the 357 primes once, pinned all sites forced in
+one round, and tried every live unforced pair. Of 7,908 pairs,
+319 conflict and 313 are separated, spread over 47 rows. The
+intervals were selected from a path, so these frequencies cannot
+be extrapolated.
+
+**Distance and the role of pins.** Write $L=\log M$, $u=\log L$.
+I used [Chen's terminal decomposition](https://hexagonmath.org/pdf/2611.01299v1)
+to count signed differences by the number of bounded blocks
+whose rational sums change. A remainder of arbitrarily small
+entropy absorbs the other sites. Up to any fixed multiple of
+the entropy scale, apart from $M^\epsilon$ primes, distinct
+congruent rational sums must change at least $cL$ block values.
+This works for all pin choices. At most $u^5$ blocks meet possible
+contact and endpoint requests outside a larger exceptional set
+of $o_N(M/L^N)$ primes. Comparing only the common prime divisors
+of short signed differences therefore misses a whole class of
+transitions.
+
+I tried to bound the number of possible pairs with arbitrary
+pins by a fixed power below two in the height. The maximum
+supported subset argument in §5 disproves that bound in general.
+There is a band with $\gg L^2$ separated pairs per typical row
+under varying pins in a pool of $O(L)$ sites. A version with extra
+background pins attains distance $\Theta(L)$. In the very same
+band the actual contacts all fit inside the deletion allowance
+of the mixing lemma. Free pins and pins coming from neighbors
+give very different answers.
+
+**Coverage on the actual cofactor interval.** Reserving a small
+set of prime products and conditioning the remaining rational
+values on a heavy pattern gives at most $p\exp(-u^{10})$ missing
+residues for $s(J)\ge(1+\eta)L$, uniformly after any $u^5$
+prescribed bits, with $m\le M/2$ and the same fixed height scale
+outside $o_N(M/L^N)$ primes. Splitting into two sets gives full
+coverage at $(2+\eta)L$. I adapted the
+[Fourier majorant argument of Chen, §5](https://hexagonmath.org/pdf/2611.01291v1)
+to lower this to $(2-\sigma)L$ with absolute $\sigma>0$.
+His sites $w,2w$ may not fit the interval. I used $2w,3w$ from
+three-site terminal blocks, changed the weights of their four
+values and proved a majorant with zero atom less than one half.
+At parameter $1/64$ all 192 scaled Bernstein coefficients of the
+test polynomial are positive, with minimum 990208. No numerical
+value of the resulting global $\sigma$ is asserted.
+
+**Mathematical blocker.** Section 9 applies
+[Chen's Theorem 6.1](https://hexagonmath.org/pdf/2611.01299v1)
+to singleton sites surviving truncation. Even correlated
+probability laws cannot push the two zero-atom estimates in
+this proof down to entropy $(1+o(1))L$. Near coverage still
+permits many holes, and the required joint residue at zero
+is fixed by the pins. An average over arbitrary row targets
+does not control it. The finite exclusions and
+[Peng's eventual bound](https://hexagonmath.org/pdf/2612.00039v1)
+still leave a range without a uniform argument. **#287 remains
+open.** Priority for the refinements is unconfirmed.
+
+**Next step.** Study the set of missing residues after separating
+off the small set of possible contact sites. If the joint target
+is absent, every translate obtained by subtracting an optional
+contact subset sum is absent from the private-site sumset.
+The two single hits give occupied translates at offsets $1/a$
+and $1/b$. Count these configurations of missing and occupied
+translates for the actual neighbor cofactors, first by exact
+bitsets on the 47 rows, then by bounding correlations of the
+missing-residue indicator at those reciprocal offsets. This
+targets the location of the holes left uncontrolled by §7.
+
+**Adversarial review.** A separate Codex reviewer identified a
+missing pin budget in the interpretation of the coverage result.
+I restricted that inference to at most $u^5$ prescribed positions
+including both contacts, specified the height range and clarified
+the exceptional set. The reviewer rechecked the changes, all
+proof sections and dependencies, independently recovered every
+finite table entry from the path data and reproduced the Bernstein
+minimum by exact interpolation. No objections remain in this AI
+review. There is no claim of independent human verification.
