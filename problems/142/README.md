@@ -406,6 +406,7 @@ The tracker published nine more AI reviews on 23 December 2026. Each verdict cov
 | Adaptive and weighted trace covers | [9da978e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9da978e57b94a01ba4ed02b71f77c844d96d5d8a/problems/142) | Pending · `42r6nf` |
 | Sparse restrictions and sample-wise cuts | [ed99e28](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ed99e2845363accd59fd9827ec468e2c38b71951/problems/142) | Pending · `5ca3cd` |
 | Repeated steps on isolated pairs | [7bde747](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7bde7472ee3665cfff4b383b5f767e9ab5495bb1/problems/142) | Pending · `3kghvu` |
+| Residue completion entropy and capped ratios | [6197202](https://github.com/davidautentico/erdos_problems_from_jaen/tree/6197202b23183fb4dd7d96b8bf13625eaadff2d5/problems/142) | Pending · `hdcmqe` |
 
 **Counting convention for [6whtv7](https://erdosproblemaday.com/submission/6whtv7).** The review describes $\Phi$ using disjoint progressions. The [definition](proofs/extension-cubes.md) and [histograms](code/small_maxima.txt) count all progressions of a fixed step, allowing overlaps, then maximize over steps. For $k=3$, $n=4$ and $X=\varnothing$, both $(1,2,3)$ and $(2,3,4)$ are available. Here $\Phi=2$ and the largest disjoint family has size one. The review reports independent histogram checks through $n=18$ and a rerun of the submitted program through $n=40$.
 
