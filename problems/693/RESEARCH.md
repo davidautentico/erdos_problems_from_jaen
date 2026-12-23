@@ -181,3 +181,9 @@ The signed split loses a cancellation that can exceed every power of the logarit
 Both adversarial AI reviewers checked the Poisson construction, the forward difference bound and the scope of the error estimate without outstanding objections. For the approximation background see [Aggarwal and Alman](https://arxiv.org/abs/2205.06249).
 
 **Next step.** For $j$ near $\log n$ study the aggregate count $\sum_x\binom{N(x)}j$ via a generating function before isolating individual shift sets. In particular test whether errors for adjacent orders cancel after weighting by the polynomial coefficients. The missing estimate concerns the signed total at precision below one missed start. None of the obstructions here rules out a different one-sided test or proves that a superpolylogarithmic gap exists.
+
+## 23 December 2026 · Follow-up prepared for external review
+
+The four notes, two checkers, README and research log in [revision 7bc3bea](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7bc3beaab05251266f5a70ebc6f3aaf8d5e5f7ba/problems/693) matched the public copies byte for byte. The follow-up `693-denominators` is a separate partial entry under David Rosa with AI assistance disclosed. It covers only the work after `c566s4`. Its status is **prepared, unsent**. No second receipt exists.
+
+The website imposed an hourly limit during the earlier batch. The next queue run is scheduled for 24 December 2026 at 01:30 Europe/Madrid, with further checks every six hours subject to intake limits. Earlier entries have priority. The confirmed `693-gaps` submission is excluded from retries. No email was sent.
