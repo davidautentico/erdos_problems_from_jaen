@@ -32,6 +32,8 @@ Two further notes examine [the divisor moment and dependency graph](proofs/momen
 
 **Signed cancellation and reweighting.** [Splitting by reduced denominator](proofs/denominators.md) can create opposing contributions larger than any fixed power of $\log n$ even after summing each part with its sign. The [oscillation proof](proofs/oscillation.md) treats both signs and finite families. On a shorter scale the examples occur inside [actual gaps](proofs/empty.md). A separate [variance calculation](proofs/variance.md) keeps the frequencies together and gives the optimal exponent $0.16656\ldots$ for the raw variance divided by interval length over a full period, allowing arbitrary fixed nonnegative divisor weights of normalized mean. Neither method settles the maximum.
 
+**What consecutive orders determine.** The [moment recovery note](proofs/orders.md) starts with the actual histogram of hits in windows of length $H=\lceil(\log n)^C\rceil$. For every fixed $C>1$, even exact aggregate moments through more than any constant times $\log n$ can be shared by an integer histogram with additional empty windows. The alternative histogram is not known to be realizable by divisors. For $1<C\le1+\delta$, $\delta=0.08607\ldots$, the least order determining the empty count among nonnegative integer histograms is $(\log n)^{(C+1)/2+o(1)}$. The proof also gives a recovery threshold with additional data for larger $C$.
+
 After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The external verdict is pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
@@ -74,3 +76,7 @@ python3 problems/693/code/variance.py
 ```
 
 The first script tests local sieve factors and enumerates intervals in the upper half of the quadratic range. For each length with empty intervals it reports the minimum and maximum contribution from $q\le n$ among them, with the corresponding starts. It compares exact rationals and rounds for display. The second script checks 55 full-period variances by enumeration and bounds the optimal variance at 15 finite parameter pairs using supporting planes. The lower and upper endpoints are rounded outwards. The final column uses equal probability weights and is rounded to nearest.
+
+### Consecutive moments
+
+Run `python3 problems/693/code/orders.py`. The two samples use all starts from $n$ through $n^2$, and starts whose windows lie wholly in $[n^2/2,n^2]$. At order $j$ the script displays the next-to-current ratio for the aggregate moments and for the errors after subtracting the independent model with the observed hit rate. These ratios use $p=1$. After the vertical bar are the last matched order, number of added empty windows, product exponents, stride and reciprocal truncation degree. The finite search provides witnesses without claiming optimality. The script also checks the discrete polynomial identities and a separate example with exponentially weighted counts. Its final tables compare the two halves of each window and compute an upper bound valid for all positive weights of the form $z^{N(x)}$.

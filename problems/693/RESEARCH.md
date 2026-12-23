@@ -187,3 +187,56 @@ Both adversarial AI reviewers checked the Poisson construction, the forward diff
 The four notes, two checkers, README and research log in [revision 7bc3bea](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7bc3beaab05251266f5a70ebc6f3aaf8d5e5f7ba/problems/693) matched the public copies byte for byte. The follow-up `693-denominators` is a separate partial entry under David Rosa with AI assistance disclosed. It covers only the work after `c566s4`. Its status is **prepared, unsent**. No second receipt exists.
 
 The website imposed an hourly limit during the earlier batch. The next queue run is scheduled for 24 December 2026 at 01:30 Europe/Madrid, with further checks every six hours subject to intake limits. Earlier entries have priority. The confirmed `693-gaps` submission is excluded from retries. No email was sent.
+
+## 23 December 2026 · Cancellation between consecutive orders
+
+**Status.** The absolute polylogarithmic bound for #693 remains open. The [new proof](proofs/orders.md) identifies a loss of information even if consecutive orders are known exactly and combined before estimating them. The original signed tail remains undetermined. The [catalogue](https://www.erdosproblems.com/693) and [working report](https://erdosproblemaday.com/report/693) were checked again.
+
+### What the moments determine
+
+Write $L=\log n$, $R=\log L$, $\delta=0.086071\ldots$ and $H=\lceil L^C\rceil$ for fixed $C>1$. Let $N(x)$ count distinct hits among $x+1,\ldots,x+H$ and $h_r$ count starts $n\le x\le n^k$ with $N(x)=r$. The order $j$ aggregate is $M_j=\sum_r h_r\binom rj$. At $p=1$, the complete sum of $(-p)^j M_j$ counts empty windows. At $p=1-e^{-1}$ it gives the earlier exponential test.
+
+The first $J+1$ moments of the **actual divisor data**, including the total number of starts, agree exactly with those of a nonnegative integer histogram having as many as $n^{1-o(1)}$ additional empty windows, where
+
+$$
+b=\lfloor H/\sqrt R\rfloor,\qquad
+J=\left\lfloor\min\left(\sqrt{bL}/R, L^{1+\delta/2}\right)\right\rfloor.
+$$
+
+In particular $J/L\to\infty$. The difference in the two full signed tails can be $n^{1-o(1)}$ at either value of $p$. No manipulation of these exact orders using just nonnegativity and integrality can rule out a single empty window. The second histogram need not come from overlapping windows or any divisor set. It gives no counterexample to Erdős.
+
+The proof finds $n^{1-o(1)}$ occurrences of every count from $a=\lceil H/(L^\delta R)\rceil$ through $b$. On short ranges near $qn$ the divisor test is exactly a cofactor test in $(q/2,q]$. Truncating the part with prime factors at most $q$ transfers the periodic mean to blocks of length $n^{1/\sqrt R}$ up to rounding. Varying $q$ and using the unit steps of the window count then gives the multiplicity. For the integer perturbation, a product of factors $1-z^i$ with rounded triangular exponents has a high-order zero at one. Multiplying by a truncated reciprocal clears the unwanted low powers while preserving constant coefficient one. This adds empty windows and leaves the moments unchanged.
+
+For $1<C\le1+\delta$ the least order determining $h_0$ among nonnegative integer histograms on $0,\ldots,H$ with the given moments is $L^{(C+1)/2+o(1)}$. For every $C>1$, if counts outside $\{0\}\cup[a,b]$ are supplied as well, the exponent is $\min((C+1)/2,1+\delta/2)$. The upper arguments use a discrete orthogonal polynomial and Chebyshev extrapolation. These recovery bounds assume access to exact moments. They supply no arithmetic formula for their values.
+
+### Routes tried
+
+1. **Pair adjacent terms.** For mean $\mu$ and fixed $0<p\le1$, the next magnitude divided by the current one is at least $p(\mu-j)/(j+1)$. Through $d=o(\mu)$ a signed block is dominated by its last term. In the upper half of the quadratic range $\mu\asymp H L^{-\delta} R^{-3/2}$. This rules out substantial direct cancellation near $j\asymp L$ there when $C>1+\delta$.
+2. **Subtract an independent model.** With the global observed density, at orders $j\ge cL$ the model contributes less than any fixed inverse power of $n$ relative to the actual moments. Dense initial windows alone force this. The errors in contiguous blocks through $d=o(H)$ again have the size of the final term. This result leaves open a model fitted to a smaller range.
+3. **Take a logarithm.** The logarithm of $G(e^u)$, with $G(z)=\sum_r h_r z^r$, has a singularity within $O_k(L/H)$ of zero on the full sample. A single Taylor expansion cannot reach $u=-1$. On the upper half a zero-free disk of radius $O(L^{1+\delta} R^{7/2}/H)$ with a sufficiently large constant would suffice. The proof gives an explicit radius. We have no such zero exclusion there.
+4. **Change the center using real weights.** On $M$ starts, weight each by $e^{-tN(x)}$ and let $V(t)$ be the resulting variance. Integrating the second logarithmic derivative shows that an empty start forces $V(t)\ge\mu^2/(2\log M)$ somewhere in $0\le t\le2\log M/\mu$. A selected set of genuine starts and an integer histogram with the same first $J+1$ moments fall on opposite sides of this test. The perturbation also changes the full sample's exponential sum at the new center by up to $n^{1-o(1)}$.
+
+### Sources, finite checks and adversarial review
+
+[Ford (1.1)](https://www.ford126.web.illinois.edu/wwwpapers/hxy2y_2012.pdf#page=1) supplies the density, and [Ford, Theorem 2](https://arxiv.org/pdf/math/0401223#page=6) supplies the proportional-interval lower bound used in the upper half. [Borwein, Dobrowolski and Mossinghoff, §4.1](https://annals.math.princeton.edu/wp-content/uploads/annals-v166-n2-p02.pdf#page=10) survey small products. Our note derives the bounds with the required initial gap. Priority over all literature has not been established.
+
+Run `python3 problems/693/code/orders.py`. Direct division and marking agree through 40. The checker verifies 528 discrete polynomial identities, reciprocal products and signed evaluations in exact arithmetic. For $n=811$, $H=64$ there are no empty windows in either sample.
+
+| Sample | Starts | Last order matched | Extra empty windows | $M_7/M_6$ | Error ratio at 6 |
+|---|---:|---:|---:|---:|---:|
+| Full quadratic | 656,911 | 7 | 1 | 4.7577 | 8.6993 |
+| Upper half | 328,798 | 5 | 10 | 2.6760 | 3.8528 |
+
+The ratios are rounded and the histograms are exact. The finite upper-half example gives no asymptotic ambiguity theorem there. A separate synthetic example preserves moments through seven while the variance at base $1/14$ changes from below $10^{-9}$ to above 48. It illustrates the sensitivity of the change of center.
+
+Two adversarial AI reviewers checked the arithmetic, integer construction, ratios, zero bounds, variance criterion and both recovery proofs. I clarified the Taylor radius and its hypotheses, added the explicit estimate for the exponential tail and separated the global and restricted claims. A reviewer independently reconstructed both $n=811$ examples by cofactor enumeration, binary searches and ordinary power sums, and checked the discrete norms. No open mathematical objections remain from these reviews. Human review is pending.
+
+### Pair experiment and remaining blocker
+
+I then split the upper-half windows into adjacent halves with counts $A,B$. With weight $z^{A+B}$ on each start, the variance is the sum of the two variances plus twice the covariance. [Section 8](proofs/orders.md) groups pairs of starts by total count $r$ across their two windows. The conditional mean of half the squared difference of the window counts, denoted $V_r/D_r$, bounds the variance after taking the maximum over $r$. This checks an entire continuum of positive bases by finite integer arithmetic.
+
+For $n=811$, $H=64$ the maximum is $222591935/18793326<12$, strictly below the threshold of about $19.07$. All covariance coefficients are nonpositive. At $H=32$ the covariance changes from about $-0.22471$ at $z=1$ to $+0.14842$ at $z=1/4$. A universally nonpositive covariance cannot be assumed. A reviewer independently reproduced the coefficient maximum at total 59 by convolution and verified both covariance signs. The finite computations give no asymptotic variance bound.
+
+**Blocker.** The exact global ambiguity uses starts near $n^{1+o(1)}$. It cannot simply be transferred to $[n^2/2,n^2]$. Even there, the raw consecutive orders grow too quickly near $\log n$, and the sign of the covariance is unreliable. The missing estimate concerns pairs in which the counts differ substantially despite a small total. Neither the average count nor its variance at zero tilt controls such pairs at the required precision.
+
+**Next step.** For the upper half, separate the pairs with $|N_i-N_j|>\mu/\sqrt{2\log M}$ at each total $r$. The remaining pairs contribute at most $\mu^2/(4\log M)$ to the tilted variance. Bound the weighted contribution of the separated pairs by less than the other half of the threshold, uniformly for $e^{-2\log M/\mu}\le z\le1$. This requires an arithmetic estimate for their frequency. A proof for this sample would still leave the other ranges and the common exponent to handle.
