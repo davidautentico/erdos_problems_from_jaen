@@ -33,6 +33,7 @@ of the guaranteed coefficient, without assuming convergence.
 | Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
 | Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
+| Can relative colors remove the dependency obstruction? | The directed minimum on affine lines is $h^D-h$. The cyclic method retains the same second term under the stated lopsided criterion. | [Proof](proofs/intersections.md) and [checks](code/intersections.py) |
 | How few nearly monochromatic progressions can a coloring have? | Explicit bound for $\log k\ge48$ and a matching limit on the second term for the method | [Proof](proofs/robust.md) and [checks](code/robust.py) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
@@ -223,6 +224,18 @@ improves the error term. [Section 7](proofs/robust.md#7-lower-bounds-from-actual
 shows why optimizing the same local probability bounds cannot
 improve the coefficient $7/4$ of $\log L$.
 
+The [dependency analysis](proofs/intersections.md) extends this
+obstruction beyond counting every shared variable. Relative colors
+make a pencil of lines independent, but a triangle can violate the
+lopsided condition. In the actual construction, the same parameter
+ceiling holds for arbitrary directed lopsided neighborhoods with
+the usual product criterion and the specified input laws, including
+certain dependent blocks. With independence on all sets allowed
+by the input graph, [§7](proofs/intersections.md#7-allowing-increases-in-the-conditional-probabilities)
+also treats increased conditional probabilities. The
+[sampling argument](proofs/intersections.md#8-sampling-without-replacement)
+extends this to uniform fixed totals. The density itself remains open.
+
 [Proof and comparison lower bound](proofs/bound.md) · [Exact arithmetic checks](code/check.py)
 
 For every $c<1/4$ and all sufficiently large $k$, one periodic coloring
@@ -268,6 +281,7 @@ From the repository root with Python 3.12 and no third-party packages, run
 ```sh
 python3 problems/1186/code/check.py
 python3 problems/1186/code/robust.py
+python3 problems/1186/code/intersections.py
 python3 problems/1186/code/windows.py
 ```
 
@@ -448,6 +462,7 @@ The local reruns above do not change the site's verdicts.
 
 | Submission | Site verdict | Scope | Revision |
 | --- | --- | --- | --- |
+| Nearly monochromatic progressions | QUEUED | Receipt `xjqjyc` for the effective cutoff and the previous local estimates. | [fbbbbd8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/fbbbbd8a8b630f8cc82e6c5f8e9a89403ca0484b/problems/1186) |
 | [Consistent pairs and triples](https://erdosproblemaday.com/submission/p8gz2c) | VERIFIED | Method ceiling and local laws. The $UV\ge36$ application uses the earlier 185-term search. | [5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186) |
 | [185-term search and joint constraints](https://erdosproblemaday.com/submission/3qa62p) | PARTIAL | Packing and ceiling checked. Searches giving $A(183;5)\ge5$ and $A(185;5)\ge6$ were not rerun by the site. | [842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186) |
 | [Singleton classification](https://erdosproblemaday.com/submission/qfxk3c) | PARTIAL | Confirmed through 181 and $\delta_5>2.51\cdot10^{-5}$. The 182 run was unfinished at the site. | [4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186) |

@@ -1662,3 +1662,109 @@ Test the resulting dependency criterion first on two intersecting
 pencils of lines over a small prime field. A smaller graph must
 justify independence from a whole family of nonneighbors.
 Pairwise independence alone would leave this step unproved.
+
+## 2026-12-23 · Relative colors and intersecting progressions
+
+The [new proof](proofs/intersections.md) tests the dependency
+criterion suggested above. We used the negative dependency
+formulation of [Lu and Székely](https://people.math.sc.edu/lu/papers/randinj.pdf).
+The starting point is still the [cyclic construction](proofs/bound.md)
+and the [effective estimates](proofs/robust.md). No priority claim
+is made for the general probability observations.
+
+### What the change of variables buys
+
+A root color and signs along a tree give independent coordinates.
+A pencil of lines through one point can be handled without any
+dependencies. For ordinary dependency on a linear hypergraph the
+component condition is exact for nonconstant equal-weight two-sided
+tests. The proof uses the shortest chain between two points of a test.
+For the lopsided condition an odd cycle is enough to force a neighbor.
+
+In the affine space of dimension $D$ over a field of order $h$,
+the minimum directed neighborhood size for lines is $h^D-h$, a
+saving of precisely $1/h$ of the former count. Symmetric ordinary
+neighborhoods require a strictly larger maximum. On the cyclic
+group we can still force enough triangles to retain the
+$L/4-(7/4)\log L+O(1)$ parameter ceiling, even for word-by-word
+choices between splitting tails and keeping them together.
+The theorem permits correlated inputs within the limits of §3.
+It does not bound the true optimum over colorings.
+
+### Failed approaches and repairs
+
+1. Deleting all single intersections fails on three lines. The
+   conditional shift is $1/36$ in the three-point example. For a
+   four-cycle it is negative. Pairwise independence misses both.
+2. Simply counting constant outer words through one key fails for
+   lopsided dependency because the correlations have the wrong
+   sign. A mixed word crossing a color boundary reverses the sign.
+3. An adversarial input graph can spoil every step through a chosen
+   point by relating the bands of $i$ and $2i$. Count bad anchors
+   before choosing the mixed progression. This leaves every one
+   of its positions usable, including whichever one is more likely
+   to flip conditional on failure.
+
+### Reproduction and internal review
+
+Run [intersections.py](code/intersections.py) with Python 3.10+.
+All 24,768 candidate neighborhoods in the two small planes matched
+the ordinary component criterion. Both directed minima, five cycle
+shifts, 12 choices of triangle targets and splitting, 200 weighted
+tests and 156 mixed and constant event comparisons passed. A finite
+model of the bad-anchor issue retained at least 74 constant words
+per selected anchor. These checks are independent of the proof.
+
+Two AI reviewers read the argument independently. Both identified
+the need to trim the two runs explicitly to exactly $R$ sites in
+the count of bad anchors. Both checked the correction, the longer
+cycles and the extension to splitting events separately by word.
+One also tested the program and enumerated 48 triangle cases
+independently. No internal mathematical objection remains.
+
+### Allowing increases in conditional probabilities
+
+For three-point lines the relative shift is $1/9$ on a triangle.
+The mere strictness of the lopsided condition looked like a
+possible weakness. Conditioning on many triangles attached at one
+pair of sites only biases their relative color. It need not make
+the whole base word fail. Attaching them along a spanning tree
+makes the edge odds multiply. The obstruction in §7 survives
+conditional budgets with a fixed margin below one for the combined
+outer test, and even an $e^{Ck}$ factor on exceptional probabilities.
+Here the input independence assumption applies to all independent
+sets of the input graph. The bounds on the degree of that graph
+are unchanged. Exact enumeration with three-point lines gives
+conditional failure $25/81$ for one triangle per tree edge and
+$625/1681$ for two, against an unconditional $1/4$.
+
+### Uniform totals and current limit
+
+Choosing exactly half the labels and a fixed number of keys
+without replacement invalidates the sparse input graph assumptions.
+A first attempt to compare probabilities in total variation
+would not control conditioning on very rare events. Instead §8
+uses a uniform multiplicative likelihood comparison on a smaller
+family of triangles. There are enough keys of each type because
+any successful second stage must hit many consecutive constant
+progressions. The same parameter ceiling survives. A direct count
+of 7,274 fixed-total patterns agreed with the falling factorial
+formula. Two readers checked the two conditional arguments.
+
+The obstruction is specific to the stated proofs and laws. The
+growing-length problem remains open. The next concrete test is
+to change the **events** themselves. For a fixed prime return
+line, replace every parametrized imbalance test by one event on
+its orbit under affine reparametrization. Compute the second-order
+coefficient of this union under fair signs and test whether a
+triangle of such orbit events still forces a neighbor. If that
+coefficient vanishes, test the first nonzero higher-order term.
+For a general grouping, the present per-word budgets need not
+apply to the union.
+
+### Submission of the previous result
+
+The form initially rejected the [effective upper bound](proofs/robust.md)
+at the hourly limit. On 23 December at 18:06:27 UTC the retry
+returned receipt `xjqjyc` for [revision fbbbbd8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/fbbbbd8a8b630f8cc82e6c5f8e9a89403ca0484b/problems/1186).
+This is a queue acknowledgment. Review is pending.
