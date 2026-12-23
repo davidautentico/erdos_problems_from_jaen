@@ -1058,3 +1058,46 @@ load convention and typesetting. They independently checked
 the certificates, fractional comparison, transition counts,
 closure outputs and exact arithmetic of all three integrations.
 Queue 302-lost after 302-blocks. No receipt yet for this note.
+
+## 2026-12-23 · Unchanged prime runs
+
+The [study](proofs/runs.md) found 2,831 unchanged runs spanning
+25,608 points. The largest sum of gaps to explicit cover sizes
+is 807 over primes 67 through 127 at height 5922. No additive
+density interpretation is valid. At that height the rounded
+one-hit and two-hit optima are certified exactly for stages 61
+through 127. The last optimum is 764, against at most 720 if
+crossings after 61 are omitted, and the previous profile is 769.
+The positive-weight check rejected one negative coefficient
+from numerical rounding at stage 83. The search now discards
+nonpositive weights and the corrected witnesses pass.
+
+The 154 new families raised 2,443 previously unchanged regular
+points after transport and local closure. The resulting ceiling
+is **0.828122588268078** conditionally. The remaining gap is
+626.600844918 per million. All five integrations used saved
+upstream intermediates. Three adversarial reviewers independently
+checked the local comparison, the runs, 3,053 explicit covers,
+101 fractional vectors, weighted families and integrated totals.
+The upstream hypotheses remain conditional.
+
+The decisive obstruction is the fractional method floor
+0.828108791367845. Even all one-hit and two-hit families over
+every integer height 1782 through 8191 and stages 29 through 127
+cannot reach the target with the specified subsequent transfers.
+For arbitrary kinds of rank certificates at stages 59 through
+127 plus all previous loss locations, the integral cover test
+leaves 24.530460807 per million of apparent room.
+
+Next, at height 5922 start with the prime-127 fractional witness
+and search for small induced subgraphs needing at least three
+hits whose fractional mass is below three. Certify the integer
+cost by exhaustive branching. Add the violated constraints,
+iterate, and require a rounded bound above 769 there before
+scaling the search. These constraints are outside the proved
+two-hit limitation.
+
+The form was accessible at 19:56 UTC. The five 19:38 UTC
+receipts were still within its stated one-hour limit, so no
+duplicate or premature POST was made. Keep 302-p127, 302-blocks,
+302-lost and 302-runs in that order. No new receipt this round.

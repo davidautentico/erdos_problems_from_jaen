@@ -25,12 +25,15 @@ def checks(w,full=False):
         repaired(B,w/label,label=='wide')
 
 
-def extend(w,run,forward):
+def extend(w,run,forward,*,runs=False):
     checks(w,True)
     for label in ('cap','direct','wide'):
         merge([w/'testblock',w/label],w/'lostmerged')
         run('integrallost',[forward,w/'trace',HERE/'carry.tsv',w/'lostmerged',w/'samplelost','3'])
         assert jp.records(w/'integrallost')==jp.records(HERE/f'lost_{label}.tsv')
+    if runs:
+        from runs_replay import extend as replay_runs
+        replay_runs(w,run,forward)
 
 
 def compare():

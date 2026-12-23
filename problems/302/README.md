@@ -38,6 +38,7 @@ Every forbidden triple must lose at least one member. A set of omitted integers 
 | [Transport through prime 127](proofs/p127.md) | $\alpha\le 0.828122932846870$ conditionally | Unconditional intervals for every height 4096 through 8191. At the endpoint $6731\le f(8191)\le 6802$. |
 | [Height blocks and joint transport](proofs/blocks.md) | $\alpha\le 0.828122803969262$ conditionally | $6734\le f(8191)\le6802$ unconditionally. No single block is essential in the previous optimistic comparison. |
 | [Lost transitions and joint certificates](proofs/lost.md) | $\alpha\le 0.828122688792980$ conditionally | $T_{41}(2906)\ge297$ unconditionally. Ignoring crossing edges limits the specified certificate class to 290. |
+| [Unchanged prime runs](proofs/runs.md) | $\alpha\le0.828122588268078$ conditionally | Exact rounded two-hit optima at height 5922. The method floor is 0.828108791367845 under fixed transfers. |
 | [Proposed combination](proofs/overlap.md#3-a-sufficient-condition-on-iterations-14-17-and-23) | **Target only** $\alpha\le 0.827495987423160$ | The allowable loss is 4.354616974 omissions per million. This has yet to be proved. |
 
 The audit excludes vertices in triples whose prime factors after dividing out the common gcd are all at most 160,000. It also excludes vertices with at least two prime factors in $(257,160000]$, counted with multiplicity. These exclusions account for the identified internal ranks from iteration 23. The remaining inherited omissions still need to be located.

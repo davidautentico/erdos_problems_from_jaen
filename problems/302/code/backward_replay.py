@@ -24,7 +24,7 @@ def extend(w,run,forward,reverse,*,wide=False):
             assert not (w/'reverse2047').stat().st_size
             if wide:
                 from p89_replay import extend as replay_wide
-                replay_wide(w,run,forward,reverse,next_band=wide if wide in ('p127','blocks','lost') else False)
+                replay_wide(w,run,forward,reverse,next_band=wide if wide in ('p127','blocks','lost','runs') else False)
 
 
 def compare():

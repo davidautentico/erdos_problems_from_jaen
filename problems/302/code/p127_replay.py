@@ -37,7 +37,7 @@ def extend(w,run,forward,reverse,*,blocks=False):
                 (w/'profile127').rename(w/'blockprofile')
         if blocks and label=='union':
             from block_replay import extend as replay_blocks
-            replay_blocks(w,run,forward,lost=blocks=='lost')
+            replay_blocks(w,run,forward,lost=blocks if blocks in ('lost','runs') else False)
 
 
 def compare():

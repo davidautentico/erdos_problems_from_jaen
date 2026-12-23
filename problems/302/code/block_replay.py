@@ -31,7 +31,7 @@ def extend(w,run,forward,*,lost=False):
         replay(label)
     if lost:
         from lost_replay import extend as replay_losses
-        replay_losses(w,run,forward)
+        replay_losses(w,run,forward,runs=lost=='runs')
 
 
 def compare():
