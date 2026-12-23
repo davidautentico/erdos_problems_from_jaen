@@ -2522,3 +2522,15 @@ and conditioning in §6. I clarified true support in §5 and
 the single-modulus scope, and made the checker verify the
 ordinary lower bounds before counting individual deficits.
 No objections remain in this AI review.
+
+## 2026-12-23 · Parity and exact-size submission attempt
+
+The seven files at [revision a4472a7](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a4472a72f9d66ab86d80b37ae2998ae4329e4225/problems/287)
+matched the public copies byte for byte. All three checkers
+passed from a clean Git export. At 18:06:33 UTC the review
+form explicitly rejected the new partial result at the shared
+hourly limit. There is no receipt for this attempt. I added
+the private submission to the existing queue, whose next run
+begins 24 December at 01:30 Madrid time, subject to earlier
+entries and intake limits. The two accepted entries above
+are excluded from retries.
