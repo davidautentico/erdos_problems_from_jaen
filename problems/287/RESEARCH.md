@@ -2399,3 +2399,15 @@ survivors by reversing the enumeration. They also checked
 the use of interval mixing and the size argument, including
 the boundary $q+2r+d=n$. No objections remain in this AI
 review.
+
+## 2026-12-23 · Publication and private review queue
+
+All seven public files in [revision c9248a8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c9248a890e5e717a52c5dff445e269aa29c58321/problems/287)
+matched the reviewed local files byte for byte. I added the
+integer-count result to the existing private form queue with
+the two checker commands, the pinned proof and AI disclosure.
+The site-deletion draft remains ahead of it. Neither has a
+receipt. The next queue run begins 24 December at 01:30
+Madrid time, subject to earlier entries and intake limits.
+The accepted reciprocal-offset revision is excluded from
+retries.
