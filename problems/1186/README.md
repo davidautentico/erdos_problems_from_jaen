@@ -400,6 +400,12 @@ python3 -B problems/1186/code/label_extensions.py
 
 ## Submissions and review
 
+The new lower bound, label results and run records are public at
+[revision 307bc1d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/307bc1dc53022034eecd593eb10d824ba3b844e1/problems/1186).
+Two partial-result drafts for the [form](https://erdosproblemaday.com/submit)
+are ready for 24 December 2026 alongside the earlier capped request.
+No new submission or email has been sent.
+
 The [triple thresholds, residue proof and timed reruns](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4dc6b3dec0e142cf759e15866cbf664acabdaa5d/problems/1186)
 are public at revision `4dc6b3d`. On 23 December 2026 the site's
 [submission form](https://erdosproblemaday.com/submit) declined

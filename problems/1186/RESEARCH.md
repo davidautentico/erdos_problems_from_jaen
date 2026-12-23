@@ -1565,3 +1565,13 @@ exploratory output byte for byte. Rebuilding the table from the
 corrected transcript gave the same CSV. The two full runs share
 one algorithm. The independent small searches and witness checks
 do not by themselves prove completeness at 178.
+
+## 2026-12-23 · Public verification and form drafts
+
+All 24 changed files at [revision 307bc1d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/307bc1dc53022034eecd593eb10d824ba3b844e1/problems/1186)
+matched the public GitHub downloads byte for byte. Two private
+form drafts separate the improved lower bound from the label
+classifications. They include pinned links, run logs, partial
+status and AI disclosures. The earlier request declined at the
+daily cap is preserved. The three drafts are ready for
+24 December 2026. No new request has been sent by form or email.
