@@ -55,7 +55,7 @@ def check_fixed(path,prices):
     assert (len(offers),count)==(406,2451887)
 
 
-def reproduce(w,run,command,reverse,audit):
+def reproduce(w,run,command,reverse,audit,removal=False):
     _,envelope,forward,_=reverse
     with (HERE/'shared.tsv').open('rb') as f:
         import subprocess
@@ -76,6 +76,10 @@ def reproduce(w,run,command,reverse,audit):
     check_fixed(w/'shared',w/'offers')
     run('prior_arcs',[reverse[3],w/'shared',*cmd[2:-1]])
     assert len(jp.records(w/'prior_arcs'))==1314
+    if removal:
+        assert jp.records(w/'improved')==jp.records(HERE/'shared_return.tsv')
+        from removal_replay import extend
+        return extend(w,run,[cmd[0],w/'shared',*cmd[2:]],envelope,forward)
     return jp.records(w/'improved')
 
 

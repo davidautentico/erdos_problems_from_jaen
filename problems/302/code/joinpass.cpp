@@ -17,7 +17,7 @@ int main(int argc,char**argv){
 #ifdef NDEBUG
     return 2;
 #endif
-    if(argc!=5 && argc!=8 && argc!=10 && argc!=11 && argc!=12 && argc!=13 && argc!=14)return 1;
+    if(argc!=5 && argc!=8 && argc!=10 && argc!=11 && argc!=12 && argc!=13 && argc!=14 && argc!=15)return 1;
     ifstream samples(argv[1],ios::binary),old(argv[2],ios::binary),file(argv[3]),blocks(argv[4],ios::binary);
     bool rotate=argc>=10,exchange=argc>=8;
     ifstream bonus1,bonus2;
@@ -83,7 +83,7 @@ int main(int argc,char**argv){
     if(ideal){
         assert(string(argv[12])=="0");
         relax(arcs,ps,grid,exact);
-    }else if(argc==14){
+    }else if(argc>=14){
         // One price applies at all regular samples through its right end.
         ifstream extra(argv[13]);
         vector<vector<pair<int,int>>> offers(st*st);
@@ -106,6 +106,24 @@ int main(int argc,char**argv){
             for(int k=n-2;k>=0;--k)cost[k]=min(cost[k],cost[k+1]);
             arcs[j].push_back({i-1,std::move(cost)});
         }
+    }
+    if(argc==15){
+        // A deletion needs an old edge present. Never extend to smaller heights.
+        ifstream extra(argv[14]);
+        int p,q,left,right,c;
+        while(extra>>p>>q>>left>>right>>c){
+            int i=find(ps.begin(),ps.end(),p)-ps.begin();
+            int j=find(ps.begin(),ps.end(),q)-ps.begin();
+            assert(i>=2 && i<j && j<st && 1<=left && left<=right && right<p*p && c>0);
+            auto &arc=arcs[j];
+            auto it=find_if(arc.begin(),arc.end(),[&](const Arc& a){
+                return a.dest==i-1 && a.cost.size()==grid.size();
+            });
+            assert(it!=arc.end());
+            for(int k=lower_bound(grid.begin(),grid.end(),left)-grid.begin();grid[k]<=right;++k)
+                it->cost[k]=min(it->cost[k],c);
+        }
+        assert(extra.eof());
     }
     bool project=argc>=12;
     int rounds=argc>=13?stoi(argv[12]):0;

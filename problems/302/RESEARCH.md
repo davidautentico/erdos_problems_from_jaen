@@ -694,3 +694,57 @@ are public. The carry, projection and shared-product form entries
 are prepared locally for 24 December with separate pinned links,
 scope statements and AI disclosures. No submission was sent or
 scheduled in this session. There is no receipt for the new result.
+
+## 23 December 2026 · Shared products and simultaneous deletions
+
+[Proof and reproduction](proofs/removal.md) · [Certificate](code/removal.tsv)
+· [Checker](code/removal.py) · [Numerical replay](code/removal_replay.py)
+
+The earlier 41 and 43 cover did not supply the desired old
+triple. At height 1680 the block 41, 43, 47 costs 51 separately
+and exactly 48 jointly. A minimum new cover contains the old
+triple 180, 288, 480. This proves a net price at most 47 without
+external rank assumptions. The checker enumerates all 32 choices
+of repeated products.
+
+Requiring the same new selection to cover every old incidence
+was restrictive. Instead choose the replacement after seeing
+which endpoint belongs to the old cover. Pack disjoint old edges
+and exclude conflicts between displaced multiples. The 10,322
+verified rows give 14,711 prices on closed intervals, with up
+to sixteen deletions in the greedy packing. Applying suffix
+minima to discounts would risk using an absent old triple.
+
+The reverse pass raised 5,199 samples. After forward propagation
+the conditional ceiling is **0.828123190544019**, leaving
+627.203120859 per million. Repeating the reverse pass gave zero
+increases. The optimistic comparison in section 3 gives a
+one-pass floor of 0.827614393011743 even if each witness saves
+the larger of four and its entire recorded branch count. This
+rules out reaching the target just by repacking these rows in
+that pass. No solution of the density problem is claimed.
+
+Two adversarial reviews closed without outstanding objections.
+Independent enumeration matched 22,425 incidences at 703 old
+vertices. The numerical reviewer checked the example by direct
+branching, both anchor calculations, the comparison table and
+the weighted integration. The replay used saved intermediates.
+The inherited inputs and exterior credits remain conditional.
+
+An add-only extension based solely on the old cover's intersection
+with crossing products has a further limitation. At height 1680
+the 44 distinct products induce only the one old triple above
+(by enumeration). Selecting just 180 among them and all old
+nonproducts covers the old graph. Since the new rank is 48,
+this old cover requires at least 47 additions. It need not be
+minimum. Next, exploit minimality by testing whether any minimum
+old cover can meet the products in just one vertex. For each of
+180, 288 and 480, force that trace and search for a strictly
+smaller local replacement preserving coverage of every incident
+old edge. For the numerical target prioritize blocks where
+the ordinary price exceeds the current rank difference by at
+least four and the comparison shows substantial integration weight.
+
+Prepare the fourth partial review request after carry, projection
+and shared products for 24 December. No form submission or
+scheduling in this session.
