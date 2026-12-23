@@ -18,6 +18,8 @@ $$
 
 The same estimates cover forward waits. The [proof](proofs/gaps.md) also shows that the chosen line alone can incur a square-root error. The polylogarithmic question is unresolved even for $k=2$. These are analytic results. The computations below test examples.
 
+The [public proof revision](https://github.com/davidautentico/erdos_problems_from_jaen/tree/798ee8cf8287bc0605858287a31445c036457fc3/problems/693) passed an adversarial AI review. On 23 December 2026 the submission form rejected the request because the daily intake cap had been reached. No external verdict is available. See the [submission record](RESEARCH.md#publication-and-review-request--23-december-2026).
+
 ## Reproduction
 
 Run from the repository root with Python 3.9 or later and the standard library.
