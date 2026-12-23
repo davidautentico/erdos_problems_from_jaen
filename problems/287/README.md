@@ -155,6 +155,8 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Minimal forbidden requests | [f9aa56e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f9aa56e81fe35723f3181f829b09d41d911071d8/problems/287) | `q464jm` |
 | Reciprocal cycle identities | [c323473](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c323473cea8a2f7c8d2c4aa150decb7d0d7e68bc/problems/287) | `4hzyfd` |
 
+The [long-path result at 7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) is public. The form reached its daily intake cap on 23 December and issued no receipt for this attempt.
+
 ## Contribute
 
 Start with the [limitation of the path count](proofs/propagation.md#7-limitation). The [research log](RESEARCH.md) describes the remaining question about exchanges that change the rational sum.

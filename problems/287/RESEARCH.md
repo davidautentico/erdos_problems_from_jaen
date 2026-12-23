@@ -1970,3 +1970,13 @@ independent 2-SAT check confirmed all 319 single-clause deletions.
 The reviewer separately enumerated the short signed identities
 and checked the projection, sieve and growth arguments. No open
 objection remains. This is AI review.
+
+## 2026-12-23 · Long-path submission attempt
+
+The [public revision 7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287)
+matched the proof, checker, certificate, README and research log
+byte for byte. The Erdős Problem a Day form returned HTTP 400
+on 23 December because the daily intake cap was reached.
+There is no receipt or pending external review for this result.
+The form suggested email as an alternative. A local email draft
+was prepared and left unsent.
