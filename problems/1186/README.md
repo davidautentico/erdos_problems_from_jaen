@@ -33,6 +33,7 @@ of the guaranteed coefficient, without assuming convergence.
 | Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
 | Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
+| How few nearly monochromatic progressions can a coloring have? | Explicit bound for $\log k\ge48$ and a matching limit on the second term for the method | [Proof](proofs/robust.md) and [checks](code/robust.py) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
 
@@ -204,6 +205,24 @@ many more steps. The general growth problem remains open.
 
 ### Upper bound for growing lengths
 
+[Nearly monochromatic progressions](proofs/robust.md) · [Finite diagnostics](code/robust.py)
+
+For $L=\log k\ge48$, a periodic two-coloring makes the limiting fraction
+of progressions with at most $24\sqrt k\,L^{7/2}$ exceptions to one color
+at most $5e^{-bk}$, with
+
+$$
+b=\tfrac14L-\tfrac74\log L-1-\tfrac12\log96+o(1).
+$$
+
+The [finite formula](proofs/robust.md#1-statement) gives $b$ without
+the error term. A second coloring avoids every such progression on
+an interval of length $\exp(bk/2-o(k))$. The new proof gives a
+sufficient threshold, keeps the earlier leading coefficients, and
+improves the error term. [Section 7](proofs/robust.md#7-lower-bounds-from-actual-words)
+shows why optimizing the same local probability bounds cannot
+improve the coefficient $7/4$ of $\log L$.
+
 [Proof and comparison lower bound](proofs/bound.md) · [Exact arithmetic checks](code/check.py)
 
 For every $c<1/4$ and all sufficiently large $k$, one periodic coloring
@@ -219,7 +238,7 @@ $0<b<1/8$ and sufficiently large $k$. The proof builds on
 [OpenAI's cyclic construction](https://github.com/openai/math/blob/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf).
 The lower bound in §6 depends on finite forcing lengths. The order of
 magnitude remains unresolved. The [site review](https://erdosproblemaday.com/submission/yjakrp)
-found no gap. A specialist reading is still desirable. The
+found no gap. A specialist reading is still desirable. The original choice of parameters in the
 [effective range](proofs/bound.md#5-flipping-and-counting-survivors)
 requires $\log k>256$ even for a positive flip count. This alone
 does not suffice for the estimates.
@@ -248,10 +267,11 @@ From the repository root with Python 3.12 and no third-party packages, run
 
 ```sh
 python3 problems/1186/code/check.py
+python3 problems/1186/code/robust.py
 python3 problems/1186/code/windows.py
 ```
 
-These two programs test finite examples. The upper bound and the window argument are independent of these examples.
+These programs test finite examples. The upper bound and the window argument are independent of these examples.
 
 For the length-four proof run both verifiers below. They require NumPy
 (tested with Python 3.12 and NumPy 2.5.5). The third command runs optional

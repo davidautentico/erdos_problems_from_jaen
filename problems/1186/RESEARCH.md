@@ -1575,3 +1575,90 @@ classifications. They include pinned links, run logs, partial
 status and AI disclosures. The earlier request declined at the
 daily cap is preserved. The three drafts are ready for
 24 December 2026. No new request has been sent by form or email.
+
+## 2026-12-23 · Nearly monochromatic progressions and the second term
+
+The [new note](proofs/robust.md) gives a sufficient cutoff of
+$L=\log k\ge48$. With $p=96L^{7/2}/\sqrt k$, the periodic
+construction makes the limiting fraction of progressions with
+at most $pk/4$ exceptions to one color at most $5e^{-bk}$, where
+
+$$
+b=L/4-(7/4)\log L-1-(\log96)/2+o(1).
+$$
+
+A separate cyclic coloring avoids every such nonzero-step progression
+at a period of size $\exp(bk/2-o(k))$. This improves the error terms
+in our earlier bounds and gives a stronger avoidance property.
+The leading coefficients $1/4$ and $1/8$ are unchanged. The sufficient
+cutoff still corresponds to about $7.02\cdot10^{20}$ terms.
+
+### Background and attempts
+
+The [OpenAI preprint](https://github.com/openai/math/tree/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026)
+supplied the underlying geometric construction. The
+[public reading](https://erdosproblemaday.com/submission/yjakrp) and
+[follow-up article](https://erdosproblemaday.com/day/1186-superexponentially-few-monochromatic-progressions-checked)
+concern the [earlier result](proofs/bound.md). That reading pointed
+out that $L>256$ was needed even to get a positive flip count
+with the old parameters. The new proof changes those parameters.
+A fresh search for quantitative van der Waerden bounds and interval
+multiplicity did not establish the order for growing $k$ or priority
+for these refinements.
+
+A repeated label need not give a periodic word. A slowly drifting
+coordinate can cross a fine cut after the repeat. Requiring a
+periodic flip pattern would then discard possibilities. Counting
+only exactly periodic returns also misses the ordinary words with
+all labels different. Instead we used a tolerance of $2/L$ for
+outer balance, a separate $1/L^2$ for collisions, and estimated two
+lower tails for the number of disagreements after flipping.
+
+The first optimization in §6 only showed a limit of four numerical
+inequalities. We then tried replacing the word counts by exact
+probabilities and merging identical events. Section 7 proves that
+this still cannot improve the second term. There are many events
+using a common essential bit with otherwise disjoint supports.
+For the rotating words, one vector from each line over a prime
+field suffices. For confined words, move only the final coordinate
+and discard overlaps by comparing bands along that line. The proof
+also covers unions when every group is charged at every variable
+needed by a member and the budget has a fixed margin below one.
+
+### Tests and review
+
+Run the [new diagnostics](code/robust.py) and [original geometry
+checks](code/check.py) as in the [reproduction instructions](README.md#reproduction).
+The new code checked 33,792 exceptional and 72 ordinary tail cases,
+5,724 digit paths, 32 rotating words and 101 confined steps, including
+three choices of center. Negative controls lose the tail estimates
+when independence or the multiplicity constraint is removed. These
+are finite diagnostics. The proof uses no numerical inference.
+
+Three AI reviewers examined the work in stages. Two read the main
+proof independently. Revisions specify the lifted segment, the order
+of nonzero steps, and the range of $p=k^{-a}$. The reviewers also
+identified the need to distinguish the small-$H$ branch from the
+four numerical costs, and suggested ways to test deduplication
+and grouping. Two readers checked the final strengthened §7, including
+the greedy selection before the fine digit bound is available.
+No internal objection remains. The new result has no external review
+yet. A separate public form draft is intended for 24 December.
+No submission or email was sent for this result.
+
+### What remains blocked
+
+The theorem limits one class of proofs. It gives no matching lower
+bound on $\delta_k$. Even a lower bound of order $k^{-Ck}$ would
+require excluding sufficiently large cyclic examples as explained
+in [§6 of the earlier note](proofs/bound.md#6-the-gap-on-the-lower-side).
+
+The next test is to change the random variables. On a prime
+return orbit the ordinary failures through the common label are
+independent despite sharing a bit. For a finite union of these
+orbits, quotient by global color reversal and record which cycles
+of intersections make the remaining relative colors dependent.
+Test the resulting dependency criterion first on two intersecting
+pencils of lines over a small prime field. A smaller graph must
+justify independence from a whole family of nonneighbors.
+Pairwise independence alone would leave this step unproved.
