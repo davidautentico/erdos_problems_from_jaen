@@ -5,7 +5,9 @@
 #include <random>
 #include <vector>
 using namespace std;
-#ifdef PRIME89
+#ifdef PRIME127
+constexpr int H=8191, start=4096, stride=32, last=127;
+#elif defined(PRIME89)
 constexpr int H=4095, start=2048, stride=32, last=89;
 #else
 constexpr int H=2047, start=1782, stride=16, last=61;

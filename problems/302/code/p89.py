@@ -53,22 +53,22 @@ def cost(edges,initial=None):
     return count
 
 
-def moves():
-    E=layers(4095)
-    covers=[(h,set(row)) for h,n,*row in read(HERE/'p89_covers.tsv')]
+def moves(primes=primes,heights=HEIGHTS,table="p89_covers.tsv"):
+    E=layers(heights.stop-1)
+    covers=[(h,set(row)) for h,n,*row in read(HERE/table)]
     births=set()
     spans=defaultdict(list)
     prices={}
     for i,p in enumerate(primes):
         births.update(t[2] for t in E[p])
         if not i:continue
-        for h in HEIGHTS:
-            if h>2048:spans[p].append((h,h-1,int(h in births)))
+        for h in heights:
+            if h>heights.start:spans[p].append((h,h-1,int(h in births)))
         if p<29:continue
         # Horizontal shortcuts across each block with one fixed right endpoint.
         for end,S in covers[1:]:
             delta=[t for q in primes[:i+1] for t in E[q] if end-32<t[2]<=end]
-            for start in sorted({t[2]-1 for t in delta if t[2]>2048}):
+            for start in sorted({t[2]-1 for t in delta if t[2]>heights.start}):
                 edges=[t for t in delta if start<t[2]]
                 price=min(cost(edges),cost(edges,S))
                 if price<len({t[2] for t in edges}):
@@ -77,8 +77,8 @@ def moves():
         if p>=37:
             layer=sorted(E[p],key=lambda t:t[-1])
             current=0
-            for h in HEIGHTS:
-                if h==2048 or (current<len(layer) and layer[current][2]<=h):
+            for h in heights:
+                if h==heights.start or (current<len(layer) and layer[current][2]<=h):
                     while current<len(layer) and layer[current][2]<=h:
                         current+=1
                     S=next(S for end,S in covers if h<=end)

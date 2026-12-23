@@ -49,7 +49,7 @@ def extend(w,run,forward,reverse,*,backward=False):
             assert not (w/'after_minimum').stat().st_size
             if backward:
                 from backward_replay import extend as replay_backward
-                replay_backward(w,run,forward,reverse,wide=backward=='p89')
+                replay_backward(w,run,forward,reverse,wide=backward if backward in ('p89','p127') else False)
     return jp.records(HERE/'minimum_return.tsv')
 
 

@@ -12,7 +12,7 @@ from shared_replay import merge
 from backward_upper import envelope as middle
 
 
-def extend(w,run,forward,reverse):
+def extend(w,run,forward,reverse,*,next_band=False):
     close(w/'actual89',w/'profile2047')
     envelope(w/'upper89')
     middle(w/'middle89',True)
@@ -24,6 +24,9 @@ def extend(w,run,forward,reverse):
         if label=='return':
             run('reverse89',[reverse[0],w/'profile89',*reverse[2:]])
             assert not (w/'reverse89').stat().st_size
+            if next_band:
+                from p127_replay import extend as replay_next
+                replay_next(w,run,forward,reverse)
 
 
 def compare():

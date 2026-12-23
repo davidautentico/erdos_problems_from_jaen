@@ -907,3 +907,59 @@ support of iterations 14 and 17 and settle their overlap.
 The reviewed partial result belongs after weighted backward
 propagation in the existing 24 December queue. No new website
 receipt in this session.
+
+## 2026-12-23 17:45:28 UTC · Website receipt for 302-projection
+
+The form accepted the partial result at [revision d41d76b](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d41d76b0bcf39abaa3c6bbeea48d01a5c32a01f7/problems/302) under David Rosa with AI assistance disclosed. HTTP 200 confirmed [queue receipt m7hzu8](https://erdosproblemaday.com/submission/m7hzu8). External review is pending. Do not resubmit this revision.
+
+The earlier projection attempt at 17:38:35 UTC hit the hourly
+limit. After the confirmed projection receipt above, the shared
+products request at 17:45:46 UTC received HTTP 400 with the same
+five-per-hour limit. No shared-products receipt. Attempts stopped.
+
+## 23 December 2026 · Transporting covers through prime 127
+
+[Proof](proofs/p127.md) · [Endpoint check](code/p127_local.py)
+· [Finite bounds](code/p127_finite.tsv) · [Replay](code/p127_replay.py)
+
+The unconditional result is **6731 ≤ f(8191) ≤ 6802**. The 129
+covers and 45 families of weighted sets give intervals of width
+at most 87 for every height 4096 through 8191. The maximum occurs
+at 8094 through 8099. We did not establish priority. Retaining
+the original vertex loads lets each weighted set contribute one
+hit as soon as the first edge appears and a second when the
+common intersection vanishes. We spend unused capacity on
+individual triples. No sum of gains across families is used.
+
+The conditional replay uses the 28 base families and the endpoint
+certificate. Two rounds of height and layer transfers improved
+3,413 regular samples. The third gave no change. Of 6,045 anchors,
+5,790 are off the regular grid. The full forward run improved
+11,426,823 saved samples. The subsequent reverse pass raised none.
+The conditional ceiling is **0.828122932846870**, leaving
+626.945423710 per million. Three adversarial reviewers found no
+outstanding objections. They independently checked the finite
+table, weight transport, transfers and comparisons. The earlier
+rank and exterior hypotheses still apply. The runs used saved
+upstream intermediate files.
+
+Exact information confined to this interval alone cannot reach
+the target under the fixed forward rules. Its method floor is
+0.827642455205190. For the first time in these interval screens
+the combined comparison leaves the target open. Its floor of
+0.827219225831548 comes from optimistic upper estimates and is
+not an achievable ceiling established by this work. The ranges
+are all stages at 1782 through 8191 and stages from 37 at the
+earlier heights.
+
+Next, locate the source of the combined room. In separate
+replays replace the optimistic upper estimates by the actual
+profile on each contiguous block of 256 heights while retaining
+the other optimistic inputs. Prioritize blocks whose removal
+forces the method floor above the target. For those, improve
+the explicit covers and test joint lower bounds using the
+transferred weights with smaller certified subgraph ranks.
+This is more informative than simply doubling the interval.
+
+Queue the prime-127 result after the prior stage-89 note.
+The new note has no website receipt yet.
