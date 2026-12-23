@@ -5,6 +5,7 @@
 #include "carry.hpp"
 template<class Solver=BandRank> struct JointRank {
     Solver bands;
+    ofstream trace;
     vector<int> rank;
     vector<vector<pair<int,int>>> anchors;
     void load(const char* path,bool all){
@@ -48,6 +49,10 @@ template<class Solver=BandRank> struct JointRank {
                 rank[i]=v;
                 int d=v-split;
                 if(d!=prev){
+                    if(trace.is_open()){
+                        trace.write(reinterpret_cast<const char*>(&i),4);
+                        trace.write(reinterpret_cast<const char*>(&d),4);
+                    }
                     if(prev)total+=weight(prev,at,i);
                     at=i;prev=d;
                 }
@@ -56,6 +61,11 @@ template<class Solver=BandRank> struct JointRank {
         if(active){
             assert(sample==bands.grid.size());
             bands.save(rank);
+        }
+        if(trace.is_open()){
+            int zero=0;
+            trace.write(reinterpret_cast<const char*>(&zero),4);
+            assert(trace);
         }
         assert(k+1==a.size());
         total+=weight(prev,at,X+1);

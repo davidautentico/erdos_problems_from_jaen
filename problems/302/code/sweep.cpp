@@ -23,12 +23,17 @@ int main(int argc,char**argv){
     return 2;
 #endif
     ios::sync_with_stdio(false);cin.tie(nullptr);
+    bool record=argc==9 && string(argv[8])=="trace";
     if(argc!=3 && argc!=5 && argc!=6 && argc!=9 && argc!=7 && argc!=8)return 1;
     JointRank<> single,joint;
     JointRank<Carry> carry;
     if(argc==7 || argc==9){
         carry.load(argv[5],true);
-        carry.bands.init(argv[6],argc==9);
+        carry.bands.init(argv[6],argc==9 && !record);
+        if(record){
+            carry.trace.open(argv[7],ios::binary);
+            assert(carry.trace);
+        }
     }else if(argc>=6){
         single.load(argv[5],argc==8);
         if(argc==8){
@@ -147,7 +152,7 @@ int main(int argc,char**argv){
         cout<<q<<" ";show(total);
         if(argc==7 || argc==9){
             carry.step(q,base);
-            if(argc==9 && q==719){
+            if(argc==9 && !record && q==719){
                 ofstream out(argv[7]);
                 for(int h:carry.bands.original)out<<h<<" "<<carry.rank[h]<<"\n";
                 assert(out);

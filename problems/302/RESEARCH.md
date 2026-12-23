@@ -568,3 +568,71 @@ are available. On 23 December the Erdős Problem a Day form
 returned HTTP 400 because its daily intake cap had been reached.
 There is no receipt or pending external review for this result.
 An email draft was prepared locally and left unsent.
+
+## 23 December 2026 · Backward projection after carrying crossings
+
+[Argument and replay](proofs/reproject.md). The reference samples
+from the carried sweep describe the underlying floor. Using them
+directly as the new reverse sources would repeat the previous
+calculation. Replaying the prices on them reproduced all 3960383
+old projected rows byte for byte. I added a trace of every change
+of the carried split corrections and a decoder for the actual
+carried ranks.
+
+Two reverse passes distinguish paths starting at 5003 alone from
+paths starting at any stage. The first retains existing earlier
+bounds after propagation so they cannot become new sources.
+I measure both surpluses against carried ranks before repeating
+the integer-height forward closure. The initial bound charges the
+running maximum surplus over both prime and height. For repeated
+passes I subtract the part of the surplus already paid by scaled
+children and retain the prior round's allowance. The prices and
+forward rules must stay fixed.
+
+Reviewers checked the two source modes, the trace reconstruction,
+piecewise forward closure and iterated majorant. A reduced direct
+recurrence matched 55616 sample entries per mode. A separate
+synthetic test matched 20637 projection records and all 42
+stage comparisons across six rounds. The proof specifies why
+previous reverse values can be retained in the comparison.
+
+[Projection result](proofs/reproject.md). The inherited prices
+produced **zero** improvements. An increasing-stage check of
+90947196 inequalities independently confirmed the fixed point.
+I switched to complementary pairs on the first crossing band
+of each prime. The verifier reproduced all 2883 explicit covers
+at 99 primes. With these prices, paths from 5003 alone improve
+14201 samples below 719. All sources together improve 20982
+samples at 106 primes. At height 262312 the path from 5003
+to 709 raises the bound from 28577 to 28579.
+
+The pre-integration estimate is at most 148.555633523 per million
+over all sources. The refined bound allows 146.896934346 the
+first round and excludes the target through four rounds.
+The [full comparison](code/return.tsv) improves the separate
+reconstruction by at least 0.106212607 per million, giving
+**0.828123223977854** conditionally. The remaining gap to
+0.827495987423160 is 627.236554694 per million. All 670 carried
+correction sums and reference samples were reproduced. No claim
+of a global record or an independent check of the imported data.
+
+Repeating the reverse pass gave zero additional gains. The
+[updated direct test](code/fixed.tsv) confirmed all 90947196
+inequalities. An independent reviewer reproduced both complete
+slack tables and the integrated numbers. Any interleaving of
+the same moves starting from the carried ranks is bounded by the
+result reached in one round.
+
+Next, use the [shared product formula](proofs/reproject.md#where-separate-pair-prices-lose-an-omission)
+to generate new simultaneous block prices below the square of
+the least deleted prime. At heights 266 through 271 the layers
+17 and 19 separately cost 7 and 5 but together cost 11.
+Screen blocks for a strict reduction below the updated rank
+difference. Only those can move the fixed point. Then propagate
+and integrate, since a local saving alone cannot establish
+a density improvement.
+
+The separate run with paths starting only at prime 5003 gives
+0.828123250657508, improving the previous estimate by at least
+0.079532953 per million. The all-source result above includes
+this contribution.

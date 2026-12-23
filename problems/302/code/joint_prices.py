@@ -44,7 +44,7 @@ def integrate(rows, labels=('previous','single','joint')):
     print('gap ceiling',-((-(1-totals[2]-ext-Q('0.827495987423160'))*10**15)//1))
 
 
-def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None,release=None,verifier=None,*,attribute=False,bands=None,carry=None):
+def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchange=None,release=None,verifier=None,*,attribute=False,bands=None,carry=None,reverse=None):
     with TemporaryDirectory() as tmp:
         w=Path(tmp)
         with zipfile.ZipFile(archive) as z:
@@ -73,6 +73,9 @@ def replay(prices,stage,project,blocks,transfer,front,data,archive,cells,exchang
             if carry:
                 from carry import verify_full,ROWS,HERE
                 verify_full(w,*carry)
+                if reverse:
+                    from reproject import run_pass
+                    return run_pass(w,run,args,command,reverse)
                 run('audit',args+[w/'extended',ROWS,w/'prefix',w/'gaps'])
                 run('propagated',args+[w/'extended',ROWS])
                 assert len(records(w/'audit'))==128
