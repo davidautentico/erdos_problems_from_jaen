@@ -18,7 +18,7 @@ def checks(w,binary=None):
     assert (w/'finite').read_bytes()==(HERE/'block_finite.tsv').read_bytes()
 
 
-def extend(w,run,forward):
+def extend(w,run,forward,*,lost=False):
     checks(w,w/'blockprofile')
     def replay(name):
         run('integralblock',[forward,w/'trace',HERE/'carry.tsv',w/'testblock',w/'samplesblock','3'])
@@ -29,6 +29,9 @@ def extend(w,run,forward):
     for label,files in [('tight',['optimist','restricted']),('gain',['anchors'])]:
         merge([w/'blockbase']+[w/x for x in files],w/'testblock')
         replay(label)
+    if lost:
+        from lost_replay import extend as replay_losses
+        replay_losses(w,run,forward)
 
 
 def compare():

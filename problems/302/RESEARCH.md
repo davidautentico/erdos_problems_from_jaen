@@ -1008,3 +1008,53 @@ the winning split's two child ranks as constraints, plus
 crossing edges. Require a strict improvement at the first
 lost stage before expanding the search. Queue 302-blocks after
 302-p127. No receipt yet for this study.
+
+## 2026-12-23 · Five website receipts
+
+The website accepted these partial submissions under David Rosa.
+External review is pending. Skip all five in future retries.
+
+- 19:38:21 UTC · shared · [receipt 5eyu7g](https://erdosproblemaday.com/submission/5eyu7g) · [revision 48ef0e6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/48ef0e6993a51e5b5ce753665bade479984dfe7a/problems/302)
+- 19:38:29 UTC · removal · [receipt ng9pe7](https://erdosproblemaday.com/submission/ng9pe7) · [revision 3186954](https://github.com/davidautentico/erdos_problems_from_jaen/tree/3186954e208c040ba1027eaf5aa577485c5ced5a/problems/302)
+- 19:38:33 UTC · minimum · [receipt hr5a6y](https://erdosproblemaday.com/submission/hr5a6y) · [revision 71c3d97](https://github.com/davidautentico/erdos_problems_from_jaen/tree/71c3d9734ee43e179dff8e764cfca2af411c83f0/problems/302)
+- 19:38:36 UTC · backward · [receipt zrvfj9](https://erdosproblemaday.com/submission/zrvfj9) · [revision ae68708](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ae6870872e2e4614909dc45696c63d29cae47b17/problems/302)
+- 19:38:40 UTC · p89 · [receipt s6vnh3](https://erdosproblemaday.com/submission/s6vnh3) · [revision 9a9a47a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9a9a47aa184cec560178fdb3ee67a298b68bb960/problems/302)
+
+The prime-127 attempt at 19:38:44 UTC returned the hourly limit.
+No receipt was issued. Keep prime 127 ahead of height blocks.
+
+## 2026-12-23 · Lost transitions and joint certificates
+
+[The study](proofs/lost.md) compares the actual profiles before
+and after block transport. At 1,381 distinct regular heights we
+found 2,369 transitions ending runs of strict improvement. A tie
+does not identify the winning branch. Primes 59 and 61 account
+for 1,044 transitions. The 161 targeted searches gave 143
+strict integer certificates. The child constraints had zero
+dual weight throughout. Crossing edges matter even without
+relying on imported ranks. At height 2906 the new certificate
+gives T_41 at least 297 while a fractional vector limits the
+specified class ignoring crossings to 290.
+
+Direct propagation repairs 1,367 transitions. Transport to further
+locations repairs 1,455, including 161 in block 11 and 62 in
+block 27. The conditional ceiling is **0.828122688792980**,
+leaving 626.701369820 per million. Granting optimistic cover
+costs at all 2,369 transitions before the direct closure gives
+a method floor of **0.827591859072800**. Even exact repairs
+confined there cannot certify the target under those rules.
+This restriction does not apply to the wider transport.
+The three integrations used previously saved intermediates.
+
+Next, locate runs of equality outside the transition list in
+which the accumulated rank deficit is largest. First test an
+optimistic replay granting the combined transition and equality
+locations at stages 59 through 127. Compare its margin with the
+target before searching for further crossing certificates.
+
+Three adversarial reviewers found no outstanding mathematical
+objections after clarification of the stage range, positive
+load convention and typesetting. They independently checked
+the certificates, fractional comparison, transition counts,
+closure outputs and exact arithmetic of all three integrations.
+Queue 302-lost after 302-blocks. No receipt yet for this note.

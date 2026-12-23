@@ -42,6 +42,10 @@ def compute(upper,finite,out,binary=None):
             widths.append((cap-low,h))
             print(h,h-cap,h-low,file=f)
     print('max width',max(widths))
+    return propagate(old,W,out)
+
+
+def propagate(old,W,out,diagnostics=True):
     for (p,h),v in old.items():
         if h in heights:W[p][h]=max(v,W[p][h])
     spans,prices=moves(primes,heights,'p127_covers.tsv')
@@ -61,7 +65,7 @@ def compute(upper,finite,out,binary=None):
                 for h in heights:W[q][h]=max(W[q][h],W[p][h]-prices[p,h])
         if previous==W:break
     else:raise AssertionError('no convergence')
-    diagnose(old,W,Path(out).with_suffix('.diagnostic'))
+    if diagnostics:diagnose(old,W,Path(out).with_suffix('.diagnostic'))
     count=Counter()
     with Path(out).open('w') as f:
         for p in primes[1:]:
