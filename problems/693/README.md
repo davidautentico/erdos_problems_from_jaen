@@ -30,7 +30,7 @@ The [follow-up on rational slopes](proofs/slopes.md) shows that a search near ta
 
 Two further notes examine [the divisor moment and dependency graph](proofs/moments.md) and [absolute Fourier estimates](proofs/frequencies.md). They identify obstacles to uniform upper bounds. The [research log](RESEARCH.md) records the source comparisons, objections and remaining problem.
 
-The [public proof revision](https://github.com/davidautentico/erdos_problems_from_jaen/tree/798ee8cf8287bc0605858287a31445c036457fc3/problems/693) passed an adversarial AI review. On 23 December 2026 the submission form rejected the request because the daily intake cap had been reached. No external verdict is available. See the [submission record](RESEARCH.md#publication-and-review-request--23-december-2026).
+After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The external verdict is pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
 

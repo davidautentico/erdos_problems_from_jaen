@@ -174,7 +174,7 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Reciprocal cycle identities | [c323473](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c323473cea8a2f7c8d2c4aa150decb7d0d7e68bc/problems/287) | `4hzyfd` |
 | Competing sums and interval coverage | [d9904bf](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d9904bf454e8cca63314311645e3a9a296569d45/problems/287) | `5w6md5` |
 
-The [long-path result at 7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) is public. The form reached its daily intake cap on 23 December and issued no receipt for this attempt.
+The [long-path result at 7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) is public. After an initial intake limit, the tracker accepted the long-path result for private review on 23 December 2026 with receipt `wpp87f`.
 
 ## Contribute
 

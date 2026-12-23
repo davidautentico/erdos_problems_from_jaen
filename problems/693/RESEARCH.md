@@ -127,3 +127,7 @@ The last section of the [frequency note](proofs/frequencies.md) makes the remain
 An adversarial reviewer caught a missing power of the radius in the initial Fourier tail estimate. The normalized tent has coefficients bounded by $1/(\pi^2r^2h^2)$. The corrected cutoff $\lceil4n^2/H\rceil$ makes the tail at most $1/(2\pi^2H)$. I corrected the diagnostic bound too. The diagnostic uses a shorter cutoff and a correspondingly weaker error bound. None of its block values changed.
 
 A smoother alternative recovers a shorter rigorous test. Both the reviewer and I identified the box convolution. Its central lower bound follows from symmetry, and the tail is negligible at $B=\lceil2m/r\rceil$ with $m=\lceil2\log n\rceil$. This reduces the target to order $n\log n/H$ frequencies while retaining the same positivity threshold. The signed lower estimate itself is still missing.
+
+## 2026-12-23 16:44:58 UTC · Website receipt for 693-gaps
+
+The [submission form](https://erdosproblemaday.com/submit) accepted the partial result at [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) under David Rosa with AI assistance disclosed. HTTP 200 confirmed queue receipt `c566s4`. External review is pending. The [submission page](https://erdosproblemaday.com/submission/c566s4) may become available upon publication. Do not resubmit this revision.

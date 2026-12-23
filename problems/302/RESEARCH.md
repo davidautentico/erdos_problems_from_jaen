@@ -748,3 +748,9 @@ least four and the comparison shows substantial integration weight.
 Prepare the fourth partial review request after carry, projection
 and shared products for 24 December. No form submission or
 scheduling in this session.
+
+## 2026-12-23 16:45:22 UTC · Website receipt for 302-carry
+
+The [submission form](https://erdosproblemaday.com/submit) accepted the partial result at [revision bada209](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bada209c1250a3b0266eacf81838dd4d9dd59c77/problems/302) under David Rosa with AI assistance disclosed. HTTP 200 confirmed queue receipt `gu4zj4`. External review is pending. The [submission page](https://erdosproblemaday.com/submission/gu4zj4) may become available upon publication. Do not resubmit this revision.
+
+At 16:45:29 UTC the separate projection request returned HTTP 400. The website reported a limit of five submissions per hour from one location. There was no projection receipt. Further attempts stopped until the scheduled retry.

@@ -2187,3 +2187,7 @@ checked against the submission fields for partial results and
 email-only review. The competing sums entry already has receipt
 `5w6md5` and was left out of the queue. No entry was sent or
 scheduled during this step.
+
+## 2026-12-23 16:45:16 UTC · Website receipt for 287-propagation
+
+The [submission form](https://erdosproblemaday.com/submit) accepted the partial result at [revision 7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) under David Rosa with AI assistance disclosed. HTTP 200 confirmed queue receipt `wpp87f`. External review is pending. This request is for private review. Do not resubmit this revision.
