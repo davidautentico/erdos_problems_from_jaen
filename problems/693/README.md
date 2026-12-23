@@ -46,7 +46,7 @@ For a [prime-cofactor count](proofs/log-tilt.md) the **whole** tilted variance t
 
 For the **full divisor count of distinct positions** $N$ on the upper half, the [endpoint argument](proofs/edge-spectrum.md) proves that the square root of the normalized tilted density has at least $n^{2-a-o(1)}$ nonzero Fourier coefficients at $t\mathbb E N=a\log n$ for fixed $0<a<2$ and $C>1+\delta$. This constrains frequency approximations. The required full variance bound remains open.
 
-After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The external verdict is pending. See the [submission record](RESEARCH.md).
+After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The [consolidated follow-up at 4111ee0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4111ee06f50f41a8e8a431ee6c3cf888fd4b0298/problems/693) entered the review queue on 23 December at 20:39 UTC with receipt `894gum`. External verdicts are pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
 

@@ -406,3 +406,11 @@ $$
 F_{h+1}(t)/F_h(t)=1-(1-e^{-t})\mathbb E_{t,Y_h} B(x+h+1).
 $$
 At $t=A L/\lambda$ with $A$ fixed and large, it would suffice to prove a lower bound $c\lambda$ on the sum of these conditional expectations over $\lfloor H/2\rfloor\le h<H$ with $cA>2$. This gives $F_H(t)<1/M$ by multiplication since $t=o(1)$, excluding empty scores on the sample. The factor involving all previous positions is the missing arithmetic input. The verified pair estimates do not handle it. Even success here would still leave the other ranges and the common exponent in #693.
+
+### 23 December 2026 at 20:39:03 UTC · Submission confirmed
+
+**Received for review, receipt `894gum`.** The [Erdős Problem a Day form](https://erdosproblemaday.com/submit) returned HTTP 200 and explicitly confirmed queue entry for [Erdős #693](https://erdosproblemaday.com/problem/693). I checked the problem link and receipt against the saved private response. The verdict is pending. This confirms intake only.
+
+The submission was signed David Rosa, marked as a partial result and included AI assistance and public-release consent. The submitted [revision 4111ee0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4111ee06f50f41a8e8a431ee6c3cf888fd4b0298/problems/693) combines the near-square results with the earlier unsent follow-up on cancellation, moments, logarithmic tilts and sparse windows. I verified the eight changed files and the 12 individual file links against the public copies. This replaces the unsent draft at `659f5f0`. The original submission `c566s4` remains distinct and was not resubmitted.
+
+The local receipt excludes this entry from further attempts. I disabled the one-time retry and updated the shared queue to skip both confirmed #693 submissions. No separate email was sent.
