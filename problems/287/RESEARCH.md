@@ -2089,3 +2089,90 @@ distance bound, the distinction between arbitrary and physical
 pins, the interval coverage estimates, the limitation of the
 majorant approach and the finite checks. The submission disclosed
 AI development and review. External review is pending.
+
+## 2026-12-23 · Missing residues at reciprocal offsets
+
+[Proof](proofs/offsets.md) · [Checker](code/offsets.py) · [Path data](code/propagation.txt)
+
+**Actual target.** I switched to sums of omitted cofactors. The
+target is then $U=v(J)$ for the whole interval. With pins $P$,
+contacts $C$ and remaining free sites $F$, let $H$ be the missing
+residues of the free sums. The symmetry $H=v(F)-H$ turns the
+two-point count at $2t-v(F)$ into a count of ordered pairs of
+holes with sum $2t$. Its parity is exactly membership of $t$.
+For the contact masks the required offsets involve
+$D=v(J)+v(P)$ and signed sums of the contact reciprocals.
+Failure of a request forces a whole family of simultaneous
+correlation lower bounds. They are attained in a selected
+three-contact test at 881.
+
+**Experiments.** I intersected private holes with their shifts
+over all optional sites and checked the result by computing
+the free subset sums again. Over 7,908 pairs the number of
+conflicts averaged over the row target is 293.308801 to six
+decimals, truncated. The actual count is 319. In the 47 rows
+previously selected for separated conflicts the corresponding
+counts are 184.957879 and 318. These samples were selected
+using the path and the conflicts themselves.
+
+I searched rows with only one or two holes after releasing
+all contacts except a tested pair. I then changed the starting
+denominator to add or remove a forced site while preserving the
+free sites and live unforced contacts. The examples at 131 and
+449 give identical missing sets in each comparison, so counting
+translation patterns without the pinned contribution cannot
+distinguish the opposite answers at zero. These are local tests
+inside the previously checked range. They use no endpoint tests.
+
+**Arithmetic.** For $L=\log M$, $u=\log L$, use
+$M/(Lu^2)\le p\le 2M/L$ and neighbors with prime at least
+$M/L^2$. The [arithmetic large sieve](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/LargeSieve1.pdf)
+counts rows realizing specified contact indices. Every odd prime
+in a rational relation with coefficients through two must occur
+in at least two cofactors. This persists on the union of all
+supports. A weighted Euler product counts those unions. Varying
+its exponent for long tuples avoids a loss in the tail. Distinct
+contact masks give distinct sums outside $O_\eta(M/L^{4-\eta})$
+rows. Even the union of the supports for the larger coefficients
+has bounded size outside $o_N(M/L^N)$ rows for each fixed $N$.
+The reflected positions are disjoint there except for another
+negligible set. Section 4 converts the resulting bounds on missing
+masks into a sufficient condition for the gap clauses by the
+symmetric local lemma.
+
+**Mathematical blocker.** The previous upper bound on the number
+of holes near the entropy threshold still exceeds the number
+of all the reflected contact positions. Even with the offsets
+fixed, an arbitrary symmetric set can be modified on at most
+$2^{|C|+1}$ positions to give any desired minimal forbidden
+family when the indicated sums are distinct and separated.
+All normalized correlations of order $r$ change by at most
+$r2^{|C|+1}/p$. Such modifications need not be complements of
+reciprocal sumsets. Estimating general symmetric sets loses
+exactly that arithmetic structure. I have no estimate controlling
+the needed parities uniformly at the actual offsets. The finite
+tests and [Peng's eventual bound](https://hexagonmath.org/pdf/2612.00039v1)
+still leave a range. **#287 remains open.** Priority for these
+refinements is unconfirmed.
+
+**Next step.** Use consistency across deletions of free sites.
+For every $j\in F$ the actual missing sets satisfy
+$H_F=H_{F\setminus\{j\}}\cap(H_{F\setminus\{j\}}+1/j)$.
+A proposed hole must persist at both predecessors for every
+choice of $j$, while an occupied neighbor needs at least one
+occupied predecessor. On the 47 rows, start with the actual
+required and forbidden positions and measure the number of
+distinct forced holes after deleting pairs and triples of free
+sites in all orders. Look for an upper bound using the shared
+predecessors that excludes a pattern even when the single-set
+correlation bounds pass.
+
+**Adversarial review.** A separate Codex reviewer checked the
+sieve, Euler product, symmetry, local lemma and sharpness argument.
+I clarified which coordinates of equal masks are counted, the
+pre-orientation incidence count, the evaluation of parity and
+the scope of the reduced system. The reviewer independently
+rebuilt the sample from the path data and reproduced the table,
+the five examples and the two exact averages. The reviewer
+also tested all 168 antichains of four contacts for the abstract
+construction. No objections remain in this AI review.
