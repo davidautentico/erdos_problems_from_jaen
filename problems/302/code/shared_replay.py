@@ -79,7 +79,11 @@ def reproduce(w,run,command,reverse,audit,removal=False):
     if removal:
         assert jp.records(w/'improved')==jp.records(HERE/'shared_return.tsv')
         from removal_replay import extend
-        return extend(w,run,[cmd[0],w/'shared',*cmd[2:]],envelope,forward)
+        result=extend(w,run,[cmd[0],w/'shared',*cmd[2:]],envelope,forward)
+        if removal=='minimum':
+            from minimum_replay import extend as replay_minimum
+            return replay_minimum(w,run,forward,[cmd[0],w/'sample_net',*cmd[2:],w/'offers',w/'discounts'])
+        return result
     return jp.records(w/'improved')
 
 

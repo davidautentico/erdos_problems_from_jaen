@@ -32,6 +32,7 @@ Every forbidden triple must lose at least one member. A set of omitted integers 
 | [Backward projection and paired covers](proofs/reproject.md) | $\alpha\le 0.828123223977854$ conditionally | Same reconstruction with new prices. Repetition of the tested forward and reverse rules has reached a fixed point. |
 | [Shared crossing products](proofs/shared.md) | $\alpha\le 0.828123204841715$ conditionally | Joint prices improve the previous fixed point. The 41 and 43 example is unconditional. |
 | [Simultaneous deletions](proofs/removal.md) | $\alpha\le 0.828123190544019$ conditionally | The unconditional 41, 43 and 47 example saves one beyond the exact joint price. |
+| [Minimum old covers](proofs/minimum.md) | $\alpha\le 0.828123184947823$ conditionally | At height 1680 every minimum old cover meets at least eight crossing products. The net increase is at most 33 unconditionally. |
 | [Proposed combination](proofs/overlap.md#3-a-sufficient-condition-on-iterations-14-17-and-23) | **Target only** $\alpha\le 0.827495987423160$ | The allowable loss is 4.354616974 omissions per million. This has yet to be proved. |
 
 The audit excludes vertices in triples whose prime factors after dividing out the common gcd are all at most 160,000. It also excludes vertices with at least two prime factors in $(257,160000]$, counted with multiplicity. These exclusions account for the identified internal ranks from iteration 23. The remaining inherited omissions still need to be located.

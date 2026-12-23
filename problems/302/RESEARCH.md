@@ -754,3 +754,61 @@ scheduling in this session.
 The [submission form](https://erdosproblemaday.com/submit) accepted the partial result at [revision bada209](https://github.com/davidautentico/erdos_problems_from_jaen/tree/bada209c1250a3b0266eacf81838dd4d9dd59c77/problems/302) under David Rosa with AI assistance disclosed. HTTP 200 confirmed queue receipt `gu4zj4`. External review is pending. The [submission page](https://erdosproblemaday.com/submission/gu4zj4) may become available upon publication. Do not resubmit this revision.
 
 At 16:45:29 UTC the separate projection request returned HTTP 400. The website reported a limit of five submissions per hour from one location. There was no projection receipt. Further attempts stopped until the scheduled retry.
+
+## 23 December 2026 · Minimum old covers and forced products
+
+[Proof](proofs/minimum.md) · [Integer checker](code/minimum_check.py)
+· [Search](code/minimum_search.py) · [Replay](code/minimum_replay.py)
+
+The single-product trace at height 1680 is impossible for a
+minimum old cover. Every such cover meets at least eight of the
+44 products. The explicit old cover of size 209 provides the
+budget. The search did not establish its optimality. Simple
+deletion of vertices of degree one did not force a product.
+Weighting old triples with excess load allowed on the products
+did. For a particular joint cover of size 48 the old cover must
+already contain six of its products. If the old rank is at most
+190 it contains at least thirteen. With the 226-cover this first
+gave a net bound of 35.
+
+Allowing two hits on local sets with empty common intersection
+raises the forced overlap to fifteen whenever the old rank is at
+most 192. This gives a **net increase at most 33** in both cases.
+The high-rank case permits replacing the whole cover. All four
+certificates are unconditional. Independent enumeration checked
+the 1,767 old and 95 new triples, all three covers and the
+471 local sets in the strongest certificate, including 88 requiring
+two hits. Its exact margin is 48,343.
+
+For the conditional density calculation, each possible later
+cover gives a constraint on the old vertices outside it. Combining
+these constraints with triple, smaller-height and prefix bounds
+improved 41 ranks by one to six. The independent audit matched
+all 79 input ranks. It found a latent prime-order issue for a
+prefix ending at 2 in the checker. The checker now uses the
+actual stage order beginning with 3, 2. None of the saved
+certificates used that prefix.
+
+The new conditional ceiling is **0.828123184947823**. The gap
+is 627.197524663 per million. Both forward runs used saved
+intermediates with the earlier rank and exterior assumptions.
+Even granting all possible rank improvements through 1781 at
+all stages from 37 through 5003 cannot lower the ceiling below
+0.828104221759140 in this forward replay. The 2,707 optimistic
+anchors were checked separately. The 41 anchors improved 4,741 samples after propagation. A
+further reverse pass with the existing prices gave no increase.
+Individual gains almost cancel
+at later stages. This is a limitation of the method.
+
+Next, test whether the same weighted extension constraints
+propagate backwards outside the comparison range. Start at
+heights 1782 through 2047, where every height is still on the
+regular grid. Use the actual new rank inputs, include the old
+prefix below 37, and check both the next reverse pass and the
+weighted gain after replay. For larger heights first use the
+upper comparison with explicit covers to select ranges where a
+gain could persist.
+
+The carry receipt gu4zj4 is already on record. Keep the new
+partial request after projection, shared products and deletions
+for 24 December. No submission of the minimum-cover note today.
