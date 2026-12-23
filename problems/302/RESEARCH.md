@@ -641,3 +641,50 @@ The [projection proof and certificates](https://github.com/davidautentico/erdos_
 are public. The submission form returned HTTP 400 on 23 December
 because the daily intake cap was reached. No receipt was issued.
 A separate local email draft for this result is unsent.
+
+## 23 December 2026 · Shared products between prime layers
+
+[Proof](proofs/shared.md) · [joint covers](code/shared.tsv) · [replay](code/shared_replay.py)
+
+The 17 and 19 example gave a price saving but that alone does
+not certify a new anchor. At height 1330 the layers 41 and 43
+give a strict test. Their individual prices are 13 and 11,
+exactly the previous rank increments. The joint price of 23 lifts
+the earlier rank at 37 from 152 to 153. The lower proof rules
+out paying only 22 by forcing both shared products and exposing
+an uncovered divisible triple.
+
+I screened 56994 cases passing the first lower-price filter,
+discarding hits that only matched the current rank difference.
+The 1200-step search retained 6729 covers at block sizes 2 to 13.
+An independent audit enumerated 5849101 original incidences
+and checked strict improvements. The direct surpluses sum to
+13976 before overlap. The new reverse pass improved 8176 samples.
+
+A separate comparison allows even exact new-edge prices for all
+blocks through 719 below the square of their first prime. Charging
+fresh product groups or the full child price gives a lower price,
+so the resulting projection is only an upper comparison. Its
+one-pass cap is 461.870354031 per million, insufficient for the
+target. The comparison says nothing about optimal net exchange
+prices or unlimited repetitions of hypothetical moves.
+
+The [integrated result](code/shared_return.tsv) gives a conditional
+ceiling of **0.828123204841715**, a gain of at least 0.019136097
+per million. The gap is 627.217418555 per million. The two
+adversarial reviewers found no outstanding objections. They
+independently checked the exact small example, joint prices,
+all 20465 optimistic all-source projections and the numerical
+comparison. This experiment used saved intermediate files.
+The imported finite ranks and exterior hypotheses remain assumptions.
+
+The second reverse pass gave no gain. Direct checks of all the
+previous inequalities and 2451887 applicable samples of the 406
+new blocks certify the new fixed point. Next, exploit incidence
+of a selected product in the older graph. Test whether removing
+some vertices of an old cover after selecting shared products
+gives a guaranteed net discount, using a matching of old edges
+whose endpoint incidences are all covered by the new selection.
+Start with the 41 and 43 example and then scan the verified
+witnesses. Screen against the new rank differences. This changes
+the prices outside the scope of the one-pass obstruction.

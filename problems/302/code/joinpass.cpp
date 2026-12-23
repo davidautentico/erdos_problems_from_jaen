@@ -12,11 +12,12 @@ void readrow(ifstream& in,Row& a){
     assert(in);
 }
 #include "cycles.hpp"
+#include "product_relax.hpp"
 int main(int argc,char**argv){
 #ifdef NDEBUG
     return 2;
 #endif
-    if(argc!=5 && argc!=8 && argc!=10 && argc!=11 && argc!=12 && argc!=13)return 1;
+    if(argc!=5 && argc!=8 && argc!=10 && argc!=11 && argc!=12 && argc!=13 && argc!=14)return 1;
     ifstream samples(argv[1],ios::binary),old(argv[2],ios::binary),file(argv[3]),blocks(argv[4],ios::binary);
     bool rotate=argc>=10,exchange=argc>=8;
     ifstream bonus1,bonus2;
@@ -78,8 +79,36 @@ int main(int argc,char**argv){
         return p<=719 && !pairs[p].empty() && p*(p+1)/2<=h && h<p*p?
             pairs[p][h/p]:63000001;
     };
+    bool ideal=argc==14 && string(argv[13])=="ideal";
+    if(ideal){
+        assert(string(argv[12])=="0");
+        relax(arcs,ps,grid,exact);
+    }else if(argc==14){
+        // One price applies at all regular samples through its right end.
+        ifstream extra(argv[13]);
+        vector<vector<pair<int,int>>> offers(st*st);
+        int p,q,h,c;
+        while(extra>>p>>q>>h>>c){
+            int i=find(ps.begin(),ps.end(),p)-ps.begin();
+            int j=find(ps.begin(),ps.end(),q)-ps.begin();
+            assert(i>=2 && i<j && j<st && h>0 && h<p*p && c>0);
+            offers[j*st+i].push_back({h,c});
+        }
+        assert(extra.eof());
+        for(int j=2;j<st;++j)for(int i=2;i<j;++i){
+            auto& v=offers[j*st+i];
+            if(v.empty())continue;
+            Row cost(n,63000001);
+            for(auto [h,c]:v){
+                int k=upper_bound(grid.begin(),grid.end(),h)-grid.begin()-1;
+                cost[k]=min(cost[k],c);
+            }
+            for(int k=n-2;k>=0;--k)cost[k]=min(cost[k],cost[k+1]);
+            arcs[j].push_back({i-1,std::move(cost)});
+        }
+    }
     bool project=argc>=12;
-    int rounds=argc==13?stoi(argv[12]):0;
+    int rounds=argc>=13?stoi(argv[12]):0;
     assert(argc!=13 || rounds>0);
 
     vector<Row> single(st,Row(n));
@@ -95,7 +124,7 @@ int main(int argc,char**argv){
             readrow(discounted,free1);readrow(trimmed,free2);readrow(control,plain);
             readrow(bonus1,r1);readrow(bonus2,r2);
             for(auto& arc:arcs[j])if(arc.dest==j-1)
-                for(int i=0;i<n;++i)b[i]=min(b[i],arc.cost[i]);
+                for(size_t i=0;i<arc.cost.size();++i)b[i]=min(b[i],arc.cost[i]);
             int p=ps[j];
             for(int i=0;i<n;++i){
                 int h=grid[i];
@@ -138,7 +167,7 @@ int main(int argc,char**argv){
             readrow(discounted,free1);readrow(trimmed,free2);readrow(control,plain);
         }
         for(auto& arc:arcs[j])if(arc.dest==j-1)
-            for(int i=0;i<n;++i)b[i]=min(b[i],arc.cost[i]);
+            for(size_t i=0;i<arc.cost.size();++i)b[i]=min(b[i],arc.cost[i]);
         for(int i=0;i<n;++i){
             int h=grid[i];
             if(p>=5 && h<p*(p+1)/2 && h/p<=1781)b[i]=exact[h/p];
@@ -162,7 +191,7 @@ int main(int argc,char**argv){
             if(project)b[i]=min(b[i],paircost(p,h));
             if(project)single[j-1][i]=max(single[j-1][i],prior-b[i]);
             joint[j-1][i]=max(joint[j-1][i],last-b[i]);
-            for(auto& arc:arcs[j])if(arc.dest<j-1){
+            for(auto& arc:arcs[j])if(arc.dest<j-1 && i<int(arc.cost.size())){
                 if(exchange)single[arc.dest][i]=max(single[arc.dest][i],prior-arc.cost[i]);
                 joint[arc.dest][i]=max(joint[arc.dest][i],last-arc.cost[i]);
             }
