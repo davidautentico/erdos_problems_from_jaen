@@ -336,15 +336,22 @@ The [connected induced example](proofs/connected-example.md) shows that the squa
 
 On 22 December 2026 the tracker marked the [original diagonal bound](https://erdosproblemaday.com/submission/j6nvfu) VERIFIED and the [density-one counting result](https://erdosproblemaday.com/submission/dq5mu5) PARTIAL. The tracker subsequently marked the [exact diagonal theorem](https://erdosproblemaday.com/submission/28b2n2), the [single-progression test](https://erdosproblemaday.com/submission/8e2d2z) and the [union criterion](https://erdosproblemaday.com/submission/sf6wc7) VERIFIED. These are AI reviews of partial results. The fixed-length asymptotic remains open. See [Huilgolkar](https://github.com/hrishikeshio/mixed-van-der-waerden-proofs) for the earlier prime-gap-two theorem and [Pollard and OpenAI Codex](https://projectdiderot.com/papers/4d2b4f71-0035-4612-a67e-d0ed7ff74d7d) for the prior logarithmic-density-one result.
 
-The table below lists five earlier submissions. The [research log](RESEARCH.md) records later submissions and their review status. A receipt confirms delivery.
+The tracker published nine more AI reviews on 23 December 2026. Each verdict covers the claims examined in the linked review. For example, the blocking entropy review excluded the fixed-step supplement. The latest submission is awaiting review.
 
-| Topic | Submitted revision | Receipt |
+| Topic | Submitted revision | Tracker review or receipt |
 | --- | --- | --- |
-| Overlap and fragmentation | [3e10b9f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/3e10b9f4386aac6fc1e4e250486692c329418b3c/problems/142) | `5r89ga` |
-| Connected example | [5fb6a39](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5fb6a394536834057ae43afecd77442a0b7fbe82/problems/142) | `k33pfn` |
-| Lower bounds for overlap | [d39d484](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d39d484ceab391fb36853123dddadfc8e5601099/problems/142) | `7gu5c5` |
-| Blocking entropy and fixed steps | [41fb3f6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/41fb3f6d18b722ab2d9adfc527888b2b9cdc4199/problems/142) | `qptbrh` |
-| Prescribed steps and induced examples | [eedb78f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/eedb78fcd609090ce1eac27500144c128fc4b7e8/problems/142) | `dq399k` |
+| Overlap and fragmentation | [3e10b9f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/3e10b9f4386aac6fc1e4e250486692c329418b3c/problems/142) | [VERIFIED · 5r89ga](https://erdosproblemaday.com/submission/5r89ga) |
+| Connected example | [5fb6a39](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5fb6a394536834057ae43afecd77442a0b7fbe82/problems/142) | [VERIFIED · k33pfn](https://erdosproblemaday.com/submission/k33pfn) |
+| Lower bounds for overlap | [d39d484](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d39d484ceab391fb36853123dddadfc8e5601099/problems/142) | [VERIFIED · 7gu5c5](https://erdosproblemaday.com/submission/7gu5c5) |
+| Blocking entropy | [41fb3f6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/41fb3f6d18b722ab2d9adfc527888b2b9cdc4199/problems/142) | [VERIFIED · qptbrh](https://erdosproblemaday.com/submission/qptbrh) |
+| Prescribed steps and induced examples | [eedb78f](https://github.com/davidautentico/erdos_problems_from_jaen/tree/eedb78fcd609090ce1eac27500144c128fc4b7e8/problems/142) | [VERIFIED · dq399k](https://erdosproblemaday.com/submission/dq399k) |
+| Conflicts and disjoint progressions | [2b7fd5e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/2b7fd5e901642690befc204614664f483a95998f/problems/142) | [VERIFIED · t94hjs](https://erdosproblemaday.com/submission/t94hjs) |
+| Available sites and moment comparison | [616eb33](https://github.com/davidautentico/erdos_problems_from_jaen/tree/616eb338a451354b10daf23eeb259e251a65f19d/problems/142) | [VERIFIED · mc76rw](https://erdosproblemaday.com/submission/mc76rw) |
+| Interval moments and typical maxima | [95aaac6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/95aaac64c66c050038a0abcbb47b022282cba9ca/problems/142) | [VERIFIED · mbxkqp](https://erdosproblemaday.com/submission/mbxkqp) |
+| Small maxima and trace covers | [57998f5](https://github.com/davidautentico/erdos_problems_from_jaen/tree/57998f518029134918c00d28a47c4119ef0821fd/problems/142) | [VERIFIED · 6whtv7](https://erdosproblemaday.com/submission/6whtv7) |
+| Adaptive and weighted trace covers | [9da978e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9da978e57b94a01ba4ed02b71f77c844d96d5d8a/problems/142) | Pending · `42r6nf` |
+
+**Counting convention for [6whtv7](https://erdosproblemaday.com/submission/6whtv7).** The review describes $\Phi$ using disjoint progressions. The [definition](proofs/extension-cubes.md) and [histograms](code/small_maxima.txt) count all progressions of a fixed step, allowing overlaps, then maximize over steps. For $k=3$, $n=4$ and $X=\varnothing$, both $(1,2,3)$ and $(2,3,4)$ are available. Here $\Phi=2$ and the largest disjoint family has size one. The review reports independent histogram checks through $n=18$ and a rerun of the submitted program through $n=40$.
 
 ## Contribute
 
