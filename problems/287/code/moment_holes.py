@@ -75,7 +75,7 @@ def candidate(truth):
     return [[x+s*y for x, y in zip(*result)] for s in (1, -1)]
 
 
-def check():
+def check(builder=candidate):
     assert all(P % i for i in range(2, isqrt(P)+1))
     u, z = [1]+[0]*(P-1), [1]+[0]*(P-1)
     for j in J:
@@ -83,7 +83,7 @@ def check():
     true_u, true_z = expand(u, 1), expand(z, -1)
     actual = classes(true_u[B], true_z[B])
     print("True classes at target", [row[-v(B)] for row in actual])
-    u, z = candidate(actual)
+    u, z = builder(actual)
     for j in B:
         u, z = lift(u, j, 1), lift(z, j, -1)
     U, D = expand(u, 1), expand(z, -1)

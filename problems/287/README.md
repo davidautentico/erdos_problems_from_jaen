@@ -109,6 +109,12 @@ For [rows near the entropy scale](proofs/size-classes.md#6-exact-sizes-near-the-
 
 At [331](proofs/moments.md#2-distribution-at-a-single-node) the six signed moments permit both false conflicts on the target and all single exchanges. The ordinary second moment rules out those two tables. In a separate [counting theorem](proofs/moments.md#4-counting-tables-with-all-moments-prescribed), ambiguity of multiplicities persists even when the exact counts at every request are given.
 
+### How many Fourier magnitudes are enough?
+
+A [frequency selection theorem](proofs/fourier.md) shows that testing only a few frequencies cannot certify which inclusions work in general. In the short rows of §4, even checking a fixed fraction arbitrarily close to one can leave every nonempty inclusion undecided. The proof gives the leading threshold for the unchecked fraction when the precision exponent grows in the stated range.
+
+In [longer rows](proofs/fourier.md#5-longer-rows-and-a-linear-number-of-necessary-checks) at any fixed deletion depth, checking any fixed fraction below one third can miss a single false conflict. [The stronger result](proofs/fourier.md#6-requiring-the-right-phase-and-high-relative-accuracy) allows correct phase and relative errors at most $2^{-m/2}$ in both checked transforms, with $m$ sites remaining at the deepest nodes. One exact nonzero ordinary magnitude would determine the ordinary counts by algebraic conjugacy.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -144,6 +150,7 @@ python3 -B problems/287/code/size_classes.py
 python3 -B problems/287/code/exchange.py
 python3 -B problems/287/code/moments.py
 python3 -B problems/287/code/moment_holes.py
+python3 -B problems/287/code/fourier.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -173,6 +180,8 @@ The [count checker](code/counts.py) verifies the integer examples, the rational 
 The [size-class checker](code/size_classes.py) verifies the [six rational certificates](code/size_classes.txt) and exhausts small signed kernels. The [exchange checker](code/exchange.py) propagates the [four integer vectors](code/exchange.txt) and tests the inequalities at all 697 nodes.
 
 The [signed moment checker](code/moments.py) reads [two integer kernels](code/moments.txt) and proves the finite Fourier bounds by integer comparisons. The [449 checker](code/moment_holes.py) verifies the single false conflict among 2,889 prescriptions and checks both classes at every node.
+
+The [Fourier checker](code/fourier.py) verifies a [second certificate at 449](code/fourier.txt) with ten selected ordinary magnitudes below half their true values. It needs only the Python standard library. The [optional search](code/fourier_search.py) and its numerical dependencies are described in [§7](proofs/fourier.md#7-a-finite-ordinary-test-at-449).
 
 ### Earlier experiments
 
@@ -219,4 +228,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with the [moment constructions](proofs/requests.md) and the [research log](RESEARCH.md).
+Start with the [Fourier tests](proofs/fourier.md) and the [research log](RESEARCH.md).

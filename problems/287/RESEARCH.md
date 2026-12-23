@@ -2645,3 +2645,105 @@ POST was made against that known limit. Neither #287 note has
 a receipt. Both are in the existing private queue for the run
 beginning 24 December at 01:30 Madrid time, subject to prior
 entries and intake limits.
+
+## 2026-12-23 · Selected Fourier magnitudes
+
+**Status.** The [frequency selection theorem](proofs/fourier.md)
+gives a mathematical obstruction to using selected Fourier
+magnitudes to decide joint requests. It covers both ordinary
+and signed counts and both directions of error. The choices of
+frequencies may depend on the row. The theorem concerns checking
+a preselected set. It does not bound an adaptive calculation
+that uses other information about the counts.
+
+**At 449.** I tried the two suggested frequencies 24 and 72.
+They detect the [original profile](proofs/requests.md#4-a-finite-check-at-449),
+whose nonconstant terms occur at these frequencies. Scanning
+odd multipliers did not give a replacement with the same simple
+bounds on the two exchange multipliers. I switched to a linear
+combination of modes and added the violated positivity constraints
+after each numerical solve. Enforcing the target hole alone
+produced large deficits on other nodes. A search using 60 modes
+and blocking the first 25 odd multipliers stalled with a worst
+deficit exceeding the mean. This gives no infeasibility proof.
+
+For ten blocked pairs the linear program converged in 14 rounds.
+Rounding on reflected pairs and adjusting the center leaves
+Fourier errors. I used integer changes on 32 pairs with center
+compensation to reduce them. The [new certificate](code/fourier.txt)
+passes the ten ordinary bounds, with the largest ratio below
+0.45. Just the request for both 16 and 48 is answered incorrectly
+among 2,889 prescriptions at zero. All 742 nodes and 1,444 edges
+pass the integer tests with moments through degree 447. The
+smallest positive class count is 2,277,238. This finite calculation
+does not check the signed Fourier bounds of the asymptotic result.
+
+**General results.** The [short-row estimate](proofs/fourier.md#4-short-rows-and-the-precision-threshold)
+combines an algebraic norm with lattice rounding that gives
+different tolerances at different frequencies. A small lattice
+vector and its symmetric translates span the space needed for
+rounding. The mean log estimate uses orthogonality for a truncated
+series. Giving every class moment modulo $p^k$, with $k\to\infty$
+and $k\log p\le(1-\epsilon)m\log2$, puts the transition at
+unchecked fraction $(1+o(1))k\log p/(m\log2)$ in this band.
+Above it there can be positive counts everywhere despite the
+absence of any nonempty zero subset. At $k=1$ the proof leaves
+a gap in the leading constant.
+
+For [longer rows](proofs/fourier.md#5-longer-rows-and-a-linear-number-of-necessary-checks)
+the earlier cubic profile could be blocked by checking its two
+frequencies. I varied the requested sites over odd multiples
+of primes. Their frequency intervals overlap with asymptotically
+the expected density. Averaging the surviving profiles allows
+one to control every exchange without independence of the new
+factors. For every fixed depth and fraction below one third,
+any selection of that many pairs can leave exactly one false
+conflict, with all class moments through $p-2$ correct modulo
+$p$. The stronger [phase and accuracy result](proofs/fourier.md#6-requiring-the-right-phase-and-high-relative-accuracy)
+permits ordinary and signed ratios in $[1-2^{-m/2},1]$ at
+the checked frequencies. Exact equality of even one ordinary
+magnitude at a nonzero frequency would suffice for recovery.
+
+The arguments use the [integer kernel](proofs/counts.md),
+[transport and rounding](proofs/requests.md), and the entropy
+and mixing estimates in [rows.md](proofs/rows.md). They leave
+the finite and eventual exclusion ranges unchanged. They do
+not exhibit a denominator sequence summing to one. **Erdős
+#287 remains open.** Priority is unconfirmed.
+
+**Reproduction and review.** From repository root run
+
+~~~sh
+python3 -B problems/287/code/moment_holes.py
+python3 -B problems/287/code/fourier.py
+~~~
+
+The [optional numerical search](code/fourier_search.py) reproduced
+the archived integers here. The proof uses the separate rational
+checker. One independent Codex reviewer rederived the prime choices,
+frequency overlap, rounding with fixed zeros and strengthened
+relative error bound. I clarified the scope of transport and used
+the reviewer's suggested frequency weights to improve the error
+exponent. A second reviewer checked the short-row threshold and
+independently reconstructed all counts and the ten magnitudes.
+Their separate cosine bounds put the maximum ratio at 72 between
+0.449877313343083 and 0.449877313343084. I strengthened the checker
+to enforce the stated 0.45 bound and distinguished exact equality
+from the two-sided test. No objections remain in these AI reviews.
+
+**Next step.** Add a lower bound for the sum of squares of the
+ordinary counts using equalities of rational reciprocal sums
+before reduction modulo $p$. At every node, distinct rational
+sums can merge modulo $p$, and the energy cannot decrease.
+In the short band first sum the excess energy over primes by
+counting the prime divisors of each nonzero numerator difference.
+Compare with the energy lost by the uniform mixture in §6.
+Then determine whether unchecked frequencies can carry enough
+energy to pass this additional test while changing support.
+The question is about arbitrary competing tables, beyond
+excluding this particular mixture.
+
+**Pending submissions.** At 19:43:22 UTC the form returned
+HTTP 400 with the shared five-per-hour limit for the parity
+and exact-size note. No receipt was issued. I stopped at that
+explicit limit and left the signed moment note in the queue.
