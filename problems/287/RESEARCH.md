@@ -1874,3 +1874,99 @@ signed David Rosa for email review only. It covers the counting
 theorem, marking argument, two quadrilaterals and finite checks.
 It discloses AI development and review and the unresolved
 mathematical gap. External review is pending.
+
+## 2026-12-23 · Incompatible inclusions on long paths
+
+[Proof](proofs/propagation.md) · [Checker](code/propagation.py) · [Certificate](code/propagation.txt)
+
+**Approach.** With pins fixed, the components of the hypergraph
+of minimal forbidden sets separate the inclusion tests exactly.
+At a row with two incident requests, the row can take both or it
+transmits a forced inclusion. A chain of transmitting rows reduces
+to a single clause on its two outside sites. I measured the minimum
+number of sites that must change to pass from a solution containing
+one contact to a solution containing the other. The same test applies
+to a higher order forbidden set by pinning all but two of its sites.
+
+**Arithmetic.** Write $L=\log M$, $u=\log L$, $H=L u^2$. For the
+unresolved prime rows in the [fixed-row reduction](proofs/closure.md)
+a change of at most five sites gives a signed rational identity
+when $M$ is sufficiently large. I used relative gcds as in the
+literature on [adding fractions](https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/plms.70068).
+Listing the full denominator data with just one pair factor
+omitted loses too much at five terms. Instead I projected to the
+two contacts, counted large common divisors directly and recovered
+two other pair factors by a bilinear equation. The determinant
+cannot vanish because no proper subsum vanishes. The resulting
+bound on possible ordered contact pairs is $H^{2-1/22+o(1)}$.
+Through 60, the separate finite enumeration gives 598 unordered
+pairs in 1,098 identities.
+
+**From pairs to paths.** A small set of possible contact pairs
+can have individual cofactors with many partners. When an incoming
+cofactor has many partners I charged the saving to the preceding
+edge. Otherwise I used the next edge, controlling sites having too
+many small divisors by moments. The [arithmetic large sieve](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/LargeSieve1.pdf#page=2)
+is applied to whole intervals of tree parameters. Truncating those
+intervals first would need a separate justification.
+
+In the resulting prime graph $M/H\le p\le2M/L$, at most
+$O_\eta(M/L^{2+1/22-\eta})$ rows have a pair of the indicated
+arithmetic kind. For fixed $N$, outside $O_N(M/L^N)$ centers,
+a ball of radius $R=\lfloor c_N u/\log u\rfloor$ contains only
+$O_N(1)$ such rows. This works simultaneously for the possible
+pins, including those from short forced-empty rows. I used the
+[earlier cycle bound](proofs/cycle-identities.md) to pass from
+trees to balls. In a minimal contradiction reaching depth $R$
+from such a center, either a chain of at least $\lfloor\sqrt R\rfloor$
+degree-two rows needs at least six changes at every step, or
+there are at least $2^{\Omega_N(\sqrt R)}$ vertices. With no
+pair conflicts the latter bound improves to $2^{\Omega_N(R)}$.
+
+**Search and finite test.** I enumerated possible pins from
+neighbors unsupported by the neighboring row, searched subsets
+retaining both individual choices and tried to join two triangles
+by alternating conflicts and gap clauses. A short path alone
+does not show the cost of the transitions. I filtered the search
+by enumerating exact opposing choices, requiring separation of
+the rational sums and at least six changed sites. I rejected
+overlaps of the path and pinning rows, then reselected pins to
+get every path pin from a wholly empty row. The final 55-row
+path at $M=157995$ has 430 pairs of opposing witnesses. None
+has equal rational sums. A single auxiliary clause on an outer
+triangle row needs only a specific unsupported site. The selected
+319 clauses are minimal. The additional 65 physical adjacencies
+are omitted. This example lies within the checked finite range.
+
+**Mathematical blocker.** The five-term projection argument at
+six terms permits an exponent above two. More fundamentally, a
+change between distinct rational values requires a multiple of
+the row prime in a nonzero numerator. Even a count of every
+bounded-size rational identity would miss this possibility.
+The 55-row certificate shows why the latter case must be considered.
+The growth alternative provides no global contradiction, and
+the finite and [eventual](https://hexagonmath.org/pdf/2612.00039v1)
+exclusions still do not meet. **#287 is open.**
+
+**Next step.** For a contact pair whose opposing witnesses have
+disjoint sets of rational sums, form the two lists of distinct
+rational sums with one contact present and the other absent,
+plus the list with both present. A conflict at zero requires a
+prime dividing numerators from both first lists and none from
+the third. Group rows by cofactor interval, factor out the
+common contributions of pins, and count these prime divisors
+of cross-list gcds. First measure how much the exclusion by the
+third list saves in the transition band. Try to make the estimate
+uniform over allowable pins or incorporate their neighboring
+prime conditions into the tree count.
+
+**Adversarial review.** A separate Codex reviewer found a
+transcription error in the distance-eight column, now corrected
+to seven rows. I added assertions for the counts and clarified
+the finite scope of the distances and the chain elimination.
+Independent modular DP and backtracking with exact fractions
+confirmed the revised counts and rational separation. An
+independent 2-SAT check confirmed all 319 single-clause deletions.
+The reviewer separately enumerated the short signed identities
+and checked the projection, sieve and growth arguments. No open
+objection remains. This is AI review.

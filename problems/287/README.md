@@ -67,6 +67,12 @@ The [reciprocal cycle identities](proofs/cycle-identities.md) restrict how a pri
 
 A [two-cycle example](proofs/cycle-identities.md#7-two-independent-requests-from-quadrilaterals) shows that two quadrilaterals can force incompatible choices at prime 1511. The count gives an upper bound on the region to check. Whether each remaining span contains any contradiction is unresolved.
 
+### What must change when a request propagates?
+
+The [long-path argument](proofs/propagation.md) studies contacts that can be included separately but cannot occur together. If the two choices differ at five or fewer sites, large row primes force an exact signed reciprocal identity. A counting argument bounds how often these changes can occur in a small neighborhood, even after extra sites have been pinned.
+
+In a [55-row example](proofs/propagation.md#6-a-zero-target-path-with-55-rows), two triangles force incompatible requests from opposite ends. Every transition requires at least six changes. All 430 pairs of opposing choices on the path have different rational sums. This leaves an obstacle to applying the identity count to arbitrary paths.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -92,6 +98,7 @@ python3 -B problems/287/code/progressions.py
 python3 -B problems/287/code/closure.py
 python3 -B problems/287/code/forbidden.py
 python3 -B problems/287/code/cycle_identities.py
+python3 -B problems/287/code/propagation.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -107,6 +114,8 @@ The [closure checker](code/closure.py) verifies the four examples, including the
 The [request checker](code/forbidden.py) reconstructs the earlier two-cycle example, reads the [three further certificates](code/forbidden.txt) and checks the local graph bound at 5,105 vertices. At rank five, 7,200 orientations pass through order four and none passes order five.
 
 The [cycle checker](code/cycle_identities.py) verifies the minimal 38-clause example, tests the reciprocal identities on 14,516 triangles and quadrilaterals across two graphs, and counts the edges marked at a five-vertex limit.
+
+The [propagation checker](code/propagation.py) reads the [path and pin list](code/propagation.txt), verifies the local conditions for all 319 selected clauses and enumerates signed identities through cofactor 60.
 
 ### Earlier experiments
 
@@ -148,4 +157,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with the [localization of small contradictions](proofs/cycle-identities.md#locating-small-contradictions-even-in-a-large-component). The [research log](RESEARCH.md) describes the remaining question about the propagation of incompatible requests over long paths.
+Start with the [limitation of the path count](proofs/propagation.md#7-limitation). The [research log](RESEARCH.md) describes the remaining question about exchanges that change the rational sum.
