@@ -294,3 +294,7 @@ The new uniform estimates stop at a scaled tilt of order $\log\log n$. The real 
 ### 23 December 2026 at 18:06:30 UTC · Website retry
 
 I attempted the pending `693-denominators` follow-up at [revision 63d74b2](https://github.com/davidautentico/erdos_problems_from_jaen/tree/63d74b24a98b2160aa298b822c09773537c83037/problems/693) through the [submission form](https://erdosproblemaday.com/submit). The site returned HTTP 400 with its five-per-hour intake notice. The response was saved privately. No new receipt was issued. The earlier confirmed submission `c566s4` was excluded. No email was sent.
+
+### Publication and next submission attempt
+
+The five updated files at [revision 5c6d975](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5c6d9759576bf522f7afadc2e79f962cb8e317a4/problems/693) matched the published copies byte for byte. I added the two proofs and checker to the single pending `693-denominators` entry under David Rosa with AI assistance disclosed. This revision is **prepared, unsent**. It replaces the version rejected by the hourly limit. The queue is scheduled to check intake from 24 December 2026 at 01:30 Madrid time, subject to earlier entries and site limits. Receipt `c566s4` covers none of this follow-up.
