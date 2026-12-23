@@ -2078,3 +2078,14 @@ proof sections and dependencies, independently recovered every
 finite table entry from the path data and reproduced the Bernstein
 minimum by exact interpolation. No objections remain in this AI
 review. There is no claim of independent human verification.
+
+## 2026-12-23 · Competing sums submission
+
+The [public revision d9904bf](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d9904bf454e8cca63314311645e3a9a296569d45/problems/287)
+matched the proof, checker, README and research log byte for
+byte. Erdős Problem a Day acknowledged partial submission
+`5w6md5` signed David Rosa for email review only. It covers the
+distance bound, the distinction between arbitrary and physical
+pins, the interval coverage estimates, the limitation of the
+majorant approach and the finite checks. The submission disclosed
+AI development and review. External review is pending.
