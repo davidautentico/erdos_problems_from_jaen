@@ -348,3 +348,61 @@ All nine changed files at [revision 659f5f0](https://github.com/davidautentico/e
 **Prepared, unsent.** The form was reachable. The attempted run targeting 18:45 UTC expired before making a POST. Five other entries from this workspace were received between 19:38:21 and 19:38:40 UTC. At 19:38:44 UTC the site explicitly rejected the next entry under its five-per-hour limit. No new #693 submission was transmitted or acknowledged in this round. Receipt `c566s4` covers the earlier submission only.
 
 A one-time intake check is scheduled in the hour beginning 21:40 Madrid time on 23 December, after that limit can clear. The existing queue checks again from 01:30 Madrid time on 24 December, subject to prior entries and intake limits. Both use the same local receipt and pending markers to avoid duplicate attempts. Only a confirmed response from the site establishes submission.
+
+## 23 December 2026 · Logarithmic tilts near the square
+
+**Status.** The full problem remains open. I found an unconditional spectral restriction on the actual divisor count and a precise obstruction to using overlapping pair data. The [catalogue](https://www.erdosproblems.com/693), [working report](https://erdosproblemaday.com/report/693) and [recent survey](https://www.alphaxiv.org/abs/2612.erdos-divisor-function-partial-results.pdf#page=77) gave no complete solution in this check. I make no priority claim.
+
+Write $L=\log n$, $R=\log L$ and $H=\lceil L^C\rceil$. For the main estimates $C>1+\delta$, where $\delta=0.086071\ldots$ is the multiplication-table exponent. We sample starts $x$ near $n^2$, keeping all inspected integers in $[n^2/2,n^2]$. Let $N$ count distinct positions with a divisor in $(n,2n)$ and $m=\mathbb E N$.
+
+### A consequence for the actual exponential weights
+
+The [endpoint proof](proofs/edge-spectrum.md) uses $M\asymp n^2$ consecutive starts. Write
+$$
+K(t)=\log\mathbb E e^{-t(N-m)},\qquad
+G_t=e^{-t(N-m)/2-K(t)/2}.
+$$
+Thus $G_t^2$ is the normalized density of the requested tilt. For the cyclic Fourier transform with probability normalization the conclusion is
+$$
+\|\widehat G_t\|_1\ge n^{1-o(1)}e^{-K(t)/2}\ge n^{1-o(1)}e^{-tm/2}
+\qquad (1/H\le t\le 2\log M/m).
+$$
+For $tm=o(L)$ above the lower cutoff the absolute sum is $n^{1+o(1)}$, the maximal exponent allowed by Parseval. At $tm=aL$, $0<a<2$ fixed, at least $n^{2-a-o(1)}$ nonzero frequencies are required. If the desired $o(m^2/L)$ variance estimate held through the full range, then $K(t)=o(L)$ there. Even retaining the best $n^{2-\epsilon}$ frequencies of $G_t$ could not attain an $L^2$ error bounded by any fixed negative power of $n$ in that range.
+
+The signed identity uses starts at which the outgoing integer is divisible by a prime in $(n,2n)$. The hit count cannot increase at those starts. The incoming integer usually has no admissible divisor, by a mixed estimate using [Koch's upper majorant](https://doi.org/10.5281/zenodo.25129874) and [Duke, Friedlander and Iwaniec, Theorem 2](https://www.math.ucla.edu/~wdduke/preprints/bilinear.pdf#page=2). Averaging the prime indicator over a shorter moving window shows that the conditional mean of $N$ on this event is at most $(1+o(1))m$. This last argument removes the small-variance hypothesis from the first displayed lower bound. The spectral restriction alone gives no upper bound for $K$.
+
+### What transferred on the logarithmic scale
+
+The [projection note](proofs/projected.md) uses a binary certificate $Y\le N$ built from Koch's large-prime patterns. Taking only small divisors $d<\sqrt D$ retains the mass exponent by pairing divisors and prevents two selected primes from certifying the same position. Its mean is $\lambda=H L^{-\delta+o(1)}$. On intervals of at least $n^{2-1/1000}$ starts, the first two moments are stable under any normalized nonnegative weight from the specified Fourier space, or the squared modulus of a unit vector in it. The denominators go up to $n^{1/1500}$ and avoid the small primes used in the certificate. For the simpler prime-divisor certificate one may use all denominators up to this cutoff, with $C>2$.
+
+For the **true** weight $G_t^2$ this shows that the projection of $\mathbf1_{N\le c\lambda}(N-m)G_t$ has squared norm $o(m^2/L)$ at all $t\ge0$, for each fixed $0<c<1$. There is a second, full variance estimate for $Y$ when the weight is instead $e^{-tT}$ normalized, where $T$ counts primes in $(2H,3H]$ dividing a position. With $\nu=\sum_{2H<p\le3H}H/p$, it reaches
+$$
+t\nu\le \left((1-1/2000)(C-1)/C-\epsilon\right)L.
+$$
+I used a small Taylor degree for the mixed moments and a much larger degree for the unweighted tail alone. Under $e^{-tN}$ the portion with $T\le c\nu$ is negligible through the analogous range for $tm$. There is no implication from a typical $T$ to a hit.
+
+**Failed approach.** I tried to use the projection to control the rest of the lower tail. For $v=(L\lambda)^{-1/4}$, a vector supported on $Y\le(1-v)\lambda$ has at most $O(\sqrt{L/\lambda})=o(1)$ of its squared norm in that space. The other lower deviations are already small enough. The missing energy can therefore be concentrated almost entirely in the orthogonal complement. A direct sum over arbitrary shifts of the frequency space would lose the saving.
+
+### Exact pair data still leave ambiguity
+
+The earlier deletion example perturbed local probabilities by superpolynomially small errors in $1/L$. The [overlap proof](proofs/overlap.md) now matches the arithmetic certificate’s one- and two-position sums **exactly**, with a single binary sequence for all overlapping windows. It matches separately in every class of any chosen modulus $Q\le n^{1/1000}$, removing primes dividing $Q$ before selecting the certificate. The matching can extend through offsets $\lceil e^{R^2}\rceil$, or $\lfloor n^{1/2500}\rfloor$ with the simpler prime-divisor certificate, on intervals ending sufficiently early for those offsets.
+
+One comparison keeps its tilted variance below the threshold through a constant times $L$ in scaled units. The other first reaches it at $\log\lambda-\log\log M+O(1)$ on the full sample. Paired copies of local strings make exact unit changes to individual pair counts, and a finite Gram matrix correction restores the required pair laws after imposing regularity. Neither sequence is asserted to be realizable by divisors. This blocks an inference from the specified pair data, including their overlap, even at the upper end of the quadratic range.
+
+### Finite checks and review
+
+The [exact checker](code/overlap.py) goes further at two finite sizes by starting with the **full** divisor indicator. At $(n,M,H,Q)=(169,192,14,1)$ and $(216,120,8,2)$ the original has no empty window and passes the variance test at every positive base. The comparison with identical pair data has one empty window and fails the test at base $1/3$. For $n=216$ the variance separation holds even on the 60 even starts alone, where the comparison zero is at $x=46576$. There is no comparison zero in the odd class. I reproduced both words with the [optional search](code/search_overlap.cpp). Floating-point choices in the search are irrelevant to the exact verification.
+
+The [endpoint diagnostic](code/edge_spectrum.py) checked the signed identities exactly. At $n=811$, $H=64$ and $M=65536$ it found 4,320 outgoing prime hits with no incoming hit among 6,483 outgoing prime hits after excluding the wrap. At $tm=2\log M$ the numerical variance ratio to the threshold was approximately 0.278446 and the fraction of squared Fourier norm outside the largest 256 coefficients was 0.636112. The transform and these ratios are numerical evidence only.
+
+Two adversarial AI reviewers checked the arguments. I corrected the singleton-flip description since two products can affect one target, distinguished the pooled and individual class conclusions, made the positive deviation parameter explicit and separated the binary prime indicator on the interval from the prime count used on a full period. The reviews also led to the longer offset range, the sharper Taylor cutoff and the endpoint averaging argument. Human verification is pending.
+
+### Remaining blocker and next step
+
+The new results neither prove nor refute the polylogarithmic bound. In particular, they leave sparse starts with typical small-prime counts and an abnormally small number of large-prime certificates. The uniform upper bound here is still $3\sqrt n$ at $k=2$.
+
+**Next step.** For the binary certificate $B$ of the overlap proof set $Y_h=\sum_{i=1}^h B(x+i)$ and $F_h(t)=\mathbb E e^{-tY_h}$ on the same starts. Then
+$$
+F_{h+1}(t)/F_h(t)=1-(1-e^{-t})\mathbb E_{t,Y_h} B(x+h+1).
+$$
+At $t=A L/\lambda$ with $A$ fixed and large, it would suffice to prove a lower bound $c\lambda$ on the sum of these conditional expectations over $\lfloor H/2\rfloor\le h<H$ with $cA>2$. This gives $F_H(t)<1/M$ by multiplication since $t=o(1)$, excluding empty scores on the sample. The factor involving all previous positions is the missing arithmetic input. The verified pair estimates do not handle it. Even success here would still leave the other ranges and the common exponent in #693.

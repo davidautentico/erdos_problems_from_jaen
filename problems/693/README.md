@@ -42,6 +42,10 @@ For a [prime-cofactor count](proofs/log-tilt.md) the **whole** tilted variance t
 
 **Quadratic range.** A [congruence criterion](proofs/lifts.md) gives the exact smallest modulus on which all positive representatives can succeed without a common divisor witness at a fixed position. Its unrestricted quantifier matters. In the actual finite range the [progression estimate](proofs/progressions.md) controls sparse windows even after restricting starts to a long arithmetic progression. Its last section proves a precision limitation using overlapping comparison windows.
 
+**Near the square under exponential weights.** The [projection estimate](proofs/projected.md) bounds one component of the tilted fluctuations uniformly at all nonnegative tilts. It also transfers the full variance of a binary hit certificate through a logarithmic tilt by an auxiliary small-prime count. For the actual tilted lower tail, the orthogonal complement can carry almost all the energy. The [overlap theorem](proofs/overlap.md) shows that even exact one- and two-position data for the certificate on long ranges of shifts, recorded by residue class, allow radically different tilted variances.
+
+For the **full divisor count of distinct positions** $N$ on the upper half, the [endpoint argument](proofs/edge-spectrum.md) proves that the square root of the normalized tilted density has at least $n^{2-a-o(1)}$ nonzero Fourier coefficients at $t\mathbb E N=a\log n$ for fixed $0<a<2$ and $C>1+\delta$. This constrains frequency approximations. The required full variance bound remains open.
+
 After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The external verdict is pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
@@ -96,3 +100,19 @@ Run `python3 problems/693/code/tilts.py`. The first calculation compares full-pe
 ### Logarithmic tilts and arithmetic progressions
 
 Run `python3 problems/693/code/logarithmic.py`. The [checker](code/logarithmic.py) compares a full period with a product law, constructs two integer histograms from a finite block, and verifies their binomial moments through degree four. It also checks prime certificates, two sieve counting identities, parity constructions, CRT phases and the overlap accounting for modified windows. Only the displayed variances use floating point. The examples do not test asymptotic constants.
+
+### Overlapping windows and the spectrum near the square
+
+```sh
+python3 problems/693/code/overlap.py
+python3 problems/693/code/edge_spectrum.py
+```
+
+The [overlap checker](code/overlap.py) uses exact arithmetic. It compares all one- and two-position counts for two actual divisor samples and two explicit comparison strings. It verifies the variance separation, 77 local corrections, nine tile laws and a finite matrix bound for a 14-dimensional frequency space. The [endpoint script](code/edge_spectrum.py) checks the signed identities exactly, then uses a floating-point Fourier transform for diagnostics at three tilts. These checks do not prove the asymptotic statements.
+
+To repeat the optional heuristic search for the comparison words, compile the [C++17 program](code/search_overlap.cpp). The Python checker already contains the witnesses, so it is independent of the search and any floating-point differences between platforms.
+
+```sh
+c++ -O3 -std=c++17 problems/693/code/search_overlap.cpp -o /tmp/search_overlap_693
+/tmp/search_overlap_693
+```
