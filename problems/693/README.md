@@ -36,6 +36,12 @@ Two further notes examine [the divisor moment and dependency graph](proofs/momen
 
 **Sparse windows under exponential weights.** The [tilted estimates](proofs/tilts.md) control the contribution of very sparse starts to the variance of the distinct hit count for an initial range of weights. A related count of selected divisors admits a bound for its whole variance in that range. The [integer moment obstruction](proofs/tilt-limit.md) shows that the available fixed moments alone cannot extend this control to the scale required by the maximum-gap test.
 
+**Reaching logarithmic tilts on an initial segment.** Put $L=\log n$ and $H=\lceil L^C\rceil$. For $C>2$ and $C\le B<2C-1$, a [sieve on positions and starts](proofs/sparse-sieve.md) leaves at most $\exp(O((\log L)^A))=n^{o(1)}$ starts without a hit throughout $[n,nL^B]$, for a fixed $A$. Within the length-$n$ blocks specified there, the sparse part of the variance of the actual hit count remains negligible up to $t\mathbb E N\le(1-\epsilon)L$. The estimate permits exceptional starts and does not reach $x\asymp n^2$.
+
+For a [prime-cofactor count](proofs/log-tilt.md) the **whole** tilted variance transfers on a logarithmic scale in short cofactor ranges. The [integer histogram construction](proofs/log-limit.md) and [Hermite bounds](proofs/hermite.md) locate the limit of that moment argument to second order. An additional weighted count pushes the actual estimate past the histogram threshold.
+
+**Quadratic range.** A [congruence criterion](proofs/lifts.md) gives the exact smallest modulus on which all positive representatives can succeed without a common divisor witness at a fixed position. Its unrestricted quantifier matters. In the actual finite range the [progression estimate](proofs/progressions.md) controls sparse windows even after restricting starts to a long arithmetic progression. Its last section proves a precision limitation using overlapping comparison windows.
+
 After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The external verdict is pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
@@ -86,3 +92,7 @@ Run `python3 problems/693/code/orders.py`. The two samples use all starts from $
 ### Exponential weights
 
 Run `python3 problems/693/code/tilts.py`. The first calculation compares full-period enumeration with independent choices of residues at each prime. The next nine examples match integer moments exactly and locate a variance threshold numerically. The last calculation compares distinct hits and a restricted divisor count in a finite block. Its cutoffs illustrate the construction. The asymptotic proof uses different cutoffs.
+
+### Logarithmic tilts and arithmetic progressions
+
+Run `python3 problems/693/code/logarithmic.py`. The [checker](code/logarithmic.py) compares a full period with a product law, constructs two integer histograms from a finite block, and verifies their binomial moments through degree four. It also checks prime certificates, two sieve counting identities, parity constructions, CRT phases and the overlap accounting for modified windows. Only the displayed variances use floating point. The examples do not test asymptotic constants.

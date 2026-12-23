@@ -298,3 +298,45 @@ I attempted the pending `693-denominators` follow-up at [revision 63d74b2](https
 ### Publication and next submission attempt
 
 The five updated files at [revision 5c6d975](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5c6d9759576bf522f7afadc2e79f962cb8e317a4/problems/693) matched the published copies byte for byte. I added the two proofs and checker to the single pending `693-denominators` entry under David Rosa with AI assistance disclosed. This revision is **prepared, unsent**. It replaces the version rejected by the hourly limit. The queue is scheduled to check intake from 24 December 2026 at 01:30 Madrid time, subject to earlier entries and site limits. Receipt `c566s4` covers none of this follow-up.
+
+## 23 December 2026 · From log log n to log n
+
+**Status.** Partial results. We reach logarithmic scaled tilts on an initial segment. The full problem remains open even at $k=2$. Neither an upper bound by an absolute power of $\log n$ nor a counterexample follows. I checked the [catalogue](https://www.erdosproblems.com/693) and the [working report](https://erdosproblemaday.com/report/693) again. The uniform quadratic upper bound in this project remains $3\sqrt n$.
+
+### Distinct hits
+
+Take $L=\log n$, $R=\log L$, $H=\lceil L^C\rceil$, and let $N$ count distinct hits among $x+1,\ldots,x+H$. For fixed $C>2$, $C\le B<2C-1$ and $0<\tau<1$, put
+$$
+E=\max(C-1,\min(C,4C-2B)).
+$$
+The [sparse-window sieve](proofs/sparse-sieve.md) shows that in each block $qn\le x<(q+1)n$ with $2H-2\le q\le 2L^B$ there are at most $\exp(O(R^A))$ starts with $N\le L^{E-\tau}$ for a fixed $A$. In particular the entire initial segment $[n,nL^B]$ has at most $n^{o(1)}$ empty starts. For example $C=4$, $B=6$ and $\tau=1/2$ permit the cutoff $L^{7/2}$ within the specified blocks. With $m=\mathbb E N$ on a block, weights $e^{-tN}$ give this sparse event probability at most $n^{-\epsilon+o(1)}$ for $0\le tm\le(1-\epsilon)L$. The corresponding pairs contribute $o(m^2/L)$ to the variance. Pairs with two larger counts remain uncontrolled.
+
+The key change is to condition on the product of a small prime pool, choose positions with a prescribed number of factors, and apply the additive large sieve to those positions. Sparse starts must lie in very few residue classes for most remaining primes. A larger sieve bounds their number. A second application of the additive bound or a deterministic bound on the number of large factors handles repeated witnesses of one position. See [Harper's notes](https://warwick.ac.uk/fac/sci/maths/people/staff/harper/elementarymethodsnotes2.pdf) and [Green and Harper](https://arxiv.org/abs/1311.6176) for the sieve background.
+
+### A different statistic and the limit of moment transfer
+
+The [prime-cofactor proof](proofs/log-tilt.md) takes $Y$ to count primes $3q/4<p\le q$ dividing at least one of the next $H$ integers. The period mean is $\mu=\sum H/p$ and the period variance is $V=\sum (H/p)(1-H/p)$. For $1<C\le B$ the whole variance under $e^{-tY}$ agrees with the independent tilted variance up to an error smaller than any inverse power of $L$ through $t\mu\le((C-1)/(2B)-\epsilon)L$ in the indicated blocks. Montgomery's arithmetic large sieve already gives the basic empty-score exponent. Transferring tilted moments and controlling collisions require further estimates. A positive score implies a hit. Zero need not mean an empty window.
+
+The [integer construction](proofs/log-limit.md) uses the exact moments of the actual score through degree $2d$ with $d=\lfloor(1-R^{-1/2})L/(2\log q)\rfloor$. The [Hermite calculation](proofs/hermite.md) sharpens its conclusion. Among matching integer histograms of mass $n$, the largest possible fraction at zero is $\exp(-J+o(d))$ where
+$$
+J=d\log(\mu^2/(dV))+d.
+$$
+One first crosses the variance threshold at $t\mu=J+o(d)$, another stays below it through every fixed multiple of $J$. Neither construction asserts that the histogram is realizable by primes. The proof covers $\log q\le\min(L/R^3,L^{C-1}/R)$ with $q\ge2H-2$. In particular for $\log q\sim L^a$, $0<a<\min(1,C-1)$, the leading scale drops to $(C-1)L^{1-a}R/2$. For $q\asymp n$ this degree no longer grows.
+
+Weighting each indicator by $1/(1-H/p)$ supplies additional information on the actual sample. With $W=\sum H/(p-H)$ the endpoint improves to $d\log(W/d)+d-\epsilon d$ even at the same degree. Before the margin, the gain is $d\log(WV/\mu^2)$, strictly positive to order $d$ when $q/H$ tends to a finite constant. The period comparison and integer proof use distinct inputs. Related moment problems include [Peled, Yadin and Yehudayoff](https://arxiv.org/abs/0801.0059) and [the exact expressions for equal biases](https://doi.org/10.1007/s10959-026-01487-4).
+
+### Why the upper half is different
+
+* A bound uniform under arbitrary translations for the surrogate cofactor condition admits zeros near the origin. It cannot rule out every exceptional start. In the actual upper half, starts divisible by the conditioning product $Q=n^{o(1)}$ force any factor $b_i\mid Q$ dividing $x+i$ to be at most $H$. A cofactor $b_i p$ there requires $p>n/(4H)$.
+* The [unrestricted-lift theorem](proofs/lifts.md) gives a separate exact obstruction. Set $D=H-1$ and let $r$ be the least odd integer above $n/(2D)$. The least modulus on which a class can guarantee a hit on every positive lift without forcing one specific witness is $Dr(r+2)$. The note also gives an optimal fixed refinement for polynomially bounded moduli. A finite-interval example with modulus $n/2$ shows why discarding location loses information.
+* Retaining location, [the progression proof](proofs/progressions.md) adapts [Koch's construction](https://doi.org/10.5281/zenodo.25129874) and [Duke, Friedlander and Iwaniec, Theorem 2](https://www.math.ucla.edu/~wdduke/preprints/bilinear.pdf#page=2) to every progression of at least $n^{2-1/400}$ starts within $[n,n^2]$. For $C>1+\delta$, $\delta=0.086071\ldots$, the empty fraction is at most $L^{\delta-C+o(1)}$. This includes every class modulo $Q=n^{o(1)}$ in the upper half. The scaled tilt for this result is still of order $R$.
+
+**Precision obstruction.** Let $R\ll U\ll L$ with both ratios tending to infinity in the sense $U/R,L/U\to\infty$. A single deletion of labels on a sparse collection of intervals changes the average of every bounded local statistic of norm at most one by at most $8H e^{-U}$ on every such progression. It preserves overlap of windows and allows the variance threshold to be reached by scaled tilt $(1+o(1))U$ for both the modified distinct count and the corresponding score. The comparison loses divisibility. Thus overlapping windows and uniform errors smaller than every inverse power of $L$ alone do not bridge the gap. This is a limitation of that information, not a gap construction for #693.
+
+### Verification and next step
+
+The [finite checker](code/logarithmic.py) uses a period of 47,027 and a separate block with $n=65536$, $q=240$, $H=118$. The latter has 25 zero scores. Two integer histograms with zero and eight zero scores match all four nonconstant moments tested. At base $1/4$ their variances are approximately 1.865004 and 2.229483, compared with 2.731941 for the block. The run also checked 191 small blocks, 283 sieve incidences, 141 parity constructions, 216 progression phases and 7,233 changed windows after 711 marks. These are finite checks. No asymptotic result is inferred from them.
+
+Two adversarial AI reviewers checked the six arguments. Their challenges led to the separate treatment of witness multiplicity, a second-order calculation using two Hermite degrees, the sharp parity example, a finite-location counterexample and the progression transfer. I made the tilt sign and the matching progression step explicit. One reviewer reconstructed the histogram by marking multiples, checked ordinary power sums and recovered the displayed variances by the two-draw identity. There is no independent human verification yet.
+
+**Next step.** For the upper half, retain the quotient constraint $n<(x+i)/c<2n$ and estimate the number of low-count starts inside a fixed residue class using information that the deletion construction cannot preserve. In particular test the joint divisibility constraints from three distinct positions after fixing the progression step. The two-shift inverse phase separates into a bilinear sum. A third modulus introduces an inverse modulo the product of the other two, outside the balanced range used here. Even one more fixed moment by itself would still leave the logarithmic tilt out of reach.
