@@ -91,6 +91,12 @@ The [deletion test](proofs/deletions.md) propagates missing residues in both dir
 
 In a range of larger rows where every pair actually works, the stated test needs depth $\Theta(\log M)$ to force joint inclusion. The [example at prime 1409](proofs/deletions.md#an-explicit-false-conflict-with-full-coverage) gives two different answers consistent through three levels, even though the true sets cover every residue.
 
+### Do integer counts determine which pairs work?
+
+The [count identities](proofs/counts.md) rule out the proposed holes at 1409. A chain of four deletions forces eight additional zeros. One of them contradicts a known three-term sum. If only sums through two terms are required, an [exact rational certificate](code/counts.txt) realizes the enlarged list.
+
+Even with integral counts and three-term occupancy, the test can reject a feasible pair at prime 331 or accept an impossible one at 23. Both examples include a mandatory site. At 331 two [optimal integer alternatives](proofs/counts.md#3-integer-errors-in-both-directions) survive even when every short representation is counted with its multiplicity. Recording [subset sizes modulo seven](proofs/counts.md#6-recording-subset-sizes) forces the correct table at 331. In much larger rows, the [ambiguity theorem](proofs/counts.md#5-ambiguity-of-multiplicities-in-large-rows) gives many different integer tables with identical prescription counts through the tested levels.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -120,6 +126,8 @@ python3 -B problems/287/code/propagation.py
 python3 -B problems/287/code/competing.py
 python3 -B problems/287/code/offsets.py
 python3 -B problems/287/code/deletions.py
+python3 -B problems/287/code/counts.py
+python3 -B problems/287/code/weight_bound.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -143,6 +151,8 @@ The [competing sums checker](code/competing.py) tests common prime divisors acro
 The [correlation checker](code/offsets.py) tests all 7,908 live unforced pairs in those intervals, compares the actual target to the average over translates and verifies five local examples.
 
 The [deletion checker](code/deletions.py) tests all 2,772 deletion edges at prime 1409, measures forced holes and false conflicts in 47 rows, and verifies the signed sums used to determine their private sumsets.
+
+The [count checker](code/counts.py) verifies the integer examples, the rational certificate and binary rank for each of the 153 pairs at 1409. The [norm checker](code/weight_bound.py) tests 1,426,939 candidates against [83 necessary inequalities](code/weight_bound.txt) and verifies both survivors in full. Both programs use only Python's standard library.
 
 ### Earlier experiments
 
@@ -182,9 +192,9 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Minimal forbidden requests | [f9aa56e](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f9aa56e81fe35723f3181f829b09d41d911071d8/problems/287) | `q464jm` |
 | Reciprocal cycle identities | [c323473](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c323473cea8a2f7c8d2c4aa150decb7d0d7e68bc/problems/287) | `4hzyfd` |
 | Competing sums and interval coverage | [d9904bf](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d9904bf454e8cca63314311645e3a9a296569d45/problems/287) | `5w6md5` |
-
-The [long-path result at 7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) is public. After an initial intake limit, the tracker accepted the long-path result for private review on 23 December 2026 with receipt `wpp87f`.
+| Long paths | [7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) | `wpp87f` |
+| Reciprocal offsets | [ff6bcd0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ff6bcd03cef4705e406bad71a21394c713d996d0/problems/287) | `yp3paj` |
 
 ## Contribute
 
-Start with the [limitation of the deletion test](proofs/deletions.md#6-the-remaining-obstruction). The [research log](RESEARCH.md) describes the next question about representation counts.
+Start with the [limits of integer counts](proofs/counts.md#6-scope). The [research log](RESEARCH.md) describes the next test using the number of sites in a representation.

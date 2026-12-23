@@ -2296,3 +2296,106 @@ checked it against the review form alongside the reciprocal-offset
 draft. Both are set up for email-only review. The propagation
 receipt `wpp87f` is excluded from the pending drafts. I did not
 send or schedule either entry.
+
+## 2026-12-23 · Submission retry
+
+The [submission form](https://erdosproblemaday.com/submit) accepted the
+[reciprocal-offset result at ff6bcd0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ff6bcd03cef4705e406bad71a21394c713d996d0/problems/287)
+at 17:06:17 UTC as a partial result signed David Rosa with AI
+assistance disclosed. The private review receipt is `yp3paj`.
+At 17:06:25 UTC the [site-deletion result at aab3ce3](https://github.com/davidautentico/erdos_problems_from_jaen/tree/aab3ce389590f817a3373779f74b11da1acc9252/problems/287)
+received an explicit HTTP 400 rejection at the shared hourly
+limit. There is no receipt for the latter attempt.
+
+## 2026-12-23 · Integer representation counts across deletions
+
+**Question.** Can the false conflict at 1409 from the
+[Boolean deletion test](proofs/deletions.md) survive integer
+multiplicities? Can a row still give a wrong answer about a
+pair when one required site is pinned?
+
+**Results.** The [count proof](proofs/counts.md) answers the
+first question negatively for the proposed support, even
+over the reals. Four deletion equations telescope along sites
+16, 8, 4 and 2. Reflection closes the chain. A missing joint
+residue at 13 and 17 forces eight extra holes, including
+$1/7+1/9+1/15$ at the child deleting 16. Thus even allowing
+other holes cannot save the conflict when all three-term sums
+must be occupied. The row is unchanged on moving the maximum
+from $18p$ to $18p+1$ to avoid an endpoint pin.
+
+**What failed.** At order two the enlarged set of holes has
+an exact rational lift. Floating projections suggested the
+candidate. The [705 signed coefficients](code/counts.txt)
+give an integer verification after clearing a common denominator.
+This leaves the question of an integral lift at that lower
+order open. The example fails if the true counts at zero
+for the root and both singletons are supplied. More generally
+at 1409 the 800 triples avoiding at least one member of a given
+pair give rank 704 modulo two, for every pair. Five low bits of
+their true zero counts fix the table. Computing these data
+already calls for information about the actual representations.
+
+**Integer obstructions.** At 23, a gap-forced pin gives an
+impossible pair accepted by positive integer counts. At 331,
+an endpoint pin gives a feasible pair rejected despite 34
+actual representations. Counting short subsets and complements
+separately catches both first attempts. A half-integer repair
+at 331 preserves all four holes. To test integer repairs, I
+searched the signed kernels of Section 1. An exploratory
+filter mistakenly used the first alternative's deficit in
+place of the true slack. Recomputing the bound directly gives
+$32-5=27$ at zero after deleting 4, 6, 11. The corrected
+enumeration matches 1,426,939 quadruples at the target. Just
+two survive [83 necessary inequalities](code/weight_bound.txt).
+Both meet all order-three multiplicity bounds. They achieve
+the minimum possible kernel norm nine. One has only the
+target hole and its reflection.
+
+**General results.** In the band of the
+[interval mixing lemma](proofs/rows.md#2-a-deletion-resistant-interval-of-cofactors)
+a pigeonhole argument on sparse symmetric perturbations gives
+many integer tables agreeing on every tested prescription.
+This changes counts away from the prescribed entries while
+keeping all supports full. Separating by exact subset size
+instead makes one deletion level sufficient by polynomial
+divisibility at each frequency. With sizes modulo $q$, depth
+$d$ and mandatory multiplicities through size $r$ and its
+complement, $q+2r+d\ge n$ suffices for a row of $n$ sites.
+
+**Reproduction.** Run both commands from the repository root.
+
+```sh
+python3 -B problems/287/code/counts.py
+python3 -B problems/287/code/weight_bound.py
+```
+
+**Mathematical blocker.** The order-three integer test with
+multiplicity bounds admits opposite answers on the same pair
+at 331. Exact size data remove that ambiguity, yet recovering
+the true table does not estimate which neighboring rows must
+omit adjacent sites as the maximum varies. The finite examples
+are already excluded globally. No bridge between the
+[finite certificate](proofs/mandatory.md#finite-certificate)
+and [Peng's eventual exclusion](https://hexagonmath.org/pdf/2612.00039v1)
+has been obtained. #287 remains open. Priority is unconfirmed.
+
+**Next step.** At 331 with $d=r=3$, test whether the two
+minimum-norm alternatives admit separate even and odd counts.
+At $z=-1$ an edge becomes a first difference, so a child is
+determined up to a constant by cyclic summation. Its total
+fixes the constant. Require the signed difference to have the
+same parity as the total count and absolute value bounded by
+it after subtracting known short contributions. Determine
+which moduli between two and seven force the true joint
+answer without assuming a norm bound.
+
+**Adversarial review.** An independent Codex reviewer raised
+the endpoint issue at 1409, then rechecked the unpinned
+formulation and the equal-mass argument at 23. The reviewer
+independently verified the rational and integer certificates,
+the binary ranks, the half-integer scaling and the two
+survivors by reversing the enumeration. They also checked
+the use of interval mixing and the size argument, including
+the boundary $q+2r+d=n$. No objections remain in this AI
+review.
