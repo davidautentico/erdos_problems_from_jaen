@@ -1768,3 +1768,99 @@ It covers the order bound, the local counting polynomial, the
 minimal examples and the test with all adjacencies on the 65 rows.
 It reports the use of AI and the remaining mathematical gap.
 External review is pending.
+
+## 2026-12-23 · Reciprocal identities on short cycles
+
+[Proof](proofs/cycle-identities.md) · [Checker](code/cycle_identities.py)
+
+I followed the affine return calculation from the
+[forbidden-set note](proofs/forbidden.md#5-a-restriction-on-extending-these-examples).
+For identity returns the normalized row intercepts differ by
+signed reciprocals of the common edge slopes. The proof gives
+the two neighboring sites in a triangle, excludes equal opposite
+slopes in a quadrilateral above $M/e+1$, and determines the two
+middle edges whenever a quadrilateral requests a site twice.
+
+**Failure of a local shortcut.** The identities allow several
+cycles to make independent demands. I searched for a site $x$
+whose neighbors led through pair conflicts to a common fourth
+row, testing the product of cofactor ratios around each cycle.
+I then followed conflicts to a common recipient prime. An initial
+search with lower endpoint $0.37M$ left no possible starting
+point for a representation of one. Lowering it to $M/3$ gave
+additional cofactors and destroyed one of the conflicts. Varying
+the upper endpoint and reselecting auxiliary primes recovered both
+at $M=32100$. In the final example all 38 clauses lie within the
+guaranteed span if the maximum is in $[31911,32100]$. The modular
+calculation allows all multiples from 10700 to 32100. These two
+quadrilaterals require cofactors 16 and 20 at 1511, which cannot
+occur together with 12 and 14. This illustrates the mechanism
+inside the [finite range](proofs/mandatory.md).
+
+**Counting argument.** For a path relation $By=Ax+C$, closing
+through another prime gives an exact factorization with signed
+product $AB$ up to sign. I first considered bounding the divisor
+count separately on every path. The factor $AB$ grows exponentially
+in the path length, so that bound deteriorates too quickly.
+Instead I summed the divisor weights over the integer solutions
+of the tree equations by applying Hölder in opposite directions
+on each edge. A closing neighbor costs one further prime condition
+in [Rudnick's arithmetic large sieve, Theorem 2.1](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/LargeSieve1.pdf#page=2).
+Its cofactor on the new prime need not be enumerated.
+
+For $L=\log M$ and prime heights at most $L(\log L)^2$, each of
+$t$ closing vertices saves a power of $L$, up to a total loss
+$L^\eta$, on the indicated trees of size at most
+$c(t,\eta)\log L/\log\log L$. This includes the prime band of
+[the fixed-row reduction](proofs/closure.md#7-a-shorter-cutoff-at-the-entropy-scale).
+Marking the short connected rank-two subgraphs costs
+$O_\eta(M/L^{4-\eta})$ edges. A breadth-first tree proves that
+these contain every edge of any minimal contradiction of small
+ambient diameter after propagation. Separately, apart from
+$O_{t,\eta}(M/L^{t+2-\eta})$ possible centers, the cycle rank
+in balls of the stated radius is bounded by $200t^2$.
+
+**Reproduction.** The checker verifies each clause deletion by
+an independent modular search and checks the formulas in two
+complete finite graphs on the specified prime and site ranges.
+At $(M,H_0)=(10^6,20)$ and $(4\cdot10^6,30)$ the graphs have
+2,276 and 12,240 triangles and quadrilaterals respectively.
+With a size limit of five the rank-two marking selects 2,612
+and 17,566 edges respectively. This is a finite test of the
+construction. The asymptotic proof does not extrapolate these
+counts.
+
+**Blocker.** The estimate does not supply a lower bound of even
+one inconsistent family per maximum. Also, a graph with two long
+cycles meeting at one vertex can have every small ball a tree
+and still be inconsistent when every row can take only one edge.
+This abstract example rules out inferring consistency from local
+tests alone. Whether the actual zero residues can sustain such
+long conflicts uniformly is unresolved. The gap between the finite
+certificates and [Peng's eventual bound](https://hexagonmath.org/pdf/2612.00039v1)
+remains. **#287 is open.**
+
+**Next step.** Split each row into groups of contacts linked by
+minimal forbidden sets after pinning. Distinct groups can be
+handled separately because every forbidden set is contained in
+one group. On a long path in this refined graph, first study
+rows that forbid their two path sites together but allow each
+separately. Count primes admitting strings of such pairs after
+pins from short forced-empty rows. Compare their length with
+the localization radius and test whether a longer minimal
+contradiction can instead use rows whose forbidden sets all
+have size at least three. In that case the minimum degree grows
+and a small ball of low cycle rank has to expand rapidly.
+
+**Adversarial review.** A separate Codex reviewer checked the
+tree count, the sieve with a growing number of forms, the local
+graph arguments and the reciprocal formulas. I made the range
+of starting points and the propagation assumption explicit in
+Section 1. Independent row enumeration confirmed the contradiction
+and feasibility after all 38 single deletions. The reviewer
+recounted the short cycles via common neighbors and the rank-two
+configurations via disjoint paths. The latter counts by type
+(two triangles sharing a vertex, then path lengths 1/2/2,
+1/2/3 and 2/2/2) were 310, 92, 342, 30 and 2653, 574, 2517, 243.
+The revised argument and finite checks passed with no open
+objection. This is AI review.

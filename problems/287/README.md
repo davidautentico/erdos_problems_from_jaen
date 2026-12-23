@@ -61,6 +61,12 @@ After forced inclusions, orient each remaining gap clause toward a site that wil
 
 At prime 1439 every pair works, yet the three cycles require a forbidden triple. Even restoring every adjacency among the 65 selected rows leaves the pair test unable to force a single remaining direction. These examples explain a limitation of pair tests within the checked range. They do not prove that an obstruction occurs in every interval.
 
+### Where can short cycles force a contradiction?
+
+The [reciprocal cycle identities](proofs/cycle-identities.md) restrict how a prime row can join two other rows on a path. Write $L=\log M$ and use all prime rows of height at most $L(\log L)^2$. For any fixed $0<\eta<1$, one can mark $O_\eta(M/L^{4-\eta})$ gap clauses before reading the residues. After propagation, every minimal contradiction of graph diameter at most $c_\eta\log L/\log\log L$ uses only marked clauses.
+
+A [two-cycle example](proofs/cycle-identities.md#7-two-independent-requests-from-quadrilaterals) shows that two quadrilaterals can force incompatible choices at prime 1511. The count gives an upper bound on the region to check. Whether each remaining span contains any contradiction is unresolved.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -85,6 +91,7 @@ python3 -B problems/287/code/cutoffs.py
 python3 -B problems/287/code/progressions.py
 python3 -B problems/287/code/closure.py
 python3 -B problems/287/code/forbidden.py
+python3 -B problems/287/code/cycle_identities.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -98,6 +105,8 @@ The [progression checker](code/progressions.py) verifies the exponent arithmetic
 The [closure checker](code/closure.py) verifies the four examples, including the 537 rows added after the initial selection at $M=26195$, and checks 12,908 extensions.
 
 The [request checker](code/forbidden.py) reconstructs the earlier two-cycle example, reads the [three further certificates](code/forbidden.txt) and checks the local graph bound at 5,105 vertices. At rank five, 7,200 orientations pass through order four and none passes order five.
+
+The [cycle checker](code/cycle_identities.py) verifies the minimal 38-clause example, tests the reciprocal identities on 14,516 triangles and quadrilaterals across two graphs, and counts the edges marked at a five-vertex limit.
 
 ### Earlier experiments
 
@@ -138,4 +147,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with the [restriction on extending finite examples](proofs/forbidden.md#5-a-restriction-on-extending-these-examples). The [research log](RESEARCH.md) describes the next question about cycles and the arithmetic of the rows.
+Start with the [localization of small contradictions](proofs/cycle-identities.md#locating-small-contradictions-even-in-a-large-component). The [research log](RESEARCH.md) describes the remaining question about the propagation of incompatible requests over long paths.
