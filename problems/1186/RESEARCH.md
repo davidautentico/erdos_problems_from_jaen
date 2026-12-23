@@ -1365,3 +1365,15 @@ and packing checks in `plateau.py` and `joint_packing.py` also
 passed. The two independent searches for the new restricted
 178-term result finished in 44.22 and 57.85 seconds. These
 timings describe the local machine and concurrent workload.
+
+## 2026-12-23 · Publication and submission status
+
+All 16 files for the proofs, code, documentation and completed
+timings at [revision 4dc6b3d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4dc6b3dec0e142cf759e15866cbf664acabdaa5d/problems/1186)
+matched the public GitHub copies byte for byte. At 16:00 UTC
+the [submission form](https://erdosproblemaday.com/submit)
+returned HTTP 400 because the site had reached its daily intake
+cap. The request identified David Rosa, marked the result partial,
+disclosed AI involvement and linked both proofs, the timed log and
+the project. No receipt was issued. A local email draft was prepared
+and left unsent. Check intake before resubmitting to avoid duplicates.

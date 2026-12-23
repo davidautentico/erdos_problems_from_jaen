@@ -347,6 +347,12 @@ python3 -B problems/1186/code/replay.py --workers 7
 
 ## Submissions and review
 
+The [triple thresholds, residue proof and timed reruns](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4dc6b3dec0e142cf759e15866cbf664acabdaa5d/problems/1186)
+are public at revision `4dc6b3d`. On 23 December 2026 the site's
+[submission form](https://erdosproblemaday.com/submit) declined
+this follow-up because it had reached its daily intake cap.
+No receipt was issued.
+
 The [conditioned minima and window thresholds](proofs/conditioned.md)
 at [revision 1a14ddd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/1a14dddc68559f5c2327f2e79f3d49e8cda7ffbb/problems/1186)
 were queued as a partial contribution on 23 December 2026 under
