@@ -103,6 +103,12 @@ At 331 both alternative tables admit [rational parity splits](proofs/size-classe
 
 For [rows near the entropy scale](proofs/size-classes.md#6-exact-sizes-near-the-entropy-scale), after the allowed deletions an asymptotically uniform fraction of subsets of each central size attains each residue, outside a small set of exceptional primes. In that band and in [full rows](proofs/size-classes.md#5-sharpness-for-integer-table-recovery), the note gives ranges where the integer recovery threshold is sharp. The different tables in these constructions agree on feasibility.
 
+### Do power moments recover feasibility?
+
+**No, in general.** The [two constructions](proofs/requests.md) give wrong answers in both directions on intervals of reciprocal weights, even with integer even and odd counts, short-subset lower bounds and every deletion equation through the stated depth. On short rows, all moments modulo a growing power of the row prime can still admit every request when no nonempty zero subset exists. On longer rows the proposed counts can reject exactly one feasible prescription while matching moments through degree $p-2$ modulo $p$ in both classes. These examples test the row conditions in isolation.
+
+At [331](proofs/moments.md#2-distribution-at-a-single-node) the six signed moments permit both false conflicts on the target and all single exchanges. The ordinary second moment rules out those two tables. In a separate [counting theorem](proofs/moments.md#4-counting-tables-with-all-moments-prescribed), ambiguity of multiplicities persists even when the exact counts at every request are given.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -136,6 +142,8 @@ python3 -B problems/287/code/counts.py
 python3 -B problems/287/code/weight_bound.py
 python3 -B problems/287/code/size_classes.py
 python3 -B problems/287/code/exchange.py
+python3 -B problems/287/code/moments.py
+python3 -B problems/287/code/moment_holes.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -163,6 +171,8 @@ The [deletion checker](code/deletions.py) tests all 2,772 deletion edges at prim
 The [count checker](code/counts.py) verifies the integer examples, the rational certificate and binary rank for each of the 153 pairs at 1409. The [norm checker](code/weight_bound.py) tests 1,426,939 candidates against [83 necessary inequalities](code/weight_bound.txt) and verifies both survivors in full. Both programs use only Python's standard library.
 
 The [size-class checker](code/size_classes.py) verifies the [six rational certificates](code/size_classes.txt) and exhausts small signed kernels. The [exchange checker](code/exchange.py) propagates the [four integer vectors](code/exchange.txt) and tests the inequalities at all 697 nodes.
+
+The [signed moment checker](code/moments.py) reads [two integer kernels](code/moments.txt) and proves the finite Fourier bounds by integer comparisons. The [449 checker](code/moment_holes.py) verifies the single false conflict among 2,889 prescriptions and checks both classes at every node.
 
 ### Earlier experiments
 
@@ -209,4 +219,4 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 
 ## Contribute
 
-Start with the [parity reduction](proofs/size-classes.md#2-a-finite-integer-test-for-parity) and the [research log](RESEARCH.md).
+Start with the [moment constructions](proofs/requests.md) and the [research log](RESEARCH.md).

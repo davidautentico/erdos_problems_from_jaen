@@ -2534,3 +2534,99 @@ the private submission to the existing queue, whose next run
 begins 24 December at 01:30 Madrid time, subject to earlier
 entries and intake limits. The two accepted entries above
 are excluded from retries.
+
+## 2026-12-23 · Signed moments and false answers in both directions
+
+**Status.** The [joint request theorem](proofs/requests.md) proves
+a limitation on this approach to #287. Even the full system of
+integer parity counts, deletion equations and signed moments (M)
+can give the wrong answer in either direction. The examples use
+actual intervals of cofactors, with first denominator asymptotic
+to one quarter of the maximum. They concern necessary local tests.
+They do not construct adjacent omissions forcing the requests,
+or a representation of one. The gap between finite exclusion
+and eventual exclusion remains open. Priority is unconfirmed.
+
+**What happened at 331.** I imposed the six odd centered moments
+at $B=\{2,9,14\}$ for both minimum ordinary kernels and used
+integer signed kernels, as proposed above. The
+[discrepancy bound](proofs/moments.md#2-distribution-at-a-single-node)
+shows that every six-vector occurs locally even with any eleven
+reflected pairs fixed. The Fourier proof reserves twelve pairs for
+Cauchy–Schwarz and bounds the rest using root counts for an odd
+polynomial. This controls the local choices alone.
+
+I scaled the transported linear forms by their available slack,
+reduced the lattice basis and searched near the center with a
+bounded list of candidates. I also reweighted the tight constraints
+and restricted the search to triples containing a particular pin.
+These runs gave no proof of full feasibility or infeasibility.
+The [two exact witnesses](code/moments.txt) work through all single
+exchanges and their ancestors. For the other nodes, the respective
+failures include 310 and 309 triples. The full fixed-table question
+with (M) at 331 is still open. Adding the **ordinary** second moment
+kills both examples. This led to testing much stronger moment data
+and varying the ordinary counts too.
+
+**Moving beyond the fixed examples.** The
+[lattice count](proofs/moments.md#4-counting-tables-with-all-moments-prescribed)
+determines the leading log number of compatible tables in the
+entropy band even with every power moment modulo $p^k$ and exact
+counts on all requests. The proof uses the geometric mean of the
+largest Fourier multiplier under deletions. This ambiguity alone
+does not change any request.
+
+The [new construction](proofs/requests.md) instead starts at one
+deepest node, rounds while controlling the residues of both classes,
+then transports to all other nodes. It uses the short-row and
+interval mixing estimates of [rows.md](proofs/rows.md) and the
+parity reduction of [size-classes.md](proofs/size-classes.md).
+
+* For almost all primes in the specified short band, every
+  nonempty inclusion fails in truth. The rounded tables accept
+  everything. For depth $d=o(W)$ and the given mandatory range
+  the required exponent of precision for any specified nonempty
+  inclusion is asymptotic to $n\log2/\log p$.
+* For longer rows two frequencies nearly cancel the factors at
+  the deleted sites. This allows a reflected pair of zeros at
+  one node while the other deepest nodes stay close to uniform.
+  Every moment through degree $p-2$ is correct modulo $p$ in
+  each class. Exactly one prescription at zero gets the wrong
+  answer. At 449 that request has 153,050,003 true completions.
+
+**Verification.** Run the two commands from repository root
+
+~~~sh
+python3 -B problems/287/code/moments.py
+python3 -B problems/287/code/moment_holes.py
+~~~
+
+One independent Codex reviewer rechecked all 697 nodes at 331,
+the discrepancy inequalities and the lattice argument. I made the
+reciprocal-weight hypothesis explicit in the asymptotic application.
+A second reviewer identified the sum obstruction to my original
+choice of small first denominators. I moved both constructions
+to starts near one quarter of the maximum, checked the prime and
+frequency bounds again and included mixed prescriptions. The
+reviewer checked these revisions, the precision threshold and
+the input estimates, then independently reproduced the example
+at 449 by splitting into two halves of 18 sites and verifying
+every exchange. No objections remain in these AI reviews.
+
+**Next step.** Study ordinary Fourier magnitudes on a selected
+set of frequencies as an additional test. At one node the ratio
+of proposed to true ordinary Fourier transforms is the transform
+of the common integer kernel $g$ of [counts.md](proofs/counts.md).
+No true factor vanishes. Bounds by one on the magnitudes of
+*all* these ratios force $\sum_x g(x)^2\le1$ by Parseval, hence
+$g=\delta_0$ by integrality, symmetry and mass. Determine whether
+bounds on a small set chosen from the row before specifying the
+request can force support at zero. Start at 449 with the two
+frequencies in §4 and vary the choice of odd multiplier. A proof
+must control the unchecked frequencies or exhibit another way
+to move the hole.
+
+**Pending form.** The parity and exact-size note at a4472a7
+was explicitly rejected again at the shared hourly limit at
+18:14:53 and 18:26:37 UTC. Neither attempt generated a receipt.
+Previously confirmed submissions were left untouched.
