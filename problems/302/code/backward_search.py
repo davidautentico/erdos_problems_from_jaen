@@ -15,7 +15,7 @@ def matrix(sets,size):
     return coo_matrix((np.full(len(ii),-1.),(ii,jj)),shape=(len(sets),size)).tocsr()
 
 
-def certificate(i,j,h,U,g,E):
+def certificate(i,j,h,U,g,E,*,independent=False):
     A=sum([E[q] for q in PS[:i+1]],[])
     V=set().union(*A)
     B=sum([E[q] for q in PS[i+1:j+1]],[])
@@ -36,13 +36,13 @@ def certificate(i,j,h,U,g,E):
     for p in PS[:i+1]:
         add(('d',p),{v for v in V if v%p==0},U[i,g[h//p]])
     for t in range(h//2,h,max(1,h//22)):
-        add(('h',t),{v for v in V if v<=t},U[i,g[t]])
-    targets=[j,i+1,j,i+1]
-    for r in range(5):
+        if t in g:add(('h',t),{v for v in V if v<=t},U[i,g[t]])
+    targets=[j,i+1] if independent else [j,i+1,j,i+1]
+    for r in range(len(targets)+1):
         a=linprog(np.ones(h),matrix(support,h),-np.array(rhs))
         assert a.success
         if not r:base=a.fun
-        if r==4 or not B:break
+        if r==len(targets) or not B:break
         j=targets[r]
         B=sum([E[q] for q in PS[i+1:j+1]],[])
         D=sorted(set().union(*B))
@@ -66,7 +66,7 @@ def certificate(i,j,h,U,g,E):
         for key,w in entries:
             print(w,*key)
         sys.stdout.flush()
-        U[i,g[h]]=value
+        if not independent:U[i,g[h]]=value
 
 
 

@@ -5,7 +5,11 @@
 #include <random>
 #include <vector>
 using namespace std;
-constexpr int H=2047;
+#ifdef PRIME89
+constexpr int H=4095, start=2048, stride=32, last=89;
+#else
+constexpr int H=2047, start=1782, stride=16, last=61;
+#endif
 using Edge=array<int,3>;
 mt19937 rng(302);
 int main(){
@@ -15,10 +19,10 @@ int main(){
     vector<Edge> edges;
     for(int a=1;a<=H/2;++a)for(int b=a+1;b<2*a;++b)if(a*b%(b-a)==0){
         int c=a*b/(b-a);
-        if(c<=H && max({factor[a],factor[b],factor[c]})<=61)edges.push_back({a,b,c});
+        if(c<=H && max({factor[a],factor[b],factor[c]})<=last)edges.push_back({a,b,c});
     }
     vector<int> best;
-    for(int h=1782;;h=min(h+16,H)){
+    for(int h=start;;h=min(h+stride,H)){
         vector<Edge> e;
         vector<vector<int>> inc(H+1);
         for(auto t:edges)if(t[2]<=h){
@@ -27,6 +31,7 @@ int main(){
         }
         vector<int> cnt(e.size()),bad,pos(e.size()),w(e.size(),1),on(H+1),age(H+1),cover;
         for(int i=0;i<int(e.size());++i){pos[i]=i;bad.push_back(i);}
+        vector<int> lossOf(H+1);
         auto flip=[&](int x){
             on[x]^=1;
             for(int j:inc[x]){
@@ -35,7 +40,9 @@ int main(){
                     pos[bad.back()]=pos[j];
                     bad.pop_back();
                 }
+                if(cnt[j]==1)for(int y:e[j])if(on[y]!=(y==x))lossOf[y]-=w[j];
                 cnt[j]+=on[x]?1:-1;
+                if(cnt[j]==1)for(int y:e[j])if(on[y])lossOf[y]+=w[j];
                 if(!cnt[j]){pos[j]=bad.size();bad.push_back(j);}
             }
         };
@@ -63,7 +70,7 @@ int main(){
             for(int a=0;a<int(cover.size());++a){
                 int v=cover[a],l=0;
                 if(v==x)continue;
-                for(int j:inc[v])if(cnt[j]==1)l+=w[j];
+                l=lossOf[v];
                 if(l<loss || (l==loss && age[v]<age[cover[k]])){loss=l;k=a;}
             }
             age[cover[k]]=step;

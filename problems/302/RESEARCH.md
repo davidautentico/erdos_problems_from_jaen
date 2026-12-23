@@ -861,3 +861,49 @@ with the explicit five-per-hour limit. No receipt was issued.
 Attempts stopped. Carry already has receipt gu4zj4. Keep projection,
 shared products, simultaneous deletions, minimum covers and the
 new backward propagation note in the 24 December queue.
+
+## 23 December 2026 · Explicit covers through prime 89
+
+[Proof](proofs/p89.md) · [Endpoint certificate](code/p89_local.py)
+· [65 covers](code/p89_covers.tsv) · [Replay](code/p89_replay.py)
+
+The unconditional finite result is **3375 ≤ f(4095) ≤ 3402**.
+At stage 89 the cover of size 551 and a weighted lower bound
+of 524 leave a gap of 27. The weights on 976 triples and 167
+sets requiring two hits give 5,237,572,337 units against a
+capacity of ten million per vertex. Larger primes contribute
+exactly 169 by disjoint copies through height 42. We have not
+determined priority for this finite interval.
+
+The 94 weighted certificates and the height and prime transfers
+yielded 2,556 improved regular samples. A total of 1,205 anchors
+were emitted, including 859 off-grid. A second round of these
+moves made no change. The subsequent forward replay improved
+1,235,262 samples. A further reverse pass with existing prices
+gave zero increases. The conditional ceiling is
+**0.828123127131912**, leaving 627.139708752 per million.
+The imported rank and exterior assumptions remain in force.
+
+A genuine obstruction remains. Even exact ranks at every stage
+on 2048 through 4095 cannot yield a ceiling below
+0.827775908365813 in this forward replay. The stronger experiment
+merged all three optimistic comparisons at once, covering every
+stage from 1782 through 4095 and primes 37 through 5003 at
+heights through 1781. The method floor is 0.827735624063305,
+still 239.636640145 per million above the target. The separate
+gains cannot simply be summed. Three adversarial reviewers
+checked the endpoint, the transfers and the two comparisons,
+including the off-grid heights. No outstanding objections
+remain. The new stages used saved intermediates.
+
+Next, screen heights 4096 through 8191 with explicit covers
+through prime 127. The next prime 131 has twice its largest
+possible cofactor at most 124, so all later layers again split
+exactly. Compare the optimistic replay on this interval and
+its union with the previous three before investing in dual
+search. The independent alternative is still to locate the
+support of iterations 14 and 17 and settle their overlap.
+
+The reviewed partial result belongs after weighted backward
+propagation in the existing 24 December queue. No new website
+receipt in this session.

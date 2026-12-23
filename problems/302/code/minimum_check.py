@@ -66,9 +66,11 @@ def example():
     assert next(rows,None) is None
 
 
-def verify(file,binary=None,*,backward=False):
+def verify(file,binary=None,*,backward=False,wide=False):
     prefix='backward' if backward else 'minimum'
     limit=2047 if backward else 1680
+    if wide:
+        prefix,limit="p89",4095
     dependent=0
     g=grid()
     bounds={}
@@ -90,7 +92,7 @@ def verify(file,binary=None,*,backward=False):
     E=layers(limit)
     for line in stream:
         p,h,value,n,scale=map(int,line.split())
-        assert 1<=h<=limit and p in PS and 5<=p<=61 and scale>0
+        assert 1<=h<=limit and p in PS and 5<=p<=(89 if wide else 61) and scale>0
         if backward:
             assert p>=29 and h>=1782
         A={t for q in PS if q<=p for t in E[q] if t[-1]<=h}

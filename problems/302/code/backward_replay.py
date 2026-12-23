@@ -10,7 +10,7 @@ from backward_upper import envelope
 from shared_replay import merge
 
 
-def extend(w,run,forward,reverse):
+def extend(w,run,forward,reverse,*,wide=False):
     # minimum_replay calls this before replacing its actual profile by the comparison.
     close(w/'points2047',w/'sample_net')
     for label,table in [('points2047','return'),('later2047','later'),('all2047','limit')]:
@@ -22,6 +22,9 @@ def extend(w,run,forward,reverse):
         if table=='return':
             run('reverse2047',[reverse[0],w/'profile2047',*reverse[2:]])
             assert not (w/'reverse2047').stat().st_size
+            if wide:
+                from p89_replay import extend as replay_wide
+                replay_wide(w,run,forward,reverse)
 
 
 def compare():

@@ -34,6 +34,7 @@ Every forbidden triple must lose at least one member. A set of omitted integers 
 | [Simultaneous deletions](proofs/removal.md) | $\alpha\le 0.828123190544019$ conditionally | The unconditional 41, 43 and 47 example saves one beyond the exact joint price. |
 | [Minimum old covers](proofs/minimum.md) | $\alpha\le 0.828123184947823$ conditionally | At height 1680 every minimum old cover meets at least eight crossing products. The net increase is at most 33 unconditionally. |
 | [Weighted backward propagation](proofs/backward.md) | $\alpha\le 0.828123180667069$ conditionally | Even exact ranks at all stages on heights 1782 through 2047 alone cannot reach the target by the same forward replay. |
+| [Explicit covers through prime 89](proofs/p89.md) | $\alpha\le 0.828123127131912$ conditionally | The independent finite certificate gives $3375\le f(4095)\le 3402$. |
 | [Proposed combination](proofs/overlap.md#3-a-sufficient-condition-on-iterations-14-17-and-23) | **Target only** $\alpha\le 0.827495987423160$ | The allowable loss is 4.354616974 omissions per million. This has yet to be proved. |
 
 The audit excludes vertices in triples whose prime factors after dividing out the common gcd are all at most 160,000. It also excludes vertices with at least two prime factors in $(257,160000]$, counted with multiplicity. These exclusions account for the identified internal ranks from iteration 23. The remaining inherited omissions still need to be located.
