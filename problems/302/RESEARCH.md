@@ -812,3 +812,52 @@ gain could persist.
 The carry receipt gu4zj4 is already on record. Keep the new
 partial request after projection, shared products and deletions
 for 24 December. No submission of the minimum-cover note today.
+
+## 23 December 2026 · Backward propagation over heights 1782 through 2047
+
+[Proof](proofs/backward.md) · [Weighted certificates](code/backward.tsv)
+· [Height propagation](code/backward.py) · [Replay](code/backward_replay.py)
+
+The 35 sampled heights yielded 157 improved certificates. Extension
+covers for larger primes contributed to 93. Removing those terms
+while keeping all other weights weakened all 93, and 92 then
+ceased improving the previous profile. The attempted recursion
+through newly derived larger-prime ranks did not contribute.
+All 202 extension terms use primes 53, 59 or 61. The actual
+improvements end at prime 47. The verifier consequently uses
+only the previous inputs.
+
+A descending scan charges at most one per distinct new largest
+entry. An ascending scan then uses monotonicity. There were 1,221
+strict increases over the previous profile and over height scans
+alone, totaling 3,774 with peak eight. Both reviewers checked
+the certificates or comparisons independently. The 2,494 inputs
+matched the previous profile. The earlier transferred prices gave
+zero increases on the subsequent reverse pass.
+
+The conditional ceiling is **0.828123180667069**. The gap to
+0.827495987423160 remains 627.193243909 per million. We reused
+saved intermediates with unchanged imported rank and exterior
+hypotheses. The 18 explicit covers at stage 61 and exact small
+scaled ranks give two comparisons. Granting optimistic values
+at all stages from 29 yields a method floor of 0.828106233218067.
+Extending to every stage gives 0.828104048688658. Thus further
+work within these heights alone cannot reach the target by the
+same forward calculation, even with exact ranks.
+
+Next, screen larger intervals before generating dual certificates.
+Start at heights 2048 through 4095 with covers at prime 89,
+since the next prime 97 has no crossings there. Compute the
+optimistic integrated gain first. In parallel with this direction,
+the separate outstanding overlap issue is whether the inherited
+iterations 14 and 17 can be located with enough support detail
+to use the original exterior credits.
+
+## 23 December 2026 · Pending submissions
+
+The projection retry at 17:02:55 UTC returned HTTP 403, error
+1010. The regular form retry at 17:07:22 UTC returned HTTP 400
+with the explicit five-per-hour limit. No receipt was issued.
+Attempts stopped. Carry already has receipt gu4zj4. Keep projection,
+shared products, simultaneous deletions, minimum covers and the
+new backward propagation note in the 24 December queue.

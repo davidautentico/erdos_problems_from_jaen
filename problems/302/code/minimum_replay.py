@@ -36,7 +36,7 @@ def upper(binary,exact,path):
     assert counts=={37:918,41:832,43:606,47:351}
 
 
-def extend(w,run,forward,reverse):
+def extend(w,run,forward,reverse,*,backward=False):
     assert jp.records(w/'final_net')==jp.records(HERE/'removal_return.tsv')
     verify(w/'actual',w/'net_grid')
     upper(w/'net_grid',w/'exact',w/'optimist')
@@ -47,6 +47,9 @@ def extend(w,run,forward,reverse):
         if label=='actual':
             run('after_minimum',reverse)
             assert not (w/'after_minimum').stat().st_size
+            if backward:
+                from backward_replay import extend as replay_backward
+                replay_backward(w,run,forward,reverse)
     return jp.records(HERE/'minimum_return.tsv')
 
 

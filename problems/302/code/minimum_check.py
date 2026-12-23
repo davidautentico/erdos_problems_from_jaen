@@ -66,10 +66,13 @@ def example():
     assert next(rows,None) is None
 
 
-def verify(file,binary=None):
+def verify(file,binary=None,*,backward=False):
+    prefix='backward' if backward else 'minimum'
+    limit=2047 if backward else 1680
+    dependent=0
     g=grid()
     bounds={}
-    stream=iter((HERE/'minimum.tsv').read_text().splitlines())
+    stream=iter((HERE/(prefix+'.tsv')).read_text().splitlines())
     anchors=[]
     if binary:
         values=array('i')
@@ -80,18 +83,22 @@ def verify(file,binary=None):
         if binary:
             assert bounds[p,h]==values[PS.index(p)*len(g)+g[h]]
         return bounds[p,h]
-    for line in (HERE/'minimum_inputs.tsv').read_text().splitlines():
+    for line in (HERE/(prefix+'_inputs.tsv')).read_text().splitlines():
         p,h,r=map(int,line.split())
         assert (p,h) not in bounds and 0<=r<=h
         bounds[p,h]=r
-    E=layers(1680)
+    E=layers(limit)
     for line in stream:
         p,h,value,n,scale=map(int,line.split())
-        assert 1<=h<=1680 and 5<=p<=47 and scale>0
+        assert 1<=h<=limit and p in PS and 5<=p<=61 and scale>0
+        if backward:
+            assert p>=29 and h>=1782
         A={t for q in PS if q<=p for t in E[q] if t[-1]<=h}
         V=set().union(*A)
         total=0
         loads=Counter()
+        base_load=Counter()
+        base_total=0
         for _ in range(n):
             weight,kind,*args=next(stream).split()
             weight=int(weight)
@@ -121,16 +128,25 @@ def verify(file,binary=None):
                 price=rank(p,h//q)
             assert set(vertices)<=V
             total+=weight*price
+            if backward and kind!='s':
+                base_total+=weight*price
+                for v in vertices:
+                    base_load[v]+=weight
             for v in vertices:
                 loads[v]+=weight
         assert max(loads.values())<=scale
         assert value==(total+scale-1)//scale>rank(p,h)
         anchors.append((p,h,value,0))
+        if backward:
+            cap=max(base_load.values(),default=1)
+            dependent+=int((base_total+cap-1)//cap<value)
     assert len(set((p,h) for p,h,*_ in anchors))==len(anchors)
     with Path(file).open('w') as f:
         for row in sorted(anchors):
             print(*row,file=f)
     print(len(anchors),'verified rank improvements')
+    if backward:
+        print(dependent,'weaken if extension rows are removed')
 
 
 if __name__=='__main__':
