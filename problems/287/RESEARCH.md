@@ -2411,3 +2411,114 @@ receipt. The next queue run begins 24 December at 01:30
 Madrid time, subject to earlier entries and intake limits.
 The accepted reciprocal-offset revision is excluded from
 retries.
+
+## 2026-12-23 · Private review receipts
+
+The form returned its hourly limit at 17:38:54 UTC. After the
+window advanced it accepted both pending #287 partial results
+under David Rosa with AI assistance disclosed. These are private
+review receipts. Neither is a verdict.
+
+| UTC | Topic | Public revision | Receipt |
+| --- | --- | --- | --- |
+| 17:45:25 | Consistency across deletions | [aab3ce3](https://github.com/davidautentico/erdos_problems_from_jaen/tree/aab3ce389590f817a3373779f74b11da1acc9252/problems/287) | `nnfv62` |
+| 17:45:32 | Integer representation counts | [c9248a8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c9248a890e5e717a52c5dff445e269aa29c58321/problems/287) | `kafugn` |
+
+## 2026-12-23 · Even and odd representation counts
+
+**Task.** Split both norm-nine alternatives at prime 331 by
+parity and test other size moduli. The [new proof](proofs/size-classes.md)
+uses depth three. Here order $r$ means counting every subset
+of size at most $r$ and each complement, with multiplicity.
+At $B=\{2,9,14\}$ a positive answer requires residue 241.
+Exactly 34 genuine subsets of the remaining row work.
+
+**Finite results.** For the test with order three, the least
+modulus forcing the true answer over the rationals is seven.
+The [six certificates](code/size_classes.txt) cover separate
+moduli from two through six, including both fixed ordinary
+tables for parity. The upper bound follows from the earlier
+[size recovery theorem](proofs/counts.md#6-recording-subset-sizes).
+This leaves open the effect of requiring different moduli to
+share a common projection.
+
+**Where integrality matters.** Each signed table is determined
+by one vector on $B$. Exchanging a deleted site amounts to a
+cyclic window sum. At $B$ alone the numbers of vectors allowed
+by the two ordinary tables have 216 and 211 digits. A direct
+use of the ordinary kernel on the signed counts violates
+nonnegativity. Even allowing real signed kernels, an integer
+split at order three would require norm greater than 13.
+A polynomial congruence bounds the cost of fractional
+coefficients. The remaining small kernels number 10,528 per
+table and all fail at $B$.
+
+**Experiments and certificates.** I used floating projections
+and exact corrections to find the rational certificates.
+For integral vectors I reduced a basis for the transported
+differences with weights reflecting the available slack,
+then tested integer choices near the real solution. Uniform
+weights gave many violations. Reweighting and keeping
+several choices during rounding gave the [four vectors](code/exchange.txt).
+The first two satisfy all order-three inequalities through two
+exchanges from $B$, including all 274 triples that meet $B$.
+Their forced extensions fail at 63 and 70 triples disjoint
+from $B$. The last two satisfy the full integer parity test
+at order two. At order three they miss by one in 22 and
+eight entries respectively, on ten and four triples.
+The search supplies witnesses. Exhaustion is claimed only
+in the bounded-norm argument.
+
+**Analytic results.** The recovery threshold $q+2r+d\ge n$
+is sharp for full prime rows in the range of §5. For the
+much shorter rows near the entropy scale in §6, I extended
+the [interval argument](proofs/rows.md#2-a-deletion-resistant-interval-of-cofactors)
+to exact central subset sizes. A bias matching the requested
+size keeps its probability large enough for conditioning.
+Pairs of cofactors $2i,3i$ disjoint from the other three blocks
+control the size frequency. This yields the same sharp
+integer threshold in the stated range of §6. Even the count
+at a specified residue can vary. All supports stay full there.
+
+**Reproduction.** These programs use exact arithmetic and
+the Python standard library.
+
+```sh
+python3 -B problems/287/code/weight_bound.py
+python3 -B problems/287/code/size_classes.py
+python3 -B problems/287/code/exchange.py
+```
+
+**Mathematical blocker.** The single-modulus linear conditions
+at 331 allow a false conflict through modulus six. The order-three
+integer parity problem still requires simultaneous inequalities
+on the disjoint triples. No argument here eliminates all signed
+kernels of larger norm or produces a full order-three integer
+split. In the large rows the new estimate makes feasible
+requests abundant, leaving the exceptional primes and shorter
+rows uncontrolled. It gives no uniform adjacent omission across
+the gap between the finite checks and
+[Peng's finite reduction](https://hexagonmath.org/pdf/2612.00039v1).
+#287 remains open. Priority for these results is unconfirmed.
+
+**Next step.** Add the signed moment conditions (M) in §3.
+At 331 the four displayed vectors have nonzero first moments.
+All signed moments through degree 12 vanish modulo 331 for
+true counts. This is equivalent to an integer signed kernel.
+Use the antisymmetry about 141 to impose the six odd centered
+moments modulo 331 on the single vector at $B$. Then test
+whether the remaining interval constraints admit an integral
+solution for either ordinary table without a norm bound.
+Keep this strengthened test distinct from the original parity
+test.
+
+**Adversarial review.** A separate Codex reviewer independently
+enumerated true subsets and reproduced all six rational
+certificates and the signed-kernel count. They recovered
+the four integer tables by inverting differences from the
+root and checked the 1,936 edges per table. They verified
+the moment criterion, the dense-row estimates and the inputs
+and conditioning in §6. I clarified true support in §5 and
+the single-modulus scope, and made the checker verify the
+ordinary lower bounds before counting individual deficits.
+No objections remain in this AI review.

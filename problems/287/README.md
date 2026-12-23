@@ -97,6 +97,12 @@ The [count identities](proofs/counts.md) rule out the proposed holes at 1409. A 
 
 Even with integral counts and three-term occupancy, the test can reject a feasible pair at prime 331 or accept an impossible one at 23. Both examples include a mandatory site. At 331 two [optimal integer alternatives](proofs/counts.md#3-integer-errors-in-both-directions) survive even when every short representation is counted with its multiplicity. Recording [subset sizes modulo seven](proofs/counts.md#6-recording-subset-sizes) forces the correct table at 331. In much larger rows, the [ambiguity theorem](proofs/counts.md#5-ambiguity-of-multiplicities-in-large-rows) gives many different integer tables with identical prescription counts through the tested levels.
 
+### What changes when we count even and odd subsets separately?
+
+At 331 both alternative tables admit [rational parity splits](proofs/size-classes.md#4-a-sharp-rational-threshold-for-the-joint-request). The rational test for the specified pair first forces the correct answer at modulus seven. [Integral splits](proofs/size-classes.md#3-two-alternatives-at-331) work on every node with mandatory counts through size two. With the stronger size-three bounds they work on the restricted system of every triple sharing a site with the target. A full integral split under those stronger bounds would require signed kernel norm greater than 13.
+
+For [rows near the entropy scale](proofs/size-classes.md#6-exact-sizes-near-the-entropy-scale), after the allowed deletions an asymptotically uniform fraction of subsets of each central size attains each residue, outside a small set of exceptional primes. In that band and in [full rows](proofs/size-classes.md#5-sharpness-for-integer-table-recovery), the note gives ranges where the integer recovery threshold is sharp. The different tables in these constructions agree on feasibility.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -128,6 +134,8 @@ python3 -B problems/287/code/offsets.py
 python3 -B problems/287/code/deletions.py
 python3 -B problems/287/code/counts.py
 python3 -B problems/287/code/weight_bound.py
+python3 -B problems/287/code/size_classes.py
+python3 -B problems/287/code/exchange.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -153,6 +161,8 @@ The [correlation checker](code/offsets.py) tests all 7,908 live unforced pairs i
 The [deletion checker](code/deletions.py) tests all 2,772 deletion edges at prime 1409, measures forced holes and false conflicts in 47 rows, and verifies the signed sums used to determine their private sumsets.
 
 The [count checker](code/counts.py) verifies the integer examples, the rational certificate and binary rank for each of the 153 pairs at 1409. The [norm checker](code/weight_bound.py) tests 1,426,939 candidates against [83 necessary inequalities](code/weight_bound.txt) and verifies both survivors in full. Both programs use only Python's standard library.
+
+The [size-class checker](code/size_classes.py) verifies the [six rational certificates](code/size_classes.txt) and exhausts small signed kernels. The [exchange checker](code/exchange.py) propagates the [four integer vectors](code/exchange.txt) and tests the inequalities at all 697 nodes.
 
 ### Earlier experiments
 
@@ -194,7 +204,9 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Competing sums and interval coverage | [d9904bf](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d9904bf454e8cca63314311645e3a9a296569d45/problems/287) | `5w6md5` |
 | Long paths | [7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) | `wpp87f` |
 | Reciprocal offsets | [ff6bcd0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ff6bcd03cef4705e406bad71a21394c713d996d0/problems/287) | `yp3paj` |
+| Consistency across deletions | [aab3ce3](https://github.com/davidautentico/erdos_problems_from_jaen/tree/aab3ce389590f817a3373779f74b11da1acc9252/problems/287) | `nnfv62` |
+| Integer representation counts | [c9248a8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c9248a890e5e717a52c5dff445e269aa29c58321/problems/287) | `kafugn` |
 
 ## Contribute
 
-Start with the [limits of integer counts](proofs/counts.md#6-scope). The [research log](RESEARCH.md) describes the next test using the number of sites in a representation.
+Start with the [parity reduction](proofs/size-classes.md#2-a-finite-integer-test-for-parity) and the [research log](RESEARCH.md).
