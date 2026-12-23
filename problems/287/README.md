@@ -85,6 +85,12 @@ The [correlation argument](proofs/offsets.md) recovers each contact choice from 
 
 The [examples at primes 131 and 449](proofs/offsets.md#6-sharp-examples-and-a-change-of-one-pin) show why the pin contribution matters. The missing set and all its correlations at fixed offsets stay the same when one pin changes. The joint request switches from impossible to possible. At 449 there is only one missing residue after releasing the other contacts.
 
+### How much does consistency across deletions determine?
+
+The [deletion test](proofs/deletions.md) propagates missing residues in both directions across all orders of removing free sites. With the bound of one residue per available subset, at most two deletion levels determine the private sumsets of all 47 sampled rows. This works because the signed sums in those small pools are sufficiently distinct.
+
+In a range of larger rows where every pair actually works, the stated test needs depth $\Theta(\log M)$ to force joint inclusion. The [example at prime 1409](proofs/deletions.md#an-explicit-false-conflict-with-full-coverage) gives two different answers consistent through three levels, even though the true sets cover every residue.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -113,6 +119,7 @@ python3 -B problems/287/code/cycle_identities.py
 python3 -B problems/287/code/propagation.py
 python3 -B problems/287/code/competing.py
 python3 -B problems/287/code/offsets.py
+python3 -B problems/287/code/deletions.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -134,6 +141,8 @@ The [propagation checker](code/propagation.py) reads the [path and pin list](cod
 The [competing sums checker](code/competing.py) tests common prime divisors across 22 cofactor intervals, enumerates local conflicts and verifies the four-value Fourier inequality with exact integer arithmetic.
 
 The [correlation checker](code/offsets.py) tests all 7,908 live unforced pairs in those intervals, compares the actual target to the average over translates and verifies five local examples.
+
+The [deletion checker](code/deletions.py) tests all 2,772 deletion edges at prime 1409, measures forced holes and false conflicts in 47 rows, and verifies the signed sums used to determine their private sumsets.
 
 ### Earlier experiments
 
@@ -178,4 +187,4 @@ The [long-path result at 7564d01](https://github.com/davidautentico/erdos_proble
 
 ## Contribute
 
-Start with the [limitation of the correlation test](proofs/offsets.md#7-what-an-estimate-for-correlations-would-have-to-distinguish). The [research log](RESEARCH.md) describes the next question about removing free sites.
+Start with the [limitation of the deletion test](proofs/deletions.md#6-the-remaining-obstruction). The [research log](RESEARCH.md) describes the next question about representation counts.

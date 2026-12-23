@@ -2191,3 +2191,98 @@ scheduled during this step.
 ## 2026-12-23 16:45:16 UTC · Website receipt for 287-propagation
 
 The [submission form](https://erdosproblemaday.com/submit) accepted the partial result at [revision 7564d01](https://github.com/davidautentico/erdos_problems_from_jaen/tree/7564d01c1edbb74979b722c56a8dee79bd0a9d6b/problems/287) under David Rosa with AI assistance disclosed. HTTP 200 confirmed queue receipt `wpp87f`. External review is pending. This request is for private review. Do not resubmit this revision.
+
+## 2026-12-23 · Consistency across deletions of free sites
+
+[Proof](proofs/deletions.md) · [Checker](code/deletions.py) · [Original path](code/propagation.txt)
+
+**Experiment.** On the 47 selected primes I took all 313
+separated conflicts and propagated the joint failure across
+every deletion of up to three private sites. Each forward path
+gives the same set of forced holes. A backward sweep can force
+extra holes, which must be propagated forward again. The least
+reflected solution increased the root count for 289 conflicts,
+from a total of 234,864 to 470,533. The checker verifies each
+forced set against actual modular subset sums.
+
+For 1,281 joint successes I tried falsely declaring a conflict
+while retaining the single requests. At depth one 213 passed
+the forward checks on zero occupancy, the two single hits and
+the true hole counts as upper bounds. After closure 73 passed.
+At depth two the corresponding counts are eight and four. At
+depth three forward propagation alone eliminates all of them.
+At $p=3719$ the false pair 32, 38 forces the entire field to
+be missing after six productive backward sweeps at depth one.
+
+**Trying the opposite bound.** With $g$ sites left there can be
+at most $2^g$ occupied residues. At an occupied position each
+direction must permit a move in one of its two signs. If all
+signed combinations are distinct with one distinguished
+coordinate restricted to zero or one, the number of different
+endpoints saturates this cap. Changing the first direction
+shows that the positive paths are forced. Reflection supplies
+the other half. Of the 47 private sets, one is empty and 45
+meet this test directly. At 4073 deleting 14 leaves a passing
+set with distinguished cofactor 34. Thus two levels determine
+every private sumset here, independently of the supplied true
+hole counts.
+
+**Why the finite result stalls.** I tried forcing a small
+reflected set of holes and all its predecessors by translating
+by sums of deleted sites. Coincidences can then force more holes
+in a parent. Instead I used all rational translations taking
+the remaining sumset into an arbitrary excluded subset of the
+original rational values. These translations meet the required
+intersection identities in every order. The
+[terminal decomposition of Chen](https://hexagonmath.org/pdf/2611.01299v1)
+bounds all possible translations uniformly, including the
+extra ones arising from rational identities. Except at most
+$M^\epsilon$ primes the relevant reductions are injective
+through depth $c\log M$. Two reflected copies give the proposed
+hole sets of size at most $M^\epsilon$. They respect all short
+sums and their complements. They can still reject any chosen
+pair while accepting its individual requests.
+
+In a band where [interval mixing](proofs/rows.md#2-a-deletion-resistant-interval-of-cofactors)
+guarantees the requests, the number of deletion levels needed
+to force the correct answer by the stated rules is of order
+$\log M$. For the upper bound a set of $O(\log M)$ positions
+can correct any target. The lower bound is specific to the
+information used by the test. A small independent example at
+prime 1409 has full coverage through three levels on cofactors
+1 through 18. An alternative family still forbids joint
+inclusion of 13 and 17 on exactly the same deletion graph.
+
+**Mathematical blocker.** The subset cap is vacuous for the
+large private sets. Even the distinct-rational-value cap does
+not fix the ambiguity above entropy $(1+\eta)\log M$. Local
+consistency of the Boolean occupancy sets cannot by itself
+settle which prescribed residues are absent there. This does
+not resolve the interval between the finite checks and
+[Peng's eventual exclusion](https://hexagonmath.org/pdf/2612.00039v1).
+**#287 remains open.** Priority for these results is unconfirmed.
+
+**Next step.** Replace occupancy by nonnegative integer counts
+$N_A(x)$ of subsets representing each residue after deleting
+$A$. Require total mass $2^{|J|-|A|}$, reflection, and
+$N_A(x)=N_{A+j}(x)+N_{A+j}(x-1/j)$ on every edge. For odd
+$p$, twice the child count is the alternating sum of the $p$
+parent counts around that direction starting at $x$ and stepping
+by $-1/j$. Thus an assumed zero imposes simultaneous exact
+equalities on the parent. First test whether the proposed
+depth-three family at 1409 admits any such count assignment
+with exactly those zeros. Look for an explicit certificate
+of infeasibility or a construction that lifts the ambiguity
+to multiplicities.
+
+**Adversarial review.** A separate Codex reviewer identified a
+scope error in the counting paragraph. I restricted it to actual
+rows with $p\le M$ and clarified the depth consumed by background
+pins. I also specified least reflected solutions and moved an
+update out of an assertion. The reviewer rechecked the revisions,
+the terminal decomposition and mixing inputs, independently
+reproduced both finite tables, and verified the signed counts
+including 486 distinct expressions at 4073 after deleting 14.
+The independent check at 1409 tested all 7,177 prescriptions.
+Exactly the 33 requiring both 13 and 17 failed in the proposed
+family. No objections remain in this AI review.
