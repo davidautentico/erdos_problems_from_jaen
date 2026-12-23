@@ -1039,3 +1039,125 @@ partial result on #1186 was queued under
 [p8gz2c](https://erdosproblemaday.com/submission/p8gz2c).
 It was submitted under David Rosa with AI assistance disclosed.
 External assessment and priority remain open.
+
+## 2026-12-23 · Conditional minima and global positivity
+
+The [board](https://erdosproblemaday.com/problem/1186) now links
+the [review of the previous pair result](https://erdosproblemaday.com/submission/p8gz2c).
+The site marked the method ceiling verified. It gave partial
+verdicts on [3qa62p](https://erdosproblemaday.com/submission/3qa62p)
+and [qfxk3c](https://erdosproblemaday.com/submission/qfxk3c).
+It checked the packing arithmetic and reproduced the finite results
+through 181. Its rerun did not reach the 182 and 185 lower bounds.
+The new [proof](proofs/conditioned.md) uses the isolation lemmas
+from those notes and the pair note. Its feasibility statements and
+sharp Boolean thresholds do not depend on either expensive search.
+
+### What changes when conditioning is imposed
+
+The old table assigns zero mass to every simultaneous hit at
+different exponents of 11. Multiplying the minimum for a window
+by an external indicator invalidates that rule. Its negative
+formal square also prevents a positive semidefinite extension.
+The previous log proposed testing the compatibility of mixed pairs.
+
+We proved that any such pair can be the only hits on eleven
+arbitrary tests. First solve the tests inside one residue class
+and orient its coloring. Fixing an arbitrary orientation could
+produce unwanted forces. Prescribing one suitable color avoids
+this issue. A biased product bound still leaves 61 cases. The
+[exact check](code/conditioned.py) tries 35,263 abstract set
+systems and checks that no opposing family can block all minimal
+transversals. This lemma removes the need to forbid mixed pairs.
+
+We then restricted the support to one projected label and retained
+only tests appearing as primary in some window. The independent
+second moments admit coloring laws on small families and full
+Boolean laws with one enforced window. The construction satisfies
+both external conditioning inequalities and all square inequalities
+at once. It yields a method ceiling below 0.000112533.
+This is a second-order model. We have not proved feasibility of
+the earlier third-order model with the new global requirements.
+
+### Failed couplings and sharp thresholds
+
+1. At marginal 2/21 a six-hit block of 64 works by mixing a
+   six-subset with the full block. Joining [1,185] and [12,196]
+   fails even though the two conditioned minima and their product
+   hold in expectation. The intersection inequality in §5 rules
+   it out and the [six-row law](code/threshold.py) attains the
+   sharp replacement marginal.
+2. At 0.1 all 63 nontrivial overlap sizes gave feasible numerical
+   fits. The 59-overlap inequality gives the sharp uniform root
+   for arbitrary blocks. Both reviewers found that the actual
+   arithmetic windows avoid 59 when one retains as many common
+   primary tests as possible. We refitted the supports and proved
+   two sharper statements using the geometry.
+3. For six hits even on shorter windows the sharp pair threshold
+   is the 60-overlap root. For six at 185 and five on shorter
+   windows it is the 56-overlap root. The [support lists](code/couplings.txt)
+   and [rational check](code/couplings.py) include asymmetric
+   couplings for 57 and 60. The two method ceilings are below
+   0.000116968 and 0.000115613 respectively.
+4. Three actual windows break both sharp pair constructions.
+   The 185-term example needs a marginal above 0.097879 and the
+   stronger rule on 178 terms needs one above 0.099433. These
+   necessary bounds assume the chosen support and pairwise
+   independence. We have no proof of sharpness for triples.
+   The four-test example of §7 separately excludes independence
+   of a secondary hit and a joint primary pair in a lift to
+   third moments. Other mixed triple couplings remain possible.
+
+The lower bound for real colorings is unchanged. Neither of the
+new ceilings decides whether a second-order proof can exceed the
+earlier 0.00005707 linear ceiling. The growing-length problem remains
+open. We make no priority claim.
+
+### Reproduction and review
+
+The [five verification commands](proofs/conditioned.md#8-reproduction)
+passed. The linear programs were used only to discover supports.
+For the 56-overlap search we minimized total mass on nonempty
+miss patterns at a trial miss rate, then intersected the supporting
+inequality with the required moments. For the general case run
+the following optional numerical reconstruction with NumPy and
+SciPy from the repository root.
+
+```sh
+python3 -B problems/1186/code/couplings.py --fit > /tmp/1186-couplings.txt
+diff problems/1186/code/couplings.txt /tmp/1186-couplings.txt
+```
+
+The reconstruction matched here. Different solvers may find
+different supports. The proof uses rational elimination on the
+recorded supports and requires no optimizer.
+
+Codex (GPT-6) developed and ran this work. Two separate GPT-6
+referees checked the proof and then reviewed the extension in §6.
+The isolation referee used integer geometry at scale 144 and
+independently searched 6,699 systems by vertex incidences, testing
+3,253,980 blocker combinations after pruning. The threshold referee
+computed the cost by inclusion-exclusion and checked the two
+windows at three scales. Both verified all 65 sets of coupling
+weights by independent determinant calculations. They proposed
+sharper actual-window obstructions and independently checked the
+revised proof. In particular we corrected the sign convention
+for the 56-overlap polynomial and a trimming error. When full
+sets have sizes 68 and 64 and overlap 60, the smaller one has
+only four private tests. After reserving 56 common tests it can
+use four more that the larger set omits. In the 185-term triple
+the central window has one test unique to it, giving 63 forced
+hits on the full-intersection event. Both quantitative inequalities
+are checked separately in the code. Neither referee repeated the
+earlier long searches.
+
+### Next experiment
+
+Use the six regions in the 185-term triple starting at 1, 12 and
+23. Symmetrize hit patterns within regions. Determine the sharp
+pairwise independent threshold by optimizing over the region counts
+subject to the first two factorial moments and cross moments.
+Then relax independence between the private groups, imposing
+positive semidefiniteness and conditioning across translations.
+The exposed obstruction applies to the present support and fixed
+pair probabilities. It leaves that broader question open.

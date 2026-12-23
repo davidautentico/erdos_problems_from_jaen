@@ -21,6 +21,7 @@ of the guaranteed coefficient, without assuming convergence.
 | Question | Result | Evidence |
 | --- | --- | --- |
 | How many monochromatic five-term progressions must occur? | $\delta_5>3.733\cdot10^{-5}$ | [Proof](proofs/joint.md) and [packing verifier](code/joint_packing.py) |
+| What survives conditioning and global positivity? | Each window, and even any two windows, admit common second moments at the costs below | [Proof](proofs/conditioned.md) and [coupling certificates](code/couplings.txt) |
 | Can overlapping windows agree on simultaneous hits? | Yes, through triples, with a ceiling below $1.17003\cdot10^{-4}$ on the local method | [Proof](proofs/pair.md) and [exact verifier](code/pair.py) |
 | What is the minimum in 185 terms? | Exactly six | [Overlapping windows](proofs/joint.md#1-three-overlapping-windows) and [search log](code/joint.txt) |
 | Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
@@ -29,9 +30,34 @@ of the guaranteed coefficient, without assuming convergence.
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
 | What follows from finite counts? | A lower bound in terms of $A(m;k)$ and a limit on the gain from weighting intervals | [Window averaging](proofs/windows.md) |
 
+### Conditional minima and global second moments
+
+The [new construction](proofs/conditioned.md) satisfies each window
+minimum conditioned on any hit or miss and has a positive semidefinite
+moment matrix. It gives a ceiling below $1.12533\cdot10^{-4}$ on
+this second-order method. Each family of eleven tests still admits
+a genuine coloring law. Agreement on triples remains a separate
+condition.
+
+For 64 pairwise independent indicators with the same marginal,
+requiring six hits in one block needs probability at least $2/21$.
+The [sharp thresholds](proofs/conditioned.md#6-sharp-pair-thresholds-and-three-window-obstructions)
+below use the support defined in the proof. A separate law is allowed
+for each pair. The three-window column gives necessary bounds for
+specific examples.
+
+| Minimum required on each host | Sharp marginal for pairs | Three windows require |
+| --- | ---: | ---: |
+| Six at 185 terms, five at 178 through 184 | $0.097844979\ldots$ | $p>0.097879$ |
+| Six throughout, including the shorter hosts | $0.098991302\ldots$ | $p>0.099433$ |
+
+The first pair result gives a ceiling below $1.15613\cdot10^{-4}$
+on the method. These are constraints on possible proofs. The
+lower bound on $\delta_5$ remains unchanged.
+
 ### Simultaneous hits in overlapping windows
 
-The [new local laws](proofs/pair.md) agree on every set of up to
+The [earlier local laws](proofs/pair.md) agree on every set of up to
 three tests. Every family of at most eleven tests gets a distribution
 from real colorings. Each modeled window gets at least six hits,
 even at length 178, where such a requirement would be false for
@@ -264,67 +290,43 @@ python3 -B problems/1186/code/pair.py
 python3 -B problems/1186/code/test_pair.py
 ```
 
+For the [conditioned model](proofs/conditioned.md) run the two
+earlier isolation checks and the three new exact programs from
+the repository root. No third-party packages are required.
+
+```sh
+python3 -B problems/1186/code/joint.py
+python3 -B problems/1186/code/pair.py
+python3 -B problems/1186/code/conditioned.py
+python3 -B problems/1186/code/threshold.py
+python3 -B problems/1186/code/couplings.py
+```
+
 ## Submissions and review
 
-The site queued [consistent pairs and triples](proofs/pair.md) at
-[revision 5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186)
-as a partial result on 22 December 2026 under
-[p8gz2c](https://erdosproblemaday.com/submission/p8gz2c).
-Two internal AI reviews are documented in the [research log](RESEARCH.md).
-External assessment is pending. The link becomes active if the site
-publishes a verdict.
+The [research log](RESEARCH.md) records the internal adversarial
+reviews. On 23 December 2026 Erdős Problem a Day published the
+following assessments. Its AI-assisted reviews have the scope
+described on each page.
 
-The [185-term minimum and joint constraints](proofs/joint.md) at
-[revision 842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186)
-were queued as a partial contribution on 22 December 2026 under
-[3qa62p](https://erdosproblemaday.com/submission/3qa62p).
-Two internal AI reviews are documented in the [research log](RESEARCH.md).
-The receipt confirms delivery. External assessment is pending.
-The link becomes active if the site publishes a verdict.
-
-The site queued the [singleton classification and minima through 184](proofs/rare.md)
-at [revision 4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186)
-as a partial result on 22 December 2026 under
-[qfxk3c](https://erdosproblemaday.com/submission/qfxk3c).
-The [research log](RESEARCH.md) records two internal AI reviews.
-The receipt confirms delivery. External assessment and priority remain
-open. The link becomes active if the site publishes a verdict.
-
-The [endpoint and three-chain results](proofs/endpoints.md) at
-[revision 5f3ae58](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5f3ae58a48be751fad9ce24aaf968a70a0c77d2b/problems/1186)
-were queued as a partial contribution on 22 December 2026 under
-[2frqkk](https://erdosproblemaday.com/submission/2frqkk).
-The [research log](RESEARCH.md) describes the two internal AI reviews.
-The receipt confirms delivery. External review is pending and the
-submission link becomes active if the site publishes its verdict.
-
-The site queued the [length-five result](proofs/overlap.md) at
-[revision 4ba1f86](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ba1f8660f3e9bf45c285bc1e4da765e6c4288aa/problems/1186)
-as a partial result on 22 December 2026 under
-[mrf4dr](https://erdosproblemaday.com/submission/mrf4dr).
-Two internal AI reviews are documented in the [research log](RESEARCH.md).
-The receipt confirms delivery. External assessment and priority remain
-open. The review link becomes active if the site publishes a verdict.
-
-The [length-four proof](proofs/chains.md) has undergone internal AI review. External assessment and priority remain open. The site queued [revision 0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186)
-as a partial result on 22 December 2026 under [pna9ce](https://erdosproblemaday.com/submission/pna9ce).
-The receipt confirms delivery. The link becomes active if the site publishes a verdict.
-
-[Revision 9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186)
-on the upper bound was submitted as a partial result on 22 December 2026. The site confirmed
-receipt under [yjakrp](https://erdosproblemaday.com/submission/yjakrp).
-That link becomes available if the site publishes its review.
-
-The lower-bound follow-up at [revision e4b061d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e4b061dd4db249792997479fb55db9302db7507e/problems/1186)
-was queued on 22 December 2026 as [aee7cs](https://erdosproblemaday.com/submission/aee7cs).
-The receipt confirms delivery. The review link will work if the site publishes a verdict.
+| Submission | Site verdict | Scope | Revision |
+| --- | --- | --- | --- |
+| [Consistent pairs and triples](https://erdosproblemaday.com/submission/p8gz2c) | VERIFIED | Method ceiling and local laws. The site did not check the earlier 185-term minimum. | [5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186) |
+| [185-term search and joint constraints](https://erdosproblemaday.com/submission/3qa62p) | PARTIAL | Packing and ceiling checked. The search lower bound remains outside the site rerun. | [842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186) |
+| [Singleton classification](https://erdosproblemaday.com/submission/qfxk3c) | PARTIAL | Confirmed through length 181. The site did not finish the length-182 computation. | [4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186) |
+| [Endpoint and three-chain results](https://erdosproblemaday.com/submission/2frqkk) | VERIFIED | See linked review | [5f3ae58](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5f3ae58a48be751fad9ce24aaf968a70a0c77d2b/problems/1186) |
+| [Length-five overlap](https://erdosproblemaday.com/submission/mrf4dr) | VERIFIED | See linked review | [4ba1f86](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ba1f8660f3e9bf45c285bc1e4da765e6c4288aa/problems/1186) |
+| [Length four](https://erdosproblemaday.com/submission/pna9ce) | VERIFIED | See linked review | [0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186) |
+| [Growing-length upper bound](https://erdosproblemaday.com/submission/yjakrp) | VERIFIED | See linked review | [9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186) |
+| [Window lower bound](https://erdosproblemaday.com/submission/aee7cs) | VERIFIED | See linked review | [e4b061d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e4b061dd4db249792997479fb55db9302db7507e/problems/1186) |
 
 ## Contribute
 
 At 186 terms a six-hit word would have exactly three hits in each
 parity class and none crossing the two classes. Try exploiting the
 mixed tests to exclude partial words before generating every
-three-hit class. For simultaneous hits, impose the six-hit inequality
-after conditioning on a hit outside the window, and test whether
-the resulting constraints improve the bound.
+three-hit class. For simultaneous hits, determine the sharp
+three-window threshold for starts 1, 12 and 23 with length 185.
+Test whether correlations between the private groups permit lower
+marginals.
 See the [research log](RESEARCH.md).
