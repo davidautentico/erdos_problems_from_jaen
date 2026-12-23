@@ -80,6 +80,14 @@ A logarithmic partition cost would give the desired polynomial ratio. The existe
 
 The [weighted tests](proofs/weighted-traces.md) show that $\log_2 C_t\sim H$ exactly when $-\log_2\mathbb E 2^{-\tau_t}=o(H)$ at the same threshold. The [single-support argument](proofs/trace-compression.md) gives $\log_2 C_0\sim H$ exactly when $r_k(n)\sim H$. It also shows that a hypothetical exceptional plateau of parameter $\beta>\delta>0$ would force $C_{\lfloor n^\delta\rfloor}/F\le2^{-cH}$. The [disjoint-block construction](proofs/parallel-traces.md) shows why a single support or a tree choosing its support before seeing every bit can lose exponentially on induced systems.
 
+### What can we see after hiding a sparse set of sites?
+
+Hide each site independently with probability $n^{-a}$ for fixed $0<a<1/2$. Fix the visible bits of a uniform free sample. Remove hidden sites forced to zero and connect hidden sites that still occur in a common constraint. A component on two sites has three possible completions. Retain the step labels of the original progressions giving this constraint.
+
+The [restriction theorem](proofs/hidden-pairs.md) shows that the polynomial lower bound for $\mathbb E 2^{-\tau_{\lfloor n^\delta\rfloor}}$ for every $\delta>0$ is equivalent to the following statement for every $a$. With at least inverse polynomial probability **each step occurs on at most a constant number of these isolated pairs**. A fixed fractional deficit would force $\Omega(n^{-2a}H)$ pairs in total with high probability even without a plateau. The distribution of their steps remains open.
+
+The [sample-wise cut bound](proofs/sample-cuts.md) gives another sufficient condition using the log probabilities of the observed restrictions to opposite sides of a random cut. For the interval grids above it bounds $\tau_0$ by a constant times the partition cost plus $\exp(O(\sqrt{\ln n}))$ outside an arbitrarily small inverse polynomial fraction of the samples.
+
 ### How large would two entropy drops have to be?
 
 The [blocking and entropy argument](proofs/blocking-entropy.md) compares entropy densities at $n$ and at shorter lengths down to $n/\ln n$. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
@@ -174,6 +182,17 @@ python3 problems/142/code/parallel_traces.py
 ```
 
 The first checker tests the adaptive query paths, the weighted cuts and all common bit assignments through length 10 for triples and four-term progressions. Its last column optimizes the bit assignment for the specified tree only. The second tests deletion paths and both weights through length 10 for $k=3,4,5$. The third checks the certificates for disjoint blocks and the progression lists in ten digit constructions. The finite computations do not check asymptotic rates.
+
+### Hidden pairs and sample-wise cuts
+
+Run the following from the root with Python 3.10 or later and assertions enabled.
+
+~~~sh
+python3 problems/142/code/hidden_pairs.py
+python3 problems/142/code/sample_cuts.py
+~~~
+
+For $k=3,4,5$ the first checker compares the surviving constraints with all completions through $n=10$. It counts each mask once per sample. Its last column counts sample-mask pairs having at least two isolated components carrying the same step. These raw counts give equal weight to all masks. The second checker tests the adaptive decoder and the conditional likelihood estimates for every oriented cut through $n=8$ using exact arithmetic. Neither tests asymptotic rates.
 
 ### Blocking entropy and fixed steps
 
@@ -355,4 +374,4 @@ The tracker published nine more AI reviews on 23 December 2026. Each verdict cov
 
 ## Contribute
 
-The [current question](proofs/weighted-traces.md#4-consequences-for-full-intervals) asks whether the number of deletions needed on a uniform free sample is logarithmic on at least a polynomial fraction of samples, allowing $\lfloor n^\delta\rfloor$ progressions per step. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
+The [current question](proofs/hidden-pairs.md#1-the-test-and-the-result) asks whether, with at least inverse polynomial probability, every step occurs on only a bounded number of isolated pairs after a sparse random restriction of the full interval. The [research log](RESEARCH.md) records the current estimates and the remaining gap.
