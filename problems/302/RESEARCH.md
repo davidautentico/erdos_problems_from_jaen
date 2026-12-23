@@ -636,3 +636,8 @@ The separate run with paths starting only at prime 5003 gives
 0.828123250657508, improving the previous estimate by at least
 0.079532953 per million. The all-source result above includes
 this contribution.
+
+The [projection proof and certificates](https://github.com/davidautentico/erdos_problems_from_jaen/blob/d41d76b0bcf39abaa3c6bbeea48d01a5c32a01f7/problems/302/proofs/reproject.md)
+are public. The submission form returned HTTP 400 on 23 December
+because the daily intake cap was reached. No receipt was issued.
+A separate local email draft for this result is unsent.
