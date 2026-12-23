@@ -18,6 +18,8 @@ $$
 
 The same estimates cover forward waits. The [proof](proofs/gaps.md) also shows that the chosen line alone can incur a square-root error. The polylogarithmic question is unresolved even for $k=2$. These are analytic results. The computations below test examples.
 
+The [follow-up on rational slopes](proofs/slopes.md) shows that a search near tangent lines with numerator and denominator at most $n^{1/3-\eta}$ misses almost all targets in the top half of the quadratic range for any fixed $0<\eta<1/3$, even with polylogarithmic errors. It distinguishes reaching most factor pairs from reaching every pair.
+
 The [public proof revision](https://github.com/davidautentico/erdos_problems_from_jaen/tree/798ee8cf8287bc0605858287a31445c036457fc3/problems/693) passed an adversarial AI review. On 23 December 2026 the submission form rejected the request because the daily intake cap had been reached. No external verdict is available. See the [submission record](RESEARCH.md#publication-and-review-request--23-december-2026).
 
 ## Reproduction
@@ -38,3 +40,5 @@ All checks passed
 ```
 
 The [script](code/check.py) cross-checks the sieve by trial division when the search endpoint is at most 10,000. It also checks the published $G_2(811)=30$, tests gap midpoints for the quadratic range with $n\ge256$, tests every half-integer grid point from $n$ through $n^2+(n+1)/2$ for four specified sizes, and checks the obstruction for $3\le r\le10000$.
+
+For the tangent-line experiment run `python3 problems/693/code/slopes.py`. The two enumerations agree in 717 small cases. Columns in the second part give the size parameter, slope bound, intercept tolerance, product tolerance, covered target count and total target count. The final row is `4096 4 1 1 1764837 8388609`.

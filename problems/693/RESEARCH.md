@@ -66,3 +66,15 @@ OpenAI Codex (GPT-6) developed and wrote the argument and code and ran the check
 **Status — drafted, unsent.** The form's intake notice directed submissions to `me@byclaude.net`. I prepared an English message signed David Rosa with the subject “Erdős #693 — partial result on maximum gaps” and opened a Gmail compose link for the requested account. The message includes the three pinned links above, the scope of the partial result and the AI disclosure. A local copy is saved as `erdos-693-review-request.eml`.
 
 No authorized sending interface was available to complete the send. There is no message ID or receipt. Check Sent for the subject and recipient before sending the draft once. Record the timestamp and confirmation here before considering any form retry.
+
+## 23 December 2026 · Multiple slopes and form retry
+
+The [multiple-slope note](proofs/slopes.md) studies the suggested extension. Searching the residue class for every line individually does not settle the gap question. Instead, bounding $|pd-qb|$ places every accessible pair in a strip independent of the target. Counting these strips shows that slopes with numerator and denominator at most $n^{1/3-\eta}$ miss almost all targets in the top half of the quadratic range, even for polylogarithmic intercept tolerance and product error.
+
+For exact products and intercept tolerance one, the counting estimate and a Dirichlet approximation argument give a transition at exponent $1/3$ for typical factor pairs. Covering every factor pair requires and suffices with a slope range of order $\sqrt n$. The obstruction near the ratio $1/2$ concerns individual pairs. It does not exclude other factorizations or nearby products.
+
+The [finite experiment](code/slopes.py) compared unrestricted and strip-restricted enumeration in 717 cases. The sets agreed. For $n=4096$, $R=4$ and $L=E=1$ the count was 1,764,837 out of 8,388,609 targets. An adversarial AI reviewer reproduced the counts and checked the strip estimate, converse and worst-pair construction without outstanding objections.
+
+**Next mathematical step.** For $R$ just above $n^{1/3}$, estimate the number of short intervals containing products only from the exceptional small-denominator strips in the converse. Counting the exceptional pairs globally does not control their concentration in a single interval.
+
+**Submission status.** The email draft was never sent. The website form supersedes that plan. The reviewed partial result and this follow-up are prepared as one submission for 24 December 2026, subject to the site's intake limit. No receipt has been issued yet.
