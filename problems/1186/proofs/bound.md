@@ -255,6 +255,20 @@ $\lfloor k^{ck}\rfloor<N$ residues. Every interval progression has nonzero
 step in $G$. Its probability of monochromaticity is either zero or at most
 $4p^{(1/2-2\epsilon)k}$. Summing over at most $k^{2ck}$ pairs gives $o(1)$.
 
+**Effective range.** With natural logarithms the ordinary contribution
+before averaging is
+$$
+4p^{(1/2-2\epsilon)k}=4k^{-\gamma(L)k},\qquad
+\gamma(L)=(1/2-2L^{-1/4})(1/2-6\log L/L).
+$$
+A positive lower bound on the number of required flips here needs
+$L>256$, or $k>e^{256}$ (about $1.51\cdot10^{111}$). Even at
+$L=4096$ the exponent $\gamma(L)$ is only about $0.122$.
+The corollary uses $2c<\gamma(L)$ with a fixed positive margin for
+large $L$. The threshold 256 is necessary for this argument to
+give decay. It does not certify the earlier asymptotic estimates
+or give a sufficient finite cutoff for the theorem.
+
 ## 6. The gap on the lower side
 
 For comparison, a simple averaging bound uses only dilations free of

@@ -21,6 +21,8 @@ of the guaranteed coefficient, without assuming convergence.
 | Question | Result | Evidence |
 | --- | --- | --- |
 | How many monochromatic five-term progressions must occur? | $\delta_5>3.733\cdot10^{-5}$ | [Proof](proofs/joint.md) and [packing verifier](code/joint_packing.py) |
+| Can correlated hits lower the three-window threshold? | The minimum falls to $3/32$ for both configurations | [Exact distributions and separation proofs](proofs/three_windows.md) |
+| Can all hits of an actual coloring have one label? | At least $(2/2696595)n^2-O(n)$ hits lie outside any prescribed label | [Counting argument](proofs/off_label.md) and [independent search](code/off_label_check.cpp) |
 | What survives conditioning and global positivity? | Each window, and even any two windows, admit common second moments at the costs below | [Proof](proofs/conditioned.md) and [coupling certificates](code/couplings.txt) |
 | Can overlapping windows agree on simultaneous hits? | Yes, through triples, with a ceiling below $1.17003\cdot10^{-4}$ on the local method | [Proof](proofs/pair.md) and [exact verifier](code/pair.py) |
 | What is the minimum in 185 terms? | Exactly six | [Overlapping windows](proofs/joint.md#1-three-overlapping-windows) and [search log](code/joint.txt) |
@@ -32,7 +34,7 @@ of the guaranteed coefficient, without assuming convergence.
 
 ### Conditional minima and global second moments
 
-The [new construction](proofs/conditioned.md) satisfies each window
+The [conditioned construction](proofs/conditioned.md) satisfies each window
 minimum conditioned on any hit or miss and has a positive semidefinite
 moment matrix. It gives a ceiling below $1.12533\cdot10^{-4}$ on
 this second-order method. Each family of eleven tests still admits
@@ -41,15 +43,32 @@ condition.
 
 For 64 pairwise independent indicators with the same marginal,
 requiring six hits in one block needs probability at least $2/21$.
-The [sharp thresholds](proofs/conditioned.md#6-sharp-pair-thresholds-and-three-window-obstructions)
-below use the support defined in the proof. A separate law is allowed
-for each pair. The three-window column gives necessary bounds for
-specific examples.
+The [pair thresholds](proofs/conditioned.md#6-sharp-pair-thresholds-and-three-window-obstructions)
+use a separate law per pair. The [three-window thresholds](proofs/three_windows.md)
+are for one joint law on each of two specific triples. All columns
+use the same rule for which tests may be hits.
 
-| Minimum required on each host | Sharp marginal for pairs | Three windows require |
-| --- | ---: | ---: |
-| Six at 185 terms, five at 178 through 184 | $0.097844979\ldots$ | $p>0.097879$ |
-| Six throughout, including the shorter hosts | $0.098991302\ldots$ | $p>0.099433$ |
+| Count requirement | Pairwise independence, pairs of windows | Pairwise independence, specified triple | Correlated, specified triple |
+| --- | ---: | ---: | ---: |
+| Six at 185 terms, five at 178 through 184 | $0.097844979\ldots$ | $0.0984522156\ldots$ | $3/32$ |
+| Six throughout, including the shorter hosts | $0.098991302\ldots$ | $0.1002188807\ldots$ | $3/32$ |
+
+The first triple consists of intervals of length 185 starting at
+1, 12 and 23. Its law covers all 212 windows of lengths 178 through
+185 in $[207]$. The second uses length 178, step two and starts
+2, 12 and 24. Requiring six at this shorter length is hypothetical.
+At $3/32$ the smallest possible maximum conditional probability of
+another hit is $1/8$ and $1/4$ respectively. Each family of up to
+eleven tests admits a coloring law with the same pair probabilities.
+
+For five length-185 windows shifted by eleven, pairwise independence
+requires $p>0.098454622947$. With correlations, $3/32$ suffices for
+the Boolean counts on arbitrarily many windows at a fixed host step.
+The [flow proof](proofs/three_windows.md#longer-intervals-at-one-fixed-step)
+leaves the small-family coloring conditions open in that generality.
+Even unrestricted correlations cannot make the full collection
+come from a coloring using just one residue label, by the
+[separate obstruction](proofs/off_label.md).
 
 The first pair result gives a ceiling below $1.15613\cdot10^{-4}$
 on the method. These are constraints on possible proofs. The
@@ -163,8 +182,11 @@ For the two-color van der Waerden number, the same argument gives $W_2(k)>\lfloo
 $0<b<1/8$ and sufficiently large $k$. The proof builds on
 [OpenAI's cyclic construction](https://github.com/openai/math/blob/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf).
 The lower bound in §6 depends on finite forcing lengths. The order of
-magnitude remains unresolved. The draft passed a separate AI review
-after correction and awaits external assessment.
+magnitude remains unresolved. The [site review](https://erdosproblemaday.com/submission/yjakrp)
+found no gap. A specialist reading is still desirable. The
+[effective range](proofs/bound.md#5-flipping-and-counting-survivors)
+requires $\log k>256$ even for a positive flip count. This alone
+does not suffice for the estimates.
 
 ### Lower bound and a limit of the method
 
@@ -302,6 +324,27 @@ python3 -B problems/1186/code/threshold.py
 python3 -B problems/1186/code/couplings.py
 ```
 
+For the [triple thresholds](proofs/three_windows.md) run both
+exact checks below, plus the first two isolation checks above.
+For the [coloring obstruction](proofs/off_label.md) use the
+two C++17 commands in its §1 for each implementation.
+
+```sh
+python3 -B problems/1186/code/three_windows.py
+python3 -B problems/1186/code/correlated.py
+```
+
+The [timed reruns](code/runs/2026-12-23.txt) address the two
+partial reviews. To repeat the expensive searches with just one
+generation of 90-bit words, first verify lengths 178 and 180
+above, then run the following from the repository root.
+See [the log](RESEARCH.md#2026-12-23--responding-to-the-eight-site-reviews)
+for the shared inputs and their validation.
+
+```sh
+python3 -B problems/1186/code/replay.py --workers 7
+```
+
 ## Submissions and review
 
 The [conditioned minima and window thresholds](proofs/conditioned.md)
@@ -314,26 +357,26 @@ if the site publishes a verdict.
 The [research log](RESEARCH.md) records the internal adversarial
 reviews. On 23 December 2026 Erdős Problem a Day published the
 following assessments. Its AI-assisted reviews have the scope
-described on each page.
+described on each page. The [featured article](https://erdosproblemaday.com/day/1186-superexponentially-few-monochromatic-progressions-checked)
+covers the growing-length result and mentions the length-four bound.
+The local reruns above do not change the site's verdicts.
 
 | Submission | Site verdict | Scope | Revision |
 | --- | --- | --- | --- |
-| [Consistent pairs and triples](https://erdosproblemaday.com/submission/p8gz2c) | VERIFIED | Method ceiling and local laws. The site did not check the earlier 185-term minimum. | [5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186) |
-| [185-term search and joint constraints](https://erdosproblemaday.com/submission/3qa62p) | PARTIAL | Packing and ceiling checked. The search lower bound remains outside the site rerun. | [842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186) |
-| [Singleton classification](https://erdosproblemaday.com/submission/qfxk3c) | PARTIAL | Confirmed through length 181. The site did not finish the length-182 computation. | [4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186) |
-| [Endpoint and three-chain results](https://erdosproblemaday.com/submission/2frqkk) | VERIFIED | See linked review | [5f3ae58](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5f3ae58a48be751fad9ce24aaf968a70a0c77d2b/problems/1186) |
-| [Length-five overlap](https://erdosproblemaday.com/submission/mrf4dr) | VERIFIED | See linked review | [4ba1f86](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ba1f8660f3e9bf45c285bc1e4da765e6c4288aa/problems/1186) |
-| [Length four](https://erdosproblemaday.com/submission/pna9ce) | VERIFIED | See linked review | [0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186) |
-| [Growing-length upper bound](https://erdosproblemaday.com/submission/yjakrp) | VERIFIED | See linked review | [9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186) |
-| [Window lower bound](https://erdosproblemaday.com/submission/aee7cs) | VERIFIED | See linked review | [e4b061d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e4b061dd4db249792997479fb55db9302db7507e/problems/1186) |
+| [Consistent pairs and triples](https://erdosproblemaday.com/submission/p8gz2c) | VERIFIED | Method ceiling and local laws. The $UV\ge36$ application uses the earlier 185-term search. | [5076bc6](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5076bc631e7bf04021634ee82779a9aa1d68015b/problems/1186) |
+| [185-term search and joint constraints](https://erdosproblemaday.com/submission/3qa62p) | PARTIAL | Packing and ceiling checked. Searches giving $A(183;5)\ge5$ and $A(185;5)\ge6$ were not rerun by the site. | [842ca49](https://github.com/davidautentico/erdos_problems_from_jaen/tree/842ca49a83cf5b35b2ca2b1a6e404268a065127d/problems/1186) |
+| [Singleton classification](https://erdosproblemaday.com/submission/qfxk3c) | PARTIAL | Confirmed through 181 and $\delta_5>2.51\cdot10^{-5}$. The 182 run was unfinished at the site. | [4ef7e32](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ef7e327bb97d6c52800f33f3a680ee367844cfb/problems/1186) |
+| [Endpoint and three-chain results](https://erdosproblemaday.com/submission/2frqkk) | VERIFIED | Both scripts and large finite counts for $6.50\cdot10^{-6}$ checked. | [5f3ae58](https://github.com/davidautentico/erdos_problems_from_jaen/tree/5f3ae58a48be751fad9ce24aaf968a70a0c77d2b/problems/1186) |
+| [Length-five overlap](https://erdosproblemaday.com/submission/mrf4dr) | VERIFIED | Both certificates and perturbation controls checked. The later 147 improves on 255. | [4ba1f86](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4ba1f8660f3e9bf45c285bc1e4da765e6c4288aa/problems/1186) |
+| [Length four](https://erdosproblemaday.com/submission/pna9ce) | VERIFIED | Both verifiers, normalizations and a coarser spectral check support $\delta_4>1/300$. | [0ccb902](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0ccb902d4d9f06bb5eb80495120f15017ec2bf21/problems/1186) |
+| [Growing-length upper bound](https://erdosproblemaday.com/submission/yjakrp) | VERIFIED | Written proof and geometry checks passed. The review recommends a human reading. | [9f4d599](https://github.com/davidautentico/erdos_problems_from_jaen/tree/9f4d5992c67ce6f57ae28348aeed94adf60706a1/problems/1186) |
+| [Window lower bound](https://erdosproblemaday.com/submission/aee7cs) | VERIFIED | Both theorems, the multiplier 2.17963 and small packing tests checked. | [e4b061d](https://github.com/davidautentico/erdos_problems_from_jaen/tree/e4b061dd4db249792997479fb55db9302db7507e/problems/1186) |
 
 ## Contribute
 
 At 186 terms a six-hit word would have exactly three hits in each
 parity class and none crossing the two classes. Try exploiting the
 mixed tests to exclude partial words before generating every
-three-hit class. For simultaneous hits, determine the sharp
-three-window threshold for starts 1, 12 and 23 with length 185.
-Test whether correlations between the private groups permit lower
-marginals.
+three-hit class. For simultaneous hits, allow a second label and
+determine which pairs of labels can support all hits on 178 terms.
 See the [research log](RESEARCH.md).

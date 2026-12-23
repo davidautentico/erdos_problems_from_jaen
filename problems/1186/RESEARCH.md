@@ -1176,3 +1176,177 @@ partial result on #1186 was queued as
 David Rosa. The form included a summary, pinned links to the full
 proof and code, and disclosure of AI assistance. External review
 and priority remain open.
+
+## 2026-12-23 · Responding to the eight site reviews
+
+The [scope table](README.md#submissions-and-review) links to the eight
+public reviews. Six carry VERIFIED. The [featured article](https://erdosproblemaday.com/day/1186-superexponentially-few-monochromatic-progressions-checked)
+covers [yjakrp](https://erdosproblemaday.com/submission/yjakrp) and
+mentions [pna9ce](https://erdosproblemaday.com/submission/pna9ce).
+The two PARTIAL readings have a common computational dependency.
+The site's runs for [qfxk3c](https://erdosproblemaday.com/submission/qfxk3c)
+establish the finite inputs through 181, giving the lower bound
+$2.51\cdot10^{-5}$ on its side. It did not finish 182. For
+[3qa62p](https://erdosproblemaday.com/submission/3qa62p) the site
+recovered the packing and ceiling, leaving the two large finite
+inputs unconfirmed. This also affects the illustrative $UV\ge36$
+consequence in [p8gz2c](https://erdosproblemaday.com/submission/p8gz2c).
+The new triple and residue results below use neither expensive input.
+
+### Points for a human reader
+
+[Section 5](proofs/bound.md#5-flipping-and-counting-survivors)
+now quantifies the effective range requested in yjakrp.
+For a human review of the proposed $1/8$ exponent for the two-color
+van der Waerden number, compare with §§2–6 of the
+[September preprint](https://github.com/openai/math/blob/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf).
+In particular, check the following transitions.
+
+1. Does anchoring at a repeated label in §2 cover every exceptional
+   word meeting a fixed key, including every possible return order?
+2. Do the shell widths suffice near every cut, and does randomizing
+   the center separately in each box leave enough distinct flip
+   variables on every ordinary progression in §4?
+3. Is the dependency sum in §5 small uniformly in the chosen key?
+   Check the two target colors separately and the effect of conditioning
+   on a survivor before summing over the shorter interval.
+
+The site reports an AI reading. Formalization and human confirmation
+remain open. The toy geometry checks in `check.py` cannot establish
+the asymptotic statements.
+
+### Replaying both long computations
+
+[Timed log](code/runs/2026-12-23.txt) · [Shared replay](code/replay.py) · [182 adapter](code/replay182.cpp)
+
+The searches for 182 and 185 start from exactly the same set of
+90-bit words with first color zero and at most two internal hits.
+The 182 run in [the original proof](proofs/rare.md) needs the
+length-181 bound. At depth 90 it appends the last bit only if
+the bit creates no hit. The adapter checks this directly for
+each spacing 1 through 22 and passes the result and old hit count
+to the original `Search.fill`. The rest of the 182 computation is
+unchanged. For 185 the original `joint.cpp` checks the word data
+and recomputes their hit counts. The 185 conclusion uses the
+183 bound from the 182 extension argument.
+
+We ran the completion programs on a saved file while regenerating
+all seeds separately. The [comparison](code/compare_seeds.py) sorted
+both lists numerically and checked exact equality and distinctness
+of all 3,962,235 records. This removes worker scheduling from the
+comparison. SHA-256 values in the log identify the files. A digest
+alone would not prove completeness. Timings for the three stages
+exclude compilation and hashing, and jobs overlapped on the same
+machine. The [README](README.md#reproduction) gives the single-command
+replay after checking the earlier inputs. To compare two separate
+native generator outputs on one machine run
+
+```sh
+python3 -B problems/1186/code/compare_seeds.py /tmp/old.bin /tmp/new.bin
+```
+
+These are local reruns with shared code. The site's verdicts remain
+unchanged. There is no externally checked SAT certificate here.
+
+## 2026-12-23 · Three windows and correlated hits
+
+[Threshold proof](proofs/three_windows.md) · [Coloring obstruction](proofs/off_label.md)
+
+The sharp common hit probability under pairwise independence is
+$0.098452215617\ldots$ on the length-185 triple at starts 1, 12
+and 23. For the length-178 triple of step two at starts 2, 12 and
+24 it is $0.100218880799\ldots$ under a hypothetical six-hit rule.
+These are thresholds for the stated geometries. In $[207]$ one
+law for the first triple covers all 212 hosts of lengths 178
+through 185. Neither result asserts a universal threshold under
+pairwise independence for all triples of arithmetic windows.
+
+### Attempts and experiments
+
+* The old two-window inequalities miss the forced interactions
+  among the private parts. We divided the union into regions of
+  constant membership. Replacing the quadratic target by successive
+  tangent lines gave numerical supports. Solving for the integer
+  normals and checking every tuple removed the numerical assumptions.
+  The two certificates attain the roots using only 16 and 12 count
+  vectors before reflection.
+* Removing independence allows $p=3/32$ in both examples. At equality
+  the two private counts of adjacent windows must match. This forces
+  a conditional probability at least $1/8$ or $1/4$. Small explicit
+  distributions attain both values. Matching the resulting pairs
+  by mixtures of just empty, singleton and pair patterns fails in
+  728 profiles. Adding triples and solving for rational masses works.
+  The small laws agree up to order two. Arbitrary triples of 64-sets
+  admit the same marginal in the Boolean model by grouping into
+  two-fold covers. Four abstract sets can already require $8/85$.
+* For five consecutive shifts by eleven the middle triple cannot
+  freely use its extremal distribution. Its 49-fold intersection,
+  if full, forces at least 42 hits in either neighboring intersection.
+  Combining the three integer slacks gives $p>0.098454622947$.
+  With correlations, rounding an interval circulation works at
+  $3/32$ for arbitrarily many windows at one fixed step. Contiguity
+  of occurrences is essential in this proof.
+* Could arbitrary correlations realize actual colorings on this
+  support? A first search skipped exactly the tests tracing
+  $C=\{0,2,5,8,10\}$ before division. We discarded an early scalar
+  prefix filter after optimized and unoptimized builds disagreed
+  on the number of admissible prefixes. Shift intersections, count
+  checks and a separately written verifier resolved the issue. Both
+  implementations gave 364,729,836 completion visits and no survivors.
+  Omitting **all** step-33 tests as well still gave no survivor,
+  with 365,810,954 visits. This extra omission lets us lift the
+  obstruction through division by 11 and arbitrary affine relabeling.
+  Using both orientations and recursing on multiples of 11 yields
+  at least $(2/2696595)n^2-O(n)$ hits outside any one chosen label.
+
+### Verification and numerical discovery
+
+The exact checks in [§7](proofs/three_windows.md#7-reproduction)
+use integer and rational arithmetic. The two C++ programs in
+[§1](proofs/off_label.md#1-the-finite-input) search the full tree
+after color normalization and pruning. The following optional
+reconstruction uses NumPy and SciPy from `problems/1186/code`.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -B fit_three.py > /tmp/three-windows.txt
+diff three-windows.txt /tmp/three-windows.txt
+python3 -B correlated.py --fit > /tmp/local-triples.txt
+diff local-triples.txt /tmp/local-triples.txt
+```
+
+Both fits reproduced the saved data here. Other solvers may return
+different supports. The proofs use only the exact checks on the
+recorded files.
+
+### Adversarial review and next step
+
+Codex (GPT-6) developed the proof and ran the experiments. Three
+separate GPT-6 subagents reviewed the work adversarially.
+
+* One checked both independent thresholds using the unsymmetrized
+  equations, recomputed all region counts, and verified the inclusion
+  for the 212 hosts. It supplied a direct check of the short dual
+  and suggested averaging the two orientations in the residue proof.
+* Another reconstructed individual patterns for all 2,781 small
+  profiles including reflections and checked the isolation inputs.
+  It reviewed the shared replay adapter, independently enumerated
+  the five-window slack bounds, checked the circulation argument
+  and recomputed the effective range in the older proof.
+* The third wrote the independent C++ verifier. A truncation error
+  in an early scratch version was corrected by separating near and
+  distant masks. It matched both sets of counts, suggested the
+  recursion, and checked the final orientation averages and induction.
+
+The final readings reported no open objection. These are internal
+AI reviews. External assessment and priority remain open.
+
+The obstruction is now a theorem about colorings. A single label
+cannot carry all hits, no matter how their probabilities are
+correlated. Our restricted lower bound does not add to the existing
+total lower bound because the same hits may already have been counted.
+The value of $\delta_5$ and the growing-length order in #1186 remain
+unknown. Next, fix $C$ and a second label $B$. For each of the 54
+choices, allow all hits with either normalized label and repeat the
+178-term search, retaining explicit witnesses when it fails. For
+surviving pairs test whether their mixed hit probabilities can be
+realized on every eleven-test family and across steps simultaneously.

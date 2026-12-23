@@ -1,0 +1,234 @@
+Erdos 1186 | 23 December 2026 | Local timed reruns, UTC
+All paths relative to problems/1186/code. Commands use abbreviated temporary paths.
+C++ flags throughout: -O3 -std=c++17 -pthread
+Wall seconds exclude compilation, file comparisons and record sorting in Python.
+Times overlap. The original seed digest command emitted a locale warning, omitted here.
+Concurrent stderr progress messages can interleave.
+
+1. Regenerated shared input
+c++ -O3 -std=c++17 -pthread seeds.cpp -o /tmp/seeds
+/usr/bin/time -p /tmp/seeds 7 > /tmp/words.bin
+Wed Dec 23 15:28:32 UTC 2026
+Darwin arm64
+Apple clang version 15.0.0 (clang-1500.3.9.4)
+c10d806299e6a79034721f1187972917422b75ee1896bfea7e6fd8549bbbfcf1  seeds.cpp
+Job 0 of 8192
+Job 256 of 8192
+Job 512 of 8192
+Job 768 of 8192
+Job 1024 of 8192
+Job 1280 of 8192
+Job 1536 of 8192
+Job 1792 of 8192
+Job 2048 of 8192
+Job 2304 of 8192
+Job 2560 of 8192
+Job 2816 of 8192
+Job 3072 of 8192
+Job 3328 of 8192
+Job 3584 of 8192
+Job 3840 of 8192
+Job 4096 of 8192
+Job 4352 of 8192
+Job 4608 of 8192
+Job 4864 of 8192
+Job 5120 of 8192
+Job 5376 of 8192
+Job 5632 of 8192
+Job 5888 of 8192
+Job 6144 of 8192
+Job 6400 of 8192
+Job 6656 of 8192
+Job 6912 of 8192
+Job 7168 of 8192
+Job 7424 of 8192
+Job 7680 of 8192
+Job 7936 of 8192
+0 hits, 55944 seeds
+1 hits, 522304 seeds
+2 hits, 3383987 seeds
+real 1169.21
+user 5135.41
+sys 19.70
+Exit status 0
+Wed Dec 23 15:48:03 UTC 2026
+
+2. Compared saved and regenerated inputs
+python3 -B compare_seeds.py /tmp/185seeds.bin /tmp/words.bin
+3962235 distinct records, exact match after numeric sorting
+d2be246d919d92c862eeebc685be9e99ec4aa88ba963c41302ef63621dc3a4b4 sorted 16-byte seed records
+
+3. Earlier prerequisites (separate runs)
+c++ -O3 -std=c++17 -pthread rare.cpp -o /tmp/rare
+/usr/bin/time -p /tmp/rare LENGTH 3 > /tmp/rare-LENGTH.txt
+cmp /tmp/rare-LENGTH.txt rare-LENGTH.txt
+Wed Dec 23 15:49:20 UTC 2026
+rare 178 3
+real 33.84
+user 61.75
+sys 0.15
+exit 0, matched rare-178.txt
+c20cee19d3006f89810fdfa2b85113cd9eb87d1f0c4fd03def67187d43e40cce  rare-178.txt
+Fixed hits 0 seeds 66554 leaves 122184
+Wed Dec 23 15:49:54 UTC 2026
+180 in progress
+
+4. Completion searches using saved input, compared above with fresh input
+python3 -B replay.py --seeds /tmp/185seeds.bin --workers 4
+Darwin arm64 workers 4
+Apple clang version 15.0.0 (clang-1500.3.9.4)
+c10d806299e6a79034721f1187972917422b75ee1896bfea7e6fd8549bbbfcf1 seeds.cpp
+d4ef49241656f2b454d02f876725bdbd545684ddf0b44e78673ff7304ba205c1 rare.cpp
+4dd5b9a96934eb138e9d5957795a2de6ef3d7d77de209e4e72fd558342c0cc2a joint.cpp
+9e313b8574c644a9b5bb47d07c2604a1fa8e69d5c1a360949c6047fe8462d53f replay182.cpp
+Existing seed file, generation timed separately
+63395760 bytes
+d2be246d919d92c862eeebc685be9e99ec4aa88ba963c41302ef63621dc3a4b4 sorted 16-byte seed records
+2026-12-23T15:39:06+00:00 joint185
+joint185 exit 0, elapsed seconds 42.552
+0 hits, 55944 seeds
+1 hits, 522304 seeds
+2 hits, 3383987 seeds
+93 positions, 0 hits, 21527 classes, 25630317 visits
+93 positions, 1 hits, 153768 classes, 39705337 visits
+93 positions, 2 hits, 833137 classes, 52538497 visits
+92 positions, 0 hits, 24283 classes, 55584290 visits
+92 positions, 1 hits, 179921 classes, 108795227 visits
+92 positions, 2 hits, 979270 classes, 111890000 visits
+No surviving completion
+dcbb4d42d9f7adec55a1558475dd52b8df1406617d7af7e53395b481781fefd9 matched joint.txt
+2026-12-23T15:39:51+00:00 rare182
+182 in progress
+
+5. New 178-term obstruction with step 33 excluded
+c++ -O3 -std=c++17 -pthread off_label.cpp -o /tmp/off33
+/usr/bin/time -p /tmp/off33 3
+ec9f9b3b5bb84800235389a4d13b0b306b0f2ffdd8c93caae8bdb7bf1f048b35 off_label.cpp
+Wed Dec 23 15:46:49 UTC 2026
+Job Job 0 of 8192
+512 of 8192
+Job 1024 of 8192
+Job 1536 of 8192
+Job 2048 of 8192
+Job 2560 of 8192
+Job 3072 of 8192
+Job 3584 of 8192
+Job 4096 of 8192
+Job 4608 of 8192
+Job 5120 of 8192
+Job 5632 of 8192
+Job 6144 of 8192
+Job 6656 of 8192
+Job 7168 of 8192
+Job 7680 of 8192
+Prefixes 4328935307, fixed 81888, completion nodes 365810954
+No surviving completion
+real 44.22
+user 48.95
+sys 0.10
+Exit status 0
+Wed Dec 23 15:47:33 UTC 2026
+
+6. Independent implementation of the same obstruction
+c++ -O3 -std=c++17 -pthread off_label_check.cpp -o /tmp/other33
+/usr/bin/time -p /tmp/other33
+be08142f4a8cad017e2d99b38fe213560d6457dc57e19fcd6fc35b0c5c7e81ec off_label_check.cpp
+Wed Dec 23 15:48:56 UTC 2026
+0/128
+8/128
+16/128
+24/128
+32/128
+40/128
+48/128
+56/128
+64/128
+72/128
+80/128
+88/128
+96/128
+104/128
+112/128
+120/128
+14 4222
+15 7559
+16 13845
+17 24203
+18 42191
+19 73464
+20 127922
+21 201499
+22 322459
+23 494402
+24 750256
+25 1075180
+26 1654694
+27 2573688
+28 4016566
+29 5642738
+30 7855482
+31 11029361
+32 15429861
+33 20782001
+34 27123899
+35 35068706
+36 47841254
+37 58551504
+38 71919313
+39 94640561
+40 117654338
+41 142437575
+42 168211443
+43 190027599
+44 231035502
+45 235038164
+46 224094992
+47 225402026
+48 226538797
+49 209592816
+50 211092714
+51 212501781
+52 212840306
+53 193046896
+54 172244375
+55 163764080
+56 153630599
+57 122760731
+58 103357969
+59 87289226
+60 75888786
+61 61245212
+62 46254830
+63 35498039
+64 23922315
+65 17338466
+66 15922116
+67 11995980
+68 8227655
+69 6615933
+70 5160922
+71 3182050
+72 2015518
+73 1257066
+74 821560
+75 484488
+76 430924
+77 407103
+78 376961
+79 323831
+80 294920
+81 258742
+82 224450
+83 210385
+84 177652
+85 142802
+86 124337
+87 109949
+88 111668
+89 81888
+partial 4328935307 nodes 365810954
+real 57.85
+user 86.06
+sys 0.15
+Exit status 0
+Wed Dec 23 15:49:54 UTC 2026
