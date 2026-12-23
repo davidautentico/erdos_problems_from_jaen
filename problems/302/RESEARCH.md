@@ -688,3 +688,9 @@ whose endpoint incidences are all covered by the new selection.
 Start with the 41 and 43 example and then scan the verified
 witnesses. Screen against the new rank differences. This changes
 the prices outside the scope of the one-pass obstruction.
+
+The [reviewed proof and code](https://github.com/davidautentico/erdos_problems_from_jaen/blob/48ef0e6993a51e5b5ce753665bade479984dfe7a/problems/302/proofs/shared.md)
+are public. The carry, projection and shared-product form entries
+are prepared locally for 24 December with separate pinned links,
+scope statements and AI disclosures. No submission was sent or
+scheduled in this session. There is no receipt for the new result.
