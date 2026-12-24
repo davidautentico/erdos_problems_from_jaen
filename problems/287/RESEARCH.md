@@ -2856,3 +2856,15 @@ from these unions with the exact factorization of the rational
 support size over the disjoint prime blocks. The issue is
 whether a different, sparse support can still make a nonempty
 inclusion appear possible at zero.
+
+## 2026-12-24 · Collision note publication
+
+At [revision d1892dd](https://github.com/davidautentico/erdos_problems_from_jaen/tree/d1892dd7eff1277b1fd3d6475918c68caf1c8699/problems/287)
+the four changed files and the three supporting checker files
+matched the public copies byte for byte. Both commands above
+passed from a clean Git export. The collision note is prepared
+for private review after the two pending follow-ups on signed
+moments and Fourier checks. All three are in the existing queue
+for the run beginning 24 December at 01:30 Madrid time, subject
+to the shared intake limits and earlier entries. The confirmed
+parity submission is excluded from further attempts.
