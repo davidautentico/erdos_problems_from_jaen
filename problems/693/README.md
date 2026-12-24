@@ -46,6 +46,8 @@ For a [prime-cofactor count](proofs/log-tilt.md) the **whole** tilted variance t
 
 For the **full divisor count of distinct positions** $N$ on the upper half, the [endpoint argument](proofs/edge-spectrum.md) proves that the square root of the normalized tilted density has at least $n^{2-a-o(1)}$ nonzero Fourier coefficients at $t\mathbb E N=a\log n$ for fixed $0<a<2$ and $C>1+\delta$. This constrains frequency approximations. The required full variance bound remains open.
 
+**The missing frequencies.** The [middle-band reduction](proofs/middle.md) bounds low frequencies and controls the high-frequency contribution after averaging squared tilted fluctuations. At a single tilt, a comparison of two Fourier energies of the original exponential weights suffices to exclude empty windows. The [shorter-interval estimate](proofs/short-transfer.md) excludes additional neighborhoods of rationals using a trilinear estimate of Pascadi. Two overlapping binary strings match the exact certificate pair counts block by block and give opposite outcomes of the test. This leaves an arithmetic estimate for joint exponential weights open.
+
 After an initial intake limit, Erdős Problem a Day accepted [revision a8c943a](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a8c943a682a66d550d77d932193f5bd3c0741219/problems/693) as a partial submission on 23 December 2026. Receipt `c566s4` confirms queue entry. The [consolidated follow-up at 4111ee0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4111ee06f50f41a8e8a431ee6c3cf888fd4b0298/problems/693) entered the review queue on 23 December at 20:39 UTC with receipt `894gum`. External verdicts are pending. See the [submission record](RESEARCH.md).
 
 ## Reproduction
@@ -116,3 +118,7 @@ To repeat the optional heuristic search for the comparison words, compile the [C
 c++ -O3 -std=c++17 problems/693/code/search_overlap.cpp -o /tmp/search_overlap_693
 /tmp/search_overlap_693
 ```
+
+### The complementary fluctuations
+
+Run `python3 -B problems/693/code/middle.py`. The [checker](code/middle.py) tests triangular averaging with integer weights, two exchangeable count laws and the progression phase. Its floating-point table uses the observed mean of the full hit count, $s=4H$ and central cutoff $4/M$. It reports the minimum count, squared norm of the lower fluctuation, fraction of its transformed energy above $2/s$ and the raw weight energy ratio with the central arc removed. The finite cutoffs are illustrative.

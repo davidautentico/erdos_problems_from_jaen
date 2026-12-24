@@ -414,3 +414,35 @@ At $t=A L/\lambda$ with $A$ fixed and large, it would suffice to prove a lower b
 The submission was signed David Rosa, marked as a partial result and included AI assistance and public-release consent. The submitted [revision 4111ee0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4111ee06f50f41a8e8a431ee6c3cf888fd4b0298/problems/693) combines the near-square results with the earlier unsent follow-up on cancellation, moments, logarithmic tilts and sparse windows. I verified the eight changed files and the 12 individual file links against the public copies. This replaces the unsent draft at `659f5f0`. The original submission `c566s4` remains distinct and was not resubmitted.
 
 The local receipt excludes this entry from further attempts. I disabled the one-time retry and updated the shared queue to skip both confirmed #693 submissions. No separate email was sent.
+
+## 24 December 2026 · The complementary fluctuations near the square
+
+**Partial result.** I reduced the missing estimate to a single range of frequencies and proved a limitation of the available arithmetic data. The [problem](https://www.erdosproblems.com/693) remains open in this work. The results here concern starts in the upper half of the quadratic range. They do not improve the uniform bound $G_2(n)\le3\sqrt n$ or give the common logarithmic exponent for all fixed $k$.
+
+### What can now be controlled
+
+In [the new proof](proofs/middle.md), $M\asymp n^2$ counts consecutive starts, $L=\log n$, $R=\log L$, $H=\lceil L^C\rceil$, and $\lambda$ is the mean of the binary certificate $Y$, with $C>1+\delta$ and $\delta=0.086071\ldots$. The prime-only alternative requires $C>2$. Let $Z$ be $Y$ or the full distinct hit count $N$. Put $G_t^2=e^{-tZ}/\mathbb E e^{-tZ}$ and $a_t=(1-Z/\lambda)_+G_t$. The [earlier bound](proofs/projected.md) gives $O(1/\lambda)$ for the squared norm of the component projected on the allowed rational frequencies.
+
+1. Unit increments of $Z$ give a relative bound for the high frequencies of $a_t$ on the path through $t\lambda=2\log M$. An absolute estimate from this argument alone loses too much at the required scale.
+2. Average $|a_t|^2$ over $s_0=\lfloor H\lambda/(LR^3)\rfloor$ adjacent starts with squared sine weights and take a square root. This preserves the squared norm exactly. A discrete derivative bound and weighted maximal estimates show that the missing $o(1/L)$ estimate is equivalent to that bound for the squared Fourier norm of the transformed function on $|k|/M\le2/s_0$ outside the rational arcs in §5. This equivalence holds uniformly at every nonnegative tilt. For $N$ it addresses the lower tail relative to $\lambda$ only.
+3. For excluding empty windows, the [single-tilt criterion (10)](proofs/middle.md) goes directly to $w=e^{-t_*Z}$ with $t_*=2\log M/\lambda$. Set $s=\lfloor10^{-7}H\lambda\rfloor$. It suffices to show that the Fourier energy on $|k|/M\le16/s$ outside the specified arcs is less than 20 times the energy on $|k|/M\le1/W$. No unknown normalizing constant enters. A second version reaches $t_*\lambda=(1+2/R)\log M$ at a bandwidth cost of order $R^3$.
+
+The elementary version has $W=\lceil n^{2-1/1000}\rceil$ and a single central arc. The [shorter-interval proof](proofs/short-transfer.md) allows $W=\lceil n^{31/16}\rceil$ and simultaneous exclusion at the allowed rationals of denominator at most $n^{1/1500}$. It uses [Pascadi, Theorem 1.2](https://arxiv.org/pdf/2611.34917#page=2) from the [November preprint](https://arxiv.org/abs/2611.34917). Smoothing the phase count permits direct divisor bounds at its endpoints. Fourier inversion in the logarithm of a product separates the remaining phase. The normalized errors have exponents $-0.0035+o(1)$ and $-0.00544\ldots+o(1)$ before the cost of summing the rational coefficients. The stronger version depends on that preprint.
+
+### Why the pair estimates stop here
+
+I tried to control the middle frequencies by using all the localized pair bounds simultaneously and by increasing the averaging length. [Sections 6–7](proofs/middle.md) give an obstruction to both approaches. For a partition covering almost all the upper half, two binary strings match every arithmetic certificate singleton and pair sum exactly on each block and copy its inspected ends. Both also satisfy the weighted asymptotic pair bounds on every sufficiently long subinterval. One has vanishing raw energy ratio and uniformly small tilted lower fluctuations. The other has a positive multiple of $1/\lambda$ of its starts empty, ratio above 20 and squared lower fluctuation norm tending to one at $t_*$. On the same second string, both gap tests lose the signal if $s/(H\lambda)\to\infty$. Neither string is known to arise from divisibility. The obstruction concerns inference from the retained data. It leaves #693 open.
+
+### Checks and adversarial review
+
+Run `python3 -B problems/693/code/middle.py`. Integer and rational checks cover the triangular convolution on two pairs of overlapping words, 24 tile laws and 8,496 CRT phases. The [existing checker](code/overlap.py) also passed. The floating-point diagnostic uses the actual $N$ with $\mathbb E N$ in place of $\lambda$, $s=4H$ and central cutoff $4/M$. For $(n,H,M)=(811,64,65536)$ the minimum was 10, the smoothed deficiency energy fraction above $2/s$ was about 0.001018 and the raw ratio was about 198.70. These illustrative constants do not test the asymptotic implication. In particular a large ratio does not imply an empty window.
+
+Two AI reviewers independently examined the arguments and checked the trilinear theorem against the preprint. I incorporated their periodic pattern and averaging suggestions, made the reserve for corrections small enough to preserve the weighted estimates, clarified which norm tends to one and corrected the bibliographic title. A reviewer also reran the checker. The reviews found no outstanding mathematical objection to the stated partial results. The external mathematical assessment is pending.
+
+### Remaining blocker and next step
+
+We lack a bound for joint exponential weights on nearby arithmetic windows. The surviving band could still carry a large fraction of the energy. A precise next test is to take $j=\lfloor s/2\rfloor$ and let $U$ average $j$ consecutive starts cyclically as in §5. Try to prove
+$$
+\mathbb E (U^2 w)^2\le 20(\mathbb E w)^2.
+$$
+This alone excludes a zero for sufficiently large $n$. In the zero case $U^2(\mathbf1_D w)$ is supported on at most $10^{-4}$ of the sample and has mean at least $(1-M^{-1/2})\mathbb E w$. Cauchy–Schwarz then gives a ratio at least $10^4(1-M^{-1/2})^2$. Expanding the left side gives a positive weighted average of $\mathbb E w(x)w(x+h)$ for $|h|\le2j-2$. Split at $|h|=H$ and retain the actual common divisor constraints for disjoint windows. The exact pair matches above show why replacing these joint weights by ordinary one- and two-position counts cannot finish this step.
