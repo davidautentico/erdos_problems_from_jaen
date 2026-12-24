@@ -36,7 +36,7 @@ def extend(w,run,forward,*,three=False):
         assert jp.records(w/'integralrun')==jp.records(HERE/f'runs_{label}.tsv')
     if three:
         from three_replay import extend as replay_three
-        replay_three(w,run,forward)
+        replay_three(w,run,forward,stages=three=='stages')
 
 
 def compare():

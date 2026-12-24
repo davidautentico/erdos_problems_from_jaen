@@ -36,12 +36,15 @@ def checks(w,full=False):
     finite()
 
 
-def extend(w,run,forward):
+def extend(w,run,forward,*,stages=False):
     checks(w,True)
     for name in ['band','cap','narrow','772','774']:
         merge([w/'runmerged',w/('three'+name)],w/'threemerged')
         run('integralthree',[forward,w/'trace',HERE/'carry.tsv',w/'threemerged',w/'samplethree','3'])
         assert jp.records(w/'integralthree')==jp.records(HERE/f'three_result_{name}.tsv')
+    if stages:
+        from stages_replay import extend as replay_stages
+        replay_stages(w,run,forward)
 
 
 def compare():

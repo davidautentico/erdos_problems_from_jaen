@@ -19,7 +19,7 @@ def need(edges,k):
 
 @lru_cache(None)
 def induced(D):
-    assert D==tuple(sorted(set(D))) and 1<=D[0]<=D[-1]<=H
+    assert D==tuple(sorted(set(D))) and 1<=D[0]<=D[-1]<=8191
     return sorted((t for t in combinations(D,3) if t in stage),key=lambda t:t[2])
 
 
@@ -43,7 +43,7 @@ def verify():
             score=0
             counts=Counter()
             for w,k,*D in rows:
-                assert w>0 and 1<=k<=3 and need(induced(tuple(D)),k)
+                assert w>0 and 1<=k<=3 and max(D)<=H and need(induced(tuple(D)),k)
                 counts[k]+=1
                 score+=w*k
                 for x in D:loads[x]+=w
@@ -55,31 +55,32 @@ def verify():
         assert min(bounds)==(769 if v=='base' else 770)
 
 
-def tree(data,fix):
+def tree(data,fix,height=H):
     v,n=next(data)
     if v:
-        assert n==0 and 1<=v<=H and v not in fix
+        assert n==0 and 1<=v<=height and v not in fix
         for bit in (0,1):
-            yield from tree(data,{**fix,v:bit})
+            yield from tree(data,{**fix,v:bit},height)
     else:
         assert n>0
         yield fix,[next(data) for _ in range(n)]
 
 
-def leaves(path):
+def leaves(path,height=H):
     data=iter(read(path))
-    yield from tree(data,{})
+    yield from tree(data,{},height)
     assert next(data,None) is None
 
 
-def audit(path):
+def audit(path,height=H):
+    assert height<=8191
     ranks=[]
     counts=Counter()
-    for fix,rows in leaves(path):
+    for fix,rows in leaves(path,height):
         loads=Counter()
         score=0
         for w,k,*D in rows:
-            assert w>0 and 1<=k<=3 and need(induced(tuple(D)),k)
+            assert w>0 and 1<=k<=3 and max(D)<=height and need(induced(tuple(D)),k)
             counts[k]+=1
             score+=w*k
             for x in D:loads[x]+=w

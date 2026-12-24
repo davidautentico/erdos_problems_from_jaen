@@ -4,8 +4,12 @@ from runs_fraction import constraints
 from collections import defaultdict
 from itertools import combinations
 
+def instance(h,p):
+    return constraints({q:t if q<=p else [] for q,t in layers(h).items()})
+
+
 H=5922
-edges,tri=constraints(layers(H))
+edges,tri=instance(H,127)
 
 
 def cycles(x):
@@ -37,11 +41,11 @@ def extend(x):
     data=[' '.join(map(str,x)),str(len(edges))]
     data+=[' '.join(map(str,t)) for t in edges]
     data+=[' '.join(map(str,(len(t),*t))) for t in tri]
-    raw=subprocess.check_output([sys.argv[2],'3'],input='\n'.join(data),text=True)
+    raw=subprocess.check_output([sys.argv[2],'3',str(H)],input='\n'.join(data),text=True)
     return {tuple(map(int,row.split())) for row in raw.splitlines()}
 
 
-def search():
+def search(stop=769.0001):
     sets=edges+tri
     rhs=[1]*len(edges)+[2]*len(tri)
     active=np.arange(len(edges))
@@ -62,7 +66,7 @@ def search():
             print('cycles',len(cuts),file=sys.stderr,flush=True)
             with open(sys.argv[1]+'.cuts','w') as f:
                 for t in sorted(set(sets[len(edges)+len(tri):])|cuts):print(*t,file=f)
-            if not cuts or a.fun>769.0001:break
+            if not cuts or a.fun>stop:break
             violated=np.arange(len(sets),len(sets)+len(cuts))
             sets.extend(sorted(cuts))
             rhs.extend([3]*len(cuts))

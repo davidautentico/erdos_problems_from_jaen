@@ -45,10 +45,18 @@ def compute(upper,finite,out,binary=None):
     return propagate(old,W,out)
 
 
-def propagate(old,W,out,diagnostics=True):
+from functools import lru_cache
+
+
+@lru_cache(None)
+def block_moves():
+    return moves(primes,heights,'p127_covers.tsv')
+
+
+def propagate(old,W,out,diagnostics=True,joint=None):
     for (p,h),v in old.items():
         if h in heights:W[p][h]=max(v,W[p][h])
-    spans,prices=moves(primes,heights,'p127_covers.tsv')
+    spans,prices=block_moves()
     for r in range(100):
         previous={p:row.copy() for p,row in W.items()}
         for i,p in enumerate(primes[1:],1):
@@ -63,6 +71,9 @@ def propagate(old,W,out,diagnostics=True):
             if p>=37:
                 q=primes[i-1]
                 for h in heights:W[q][h]=max(W[q][h],W[p][h]-prices[p,h])
+            if joint and p in joint:
+                for q,v in joint[p].items():
+                    for h in heights:W[q][h]=max(W[q][h],W[p][h]-v[h])
         if previous==W:break
     else:raise AssertionError('no convergence')
     if diagnostics:diagnose(old,W,Path(out).with_suffix('.diagnostic'))

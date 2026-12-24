@@ -6,7 +6,7 @@
 #include <set>
 using namespace std;
 using Edge=array<int,3>;
-constexpr int H=5922;
+constexpr int H=8191;
 double x[H+1];
 vector<Edge> edges;
 vector<int> inc[H+1];
@@ -60,7 +60,9 @@ void expand(vector<int>& D, double room,int depth){
     }
 }
 int main(int argc,char**argv){
-    for(int i=1;i<=H;++i)cin>>x[i];
+    int h=argc==3?stoi(argv[2]):5922;
+    if(h<1||h>H)return 1;
+    for(int i=1;i<=h;++i)cin>>x[i];
     int n;cin>>n;
     for(int i=0;i<n;++i){
         Edge e;for(int &v:e)cin>>v;

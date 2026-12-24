@@ -1151,3 +1151,44 @@ three-hit trees at its regular heights outside this band.
 Queue 302-three after the four confirmed receipts. The site
 has already accepted five submissions within the last hour
 across the project. No receipt yet for this new result.
+
+## 2026-12-24 · Three-hit receipt and high prime stages
+
+The site accepted the previous three-hit submission at 08:02:18
+UTC for David Rosa. [Receipt ct53q2](https://erdosproblemaday.com/submission/ct53q2)
+covers [revision 57104db](https://github.com/davidautentico/erdos_problems_from_jaen/tree/57104db732a55116a394fac77a5c27e83256b6cb/problems/302).
+External review is pending. Skip this submission on retries.
+
+The [stage comparison](proofs/stages.md) holds heights 5632
+through 6143 fixed. In descending order prime 127 alone already
+puts the optimistic floor below target. Prime 113 gives the
+largest subsequent change. The six other stages together also
+leave room when 127 is withheld outside the band. These findings
+do not establish attainability or single-prime necessity.
+
+Three new decision trees outside the band give 540, 900 and
+1014 at prime 127 for heights 3921, 7095 and 8167. They give
+unconditional upper bounds 3251, 5885 and 6771 on f respectively.
+The 266 improved regular samples give a conditional ceiling of
+**0.828121420862515**, still 625.433439355 per million above
+the target. A control without the joint reverse moves yields
+exactly the same local bounds, despite the joint edge-cover
+savings of 0, 2 and 7 vertices. The nine integrations used
+saved upstream intermediates. Earlier hypotheses remain conditional.
+
+Applying the valid difference inequalities to the explicit
+upper estimates before the seven-stage comparison raises its
+method floor to 0.827475185867529. Only 20.801555631 per million
+of apparent room remains. This is a limit on the tested method,
+not a lower bound for the actual density. Three reviewers
+independently checked the 61,845 inequalities, layer costs,
+merges and arithmetic of the nine integrations.
+
+Next, compare the reduced upper estimates with the actual
+terminal ranks by height, weighted by reciprocal height differences.
+At the most influential heights outside the central band, use the
+new trees as starting points for deeper splits. Test whether the
+remaining room survives better upper covers at those same heights.
+The five 07:58 and 08:02 UTC receipts across the project fill
+the hourly limit. Queue 302-stages after the accepted 302-three
+submission. No receipt yet for the stage comparison.
