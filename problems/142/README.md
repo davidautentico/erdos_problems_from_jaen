@@ -104,6 +104,18 @@ For a prime $q>k$ and one class $V$, fix the sampled exterior $U=X\setminus V$. 
 
 The [entropy comparison](proofs/residue-entropy.md) uses smaller primes up to $2\ln n$. It compares the log count on the entire interval with the sum of log counts given each class's exterior. Keeping the decision-tree answers fixed gives an equivalent probability test for $H\sim r$ along any sequence. Removing those answers gives a sufficient test with a stronger probability requirement. No entropy plateau is assumed in either direction.
 
+### How much can the steps contribute together?
+
+The [joint degree estimate](proofs/joint-degrees.md) gives $\mathbb E\sum_d M_d=O_k(H)$ at every length. It also implies $G/F=O_k(H)$ for the number $G$ of sets with exactly one progression. The [joint score estimate](proofs/joint-scores.md) bounds the expected **sum** of the uncapped scores by $O_k(H)$, and both this sum in expectation and $G/F$ are $o(H)$ outside a set of logarithmic density zero.
+
+Let $\Delta=H-r_k(n)$ and $u=\max(1,\Delta)$. On a common event of probability at least $2^{-\Delta-1}$, the sum of available progression counts and uncapped scores is at most
+$$
+ u\exp(C_k\sqrt{\ln(2H/u)})+\exp(O_k(\sqrt{\ln n})).
+$$
+The probability estimate comes from giving sites outside a maximum set half weight. The general bound in [Section 1](proofs/joint-scores.md#1-scores-over-all-steps) allows an arbitrary support and pays only for the excess over its counts at each step. An inverse polynomial lower bound for small scores at all lengths remains open.
+
+With independent hiding of rate $p$, the chance of **no surviving constraint** is at least inverse polynomial when $p^2H=O(\ln n)$. The proof in [Section 5](proofs/joint-scores.md#5-what-follows-for-isolated-pairs) gives the exponential rate for a wider range. Bounded repetition permits many different steps to survive. The fixed-exponent problem still needs that distinction.
+
 ### How large would two entropy drops have to be?
 
 The [blocking and entropy argument](proofs/blocking-entropy.md) compares entropy densities at $n$ and at shorter lengths down to $n/\ln n$. A fixed fractional deficit would force **both** drops to occur closer than that cutoff, with explicit dependence on the deficit in (9)–(10). The proof assigns a weight to every site where insertion creates a progression. If the shorter entropy density stays flat to a factor $\beta\ln n$ with $0<\beta<1$, a surviving deficit would require a positive fraction of that weight on sites whose every witness uses one of just $n^{1-\beta+o(1)}$ steps. Section 6 excludes the previous localized matching as an explanation in the full interval. Dispersed obstructions remain possible.
@@ -228,6 +240,14 @@ python3 problems/142/code/residue_counts.py
 ~~~
 
 Use Python 3.10 or later with assertions enabled. The checker enumerates all free rows for $k=3,4,5$ and $k+2\le n\le12$. It checks the conditional path weights, both edits, the class ratios and their cap, and the losses from removing a class. It also checks all simultaneous resamplings and the repair rule for the tested primes through $q=5$ and $n=9$. It uses primes $q>\max(k,\sqrt n)$ up to $n$ to exercise the finite inequalities at small sizes. The asymptotic prime range and probability estimates rely on the proofs.
+
+### Joint degrees and masking
+
+~~~sh
+python3 problems/142/code/joint_scores.py
+~~~
+
+Run with Python 3.10 or later and assertions enabled. The checker enumerates free sets for $k=3,4,5$ through length 11, tests the simultaneous edits and their decoder, and checks the tilted occupancy identity and counts in the residue classes. The printed cube probabilities use the exact numerator and denominator at hiding rate $1/3$ through length 9. Two additional cases test two roots with two arms each on 14 sites and a blocked site with eight witnesses on 21 sites. The finite computations do not verify the asymptotic bounds.
 
 ### Blocking entropy and fixed steps
 
