@@ -2760,3 +2760,99 @@ the parity and signed moment notes in the existing queue.
 The scheduled run begins on 24 December at 01:30 Madrid time,
 subject to the earlier entries and intake limits. None of these
 three notes has a receipt at this check.
+
+## 2026-12-24 · Parity and exact-size receipt
+
+The form confirmed private review intake for
+[revision a4472a7](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a4472a72f9d66ab86d80b37ae2998ae4329e4225/problems/287)
+at 23:58:28 UTC on 23 December (00:58:28 Madrid time on 24 December).
+Receipt `pngegp` covers the parity and exact-size note.
+The signed-moment follow-up hit the shared hourly limit at
+23:58:35 UTC. I stopped at that explicit rejection. The signed
+moment and selected Fourier notes remain pending.
+
+## 2026-12-24 · Rational collision energies
+
+**Status.** The [collision theorem](proofs/energy.md) gives a
+genuine obstruction to this approach to #287. On almost all
+primes in the short band, no nonempty zero subset exists.
+Nevertheless a competing integer table can accept **every**
+inclusion while passing the deletion, parity, mandatory subset,
+power moment, selected Fourier and collision tests of §1 at
+every node. Its collision energy can even be strictly above
+the actual modular energy and within the same upper bound
+relative to the rational energy. At fixed depth the construction
+also works [simultaneously for nonzero offsets](proofs/energy.md#6-simultaneous-comparisons-at-nonzero-offsets)
+formed from short signed lists of sites.
+
+This is a limitation of the listed tests. It does not force any
+particular request via neighboring rows. The interval between
+finite and eventual exclusion remains open. Priority is unconfirmed.
+
+**What worked and what failed.** Clearing denominators and
+counting the prime divisors of each nonzero difference bounds
+the total excess of modular collisions. The resulting estimate
+does rule out the previous uniform mixtures for mixing weights
+above the stated scale. Just choosing the mixing weight smaller
+gives no guarantee when reduction creates no extra coincidences.
+
+I tried a signed second difference to increase the sum of squares.
+It produces negative counts one step outside the support. I looked
+for compensating translates on small blocks, then used a whole
+interval of integer weights available by rescaling reciprocal sites.
+A small correction at a long shift restores positivity at all
+holes. Its effect on the energy is bounded by telescoping. This
+works even after a growing number of deletions. The positive
+margin pays for a small uniform floor and removal of the selected
+frequencies from the modified part. In rounding I weighted the
+errors by the possible growth under exchanges, using its average
+logarithm to allow depths up to $(\log N)/512$.
+
+At fixed depth we can distribute the modification across disjoint
+blocks of multiples of large primes. For a prescribed short
+offset the rational correlations factor on every untouched block.
+The gain on those blocks dominates the possible losses on the
+others. This is how one table can pass all those comparisons
+together. The proof uses the [entropy and spectral estimates](proofs/rows.md),
+[integer transport](proofs/requests.md) and [frequency rounding](proofs/fourier.md).
+It distinguishes arbitrary sets within the spectral budget from
+the larger sets where a particular placement is used.
+
+**Reproduction.** Run from repository root
+
+~~~sh
+python3 -B problems/287/code/energy.py
+python3 -B problems/287/code/fourier.py
+~~~
+
+On $[4,15]$ the quarter-uniform mixture fails the collision
+lower bound for all 1,033 sampled primes. The code counts the
+excess at two offsets by two methods. A finite signed kernel
+passes all 40,920 four-site deletions on the block $[16,48]$.
+For the earlier false rejection at 449 the proposed energies
+exceed even the true modular energies at all 742 nodes. These
+checks do not establish the asymptotic bounds.
+
+**Review.** Two independent Codex referees checked the proof,
+including the shifted extension. I separated the parity profiles
+in the rounding step, reserved half the exceptional-prime error
+to give both tables the same upper bound, and included the
+one-node converse argument because the earlier Fourier theorem
+was stated for smaller depths. Independent calculations verified
+the collision totals, every block deletion using polynomial
+division, and the 449 energy ratios. No objections remain in
+these AI reviews.
+
+**Next step.** Add a support bound at every deletion node.
+The number of occupied residues cannot exceed the number of
+distinct rational subset sums of the remaining cofactors. This
+excludes the new examples in the short band because they give
+positive counts at every residue. First study the case where
+the prime is injective on the rational values, using a count
+of prime divisors of differences. At an edge adding site $i$,
+the parent support is the union of the child support and its
+translate by $1/i$. Compare simultaneous overlap constraints
+from these unions with the exact factorization of the rational
+support size over the disjoint prime blocks. The issue is
+whether a different, sparse support can still make a nonempty
+inclusion appear possible at zero.

@@ -115,6 +115,12 @@ A [frequency selection theorem](proofs/fourier.md) shows that testing only a few
 
 In [longer rows](proofs/fourier.md#5-longer-rows-and-a-linear-number-of-necessary-checks) at any fixed deletion depth, checking any fixed fraction below one third can miss a single false conflict. [The stronger result](proofs/fourier.md#6-requiring-the-right-phase-and-high-relative-accuracy) allows correct phase and relative errors at most $2^{-m/2}$ in both checked transforms, with $m$ sites remaining at the deepest nodes. One exact nonzero ordinary magnitude would determine the ordinary counts by algebraic conjugacy.
 
+### Do rational collision counts resolve the ambiguity?
+
+[Collision energy](proofs/energy.md) is the probability that two independent subset sums agree. Reduction modulo a prime can only increase it. This lower bound detects the earlier uniform mixtures in the stated range. Yet another integer table can accept every inclusion when none is possible, even with slightly more energy than the true modular table at every node. The proof gives a common upper bound for both tables as well.
+
+At fixed deletion depth the result also covers [simultaneous comparisons at nonzero offsets](proofs/energy.md#6-simultaneous-comparisons-at-nonzero-offsets). In the opposite direction, the false rejection at 449 survives the energy lower bound at all 742 nodes.
+
 ### How the earlier results fit together
 
 | Approach | What it establishes | Remaining limitation |
@@ -151,6 +157,7 @@ python3 -B problems/287/code/exchange.py
 python3 -B problems/287/code/moments.py
 python3 -B problems/287/code/moment_holes.py
 python3 -B problems/287/code/fourier.py
+python3 -B problems/287/code/energy.py
 ```
 
 The [certificate checker](code/mandatory.py) reads [216 rows](code/mandatory.txt) and should finish with `All maxima through 2^256 - 1 checked`. The [repair checker](code/sparse_repair.py) compares local tests against exhaustive combinations of row solutions. At $M=42259$, eight contacts are feasible individually but at most five can be cleared together. See [the four examples](proofs/sparse-repair.md#8-what-the-finite-feasibility-tests-distinguish).
@@ -183,6 +190,8 @@ The [signed moment checker](code/moments.py) reads [two integer kernels](code/mo
 
 The [Fourier checker](code/fourier.py) verifies a [second certificate at 449](code/fourier.txt) with ten selected ordinary magnitudes below half their true values. It needs only the Python standard library. The [optional search](code/fourier_search.py) and its numerical dependencies are described in [§7](proofs/fourier.md#7-a-finite-ordinary-test-at-449).
 
+The [energy checker](code/energy.py) compares collision counts over 1,033 primes, checks a signed convolution after all 40,920 four-site deletions in a block and verifies the energy comparison at 449.
+
 ### Earlier experiments
 
 ```sh
@@ -201,7 +210,7 @@ The [packing checks](code/check.py) include a finite tradeoff on 518,732 sets. T
 
 ## Submissions and review
 
-The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these partial submissions on 22–23 December 2026. The log records receipts, with external review pending for the latest submission.
+The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these partial submissions in December 2026. The log records receipts, with external review pending for the latest submission.
 
 | Topic | Submitted revision | Receipt |
 | --- | --- | --- |
@@ -225,7 +234,8 @@ The [tracker](https://erdosproblemaday.com/problem/287) acknowledged these parti
 | Reciprocal offsets | [ff6bcd0](https://github.com/davidautentico/erdos_problems_from_jaen/tree/ff6bcd03cef4705e406bad71a21394c713d996d0/problems/287) | `yp3paj` |
 | Consistency across deletions | [aab3ce3](https://github.com/davidautentico/erdos_problems_from_jaen/tree/aab3ce389590f817a3373779f74b11da1acc9252/problems/287) | `nnfv62` |
 | Integer representation counts | [c9248a8](https://github.com/davidautentico/erdos_problems_from_jaen/tree/c9248a890e5e717a52c5dff445e269aa29c58321/problems/287) | `kafugn` |
+| Parity and exact sizes | [a4472a7](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a4472a72f9d66ab86d80b37ae2998ae4329e4225/problems/287) | `pngegp` |
 
 ## Contribute
 
-Start with the [Fourier tests](proofs/fourier.md) and the [research log](RESEARCH.md).
+Start with the [collision bounds](proofs/energy.md) and the [research log](RESEARCH.md).
