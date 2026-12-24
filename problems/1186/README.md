@@ -33,6 +33,7 @@ of the guaranteed coefficient, without assuming convergence.
 | Which tests can be the sole hit in 178 terms? | Exactly twelve, in six reflection pairs | [Classification](proofs/rare.md#1-singletons) and [witnesses](code/rare-178.txt) |
 | Can we force five terms at restricted steps? | Yes, using differences of any 147 integers and eleven possible multipliers | [Three chains](proofs/endpoints.md#3-three-overlapping-color-distributions) and [exact verifier](code/triple.py) |
 | What must every two-coloring contain? | $\delta_4>1/300$ | [Chain argument](proofs/chains.md) and [two verifiers](#reproduction) |
+| Can testing affine parametrizations jointly help? | Yes on a seven-line subsystem. The growing-length parameter ceiling survives the groupings studied here. | [Proof](proofs/orbits.md) and [enumeration](code/orbits.py) |
 | Can relative colors remove the dependency obstruction? | The directed minimum on affine lines is $h^D-h$. The cyclic method retains the same second term under the stated lopsided criterion. | [Proof](proofs/intersections.md) and [checks](code/intersections.py) |
 | How few nearly monochromatic progressions can a coloring have? | Explicit bound for $\log k\ge48$ and a matching limit on the second term for the method | [Proof](proofs/robust.md) and [checks](code/robust.py) |
 | How few progressions can a coloring have? | A periodic construction for every sufficiently large $k$ | [Upper bound](proofs/bound.md) |
@@ -204,6 +205,23 @@ lower bounds on these chains alone cannot give a positive guarantee at
 length five. The note extends this obstruction to higher moments and
 many more steps. The general growth problem remains open.
 
+### Joint tests on affine lines
+
+On the nine-point affine plane, seven individual line tests cannot
+meet the lopsided local lemma product criterion. [Two groups of
+those lines](proofs/orbits.md#7-a-finite-example-where-grouping-succeeds)
+can. The sign of the conditional probability shift changes.
+
+For the growing-length construction, combining all affine orderings
+of each prime return cycle still leaves the same two leading terms
+in the bound on $(1/2-\eta)\log(1/p)$. Here $\eta$ controls outer
+color imbalance and $p$ is the flip probability. The [new proof](proofs/orbits.md)
+also covers arbitrary partitions into groups of restricted size
+and joint tests on affine subspaces, under separate hypotheses.
+An exact [finite reduction](proofs/orbits.md#8-when-is-a-single-orbits-coefficient-positive)
+proves positivity of the pair coefficient for every length exceeding
+the prime cycle size, for odd primes through 29.
+
 ### Upper bound for growing lengths
 
 [Nearly monochromatic progressions](proofs/robust.md) · [Finite diagnostics](code/robust.py)
@@ -286,6 +304,11 @@ python3 problems/1186/code/windows.py
 ```
 
 These programs test finite examples. The upper bound and the window argument are independent of these examples.
+
+The joint affine tests use Python 3.10+ and a C++20 compiler.
+Run the [reproduction commands](proofs/orbits.md#9-reproduction)
+to check the seven-line example, all the two-group comparisons
+on nine points and the [coefficient table](code/orbit_sweep.txt).
 
 For the length-four proof run both verifiers below. They require NumPy
 (tested with Python 3.12 and NumPy 2.5.5). The third command runs optional

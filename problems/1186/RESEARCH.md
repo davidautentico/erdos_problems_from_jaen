@@ -1779,3 +1779,93 @@ matched local copies byte for byte. After an hourly limit rejection,
 the form accepted the dependency note as a partial result at
 20:39:00 UTC on 23 December 2026 with receipt `jjchwa`.
 Both this note and `xjqjyc` are awaiting external review.
+
+## 2026-12-24 · Entire affine orbits and joint line tests
+
+The [new note](proofs/orbits.md) treats the question left open
+by [the dependency analysis](proofs/intersections.md). Combining
+all affine orderings on a prime return cycle can change which
+positions matter. We first tried to transfer the pair coefficient
+from a single ordering. That step is unjustified because taking
+a union changes the indicator. Instead double transitivity gives
+the coefficient exactly from the total sign sum $S$ on a line,
+as $\mathbb E[1_A(S^2-h)]/(h(h-1))$ for the union $A$.
+
+The [previous public reading](https://erdosproblemaday.com/day/1186-superexponentially-few-monochromatic-progressions-checked)
+covers the earlier upper bound. The public URLs for the two more
+recent receipts returned 404 when checked, so we have no new
+external verdict on those notes. The original framework remains
+[OpenAI's September preprint](https://github.com/openai/math/tree/main/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026).
+For the conditional probability criterion see
+[Lu and Székely, §1](https://people.math.sc.edu/lu/papers/randinj.pdf).
+The literature check did not establish priority for the new results.
+
+### A genuine gain on a finite subsystem
+
+On seven lines in the affine plane of order three, the separate
+events cannot pass even the directed lopsided product criterion.
+Two groups of three and four lines pass with no neighbors. The
+mixed difference is $-3/8192$. A claim that every mixed triangle
+forces a neighbor between arbitrary groups would therefore be false.
+The [Python enumeration](code/orbits.py) checks all 261,625
+unordered pairs of disjoint nonempty line lists. The first
+negative difference requires seven lines.
+
+### Why the gain does not scale in the cases studied
+
+Choosing a prime just above the return cutoff can give too much
+weight to failures. We instead choose the prime according to
+the balance tolerance and the dimension.
+At this scale the orbit failure is rare and its pair coefficient
+is at least half the failure probability times $\eta^2$. The
+control of the extra visits in the last incomplete cycle is
+essential. For partitions of lines we use inclusion–exclusion
+through order three. One mixed triangle dominates the entire
+fourth-order error in the stated range of group sizes. For
+overlapping affine subspaces we instead select triangles of
+subspaces attached to a spanning tree and condition on their
+avoidance.
+
+The same $L/4-(7/4)\log L+O(1)$ parameter ceiling holds for the
+joint tests in §1. The hypotheses keep the distinct-label tests
+and second stage from the earlier work, and vary the treatment
+of the return lines. The arbitrary partition theorem uses exact
+lopsided conditioning. The subspace theorem also covers the
+specified conditional budgets. This leaves the actual optimum
+over colorings open.
+
+### Reproducible checks and open range
+
+The [C++ enumeration](code/orbit_sweep.cpp) and [output](code/orbit_sweep.txt)
+cover every odd prime $h\le29$. For $m=\lfloor k/h\rfloor\ge h$
+the ordering of the maximum imbalance over sign assignments is
+stable, so one sweep up to $m=h$ handles all $k>h$. Every
+nonconstant orbit threshold in this finite reduction has positive
+pair coefficient. The exact minimum of $c/a$ at 29 is
+$1/134217699$. [Section 8](proofs/orbits.md#8-when-is-a-single-orbits-coefficient-positive)
+also proves positivity for several ranges of unrestricted primes.
+The asymptotic obstruction does not rely on the enumeration.
+
+The next test is to address larger groups where the raw
+fourth-order error in §4 can exceed the contribution of a single
+mixed triangle. Subtract the independent-copy expansion term
+by term. Terms that factor across the two groups cancel. Count
+the remaining configurations by their shortest mixed cycle and
+test whether a packing of four-cycles can reverse the triangle
+contribution at the prime scale of §2. The seven-line example
+is a necessary negative control.
+
+### Review
+
+Two independent AI readers examined the mathematical argument.
+Both asked for explicit distinctions between ideal cycles and
+drifting returns, and between distinct keys in the probability
+comparisons and potentially repeated keys in the preliminary
+flip count. The current §1 incorporates both corrections.
+Both verified the seven-line result, one by direct enumeration
+and one by inclusion–exclusion with connected components.
+The full C++ sweep was reproduced byte for byte. An independent
+check of the $h=29$, $k=36$ witness found 116 assignments avoiding
+failure, all with $|S|=1$. The numerical experiments supplement
+the analytic bounds and are needed for the finite assertion
+through 29. External review of this new note remains pending.
