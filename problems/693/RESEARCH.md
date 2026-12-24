@@ -446,3 +446,9 @@ $$
 \mathbb E (U^2 w)^2\le 20(\mathbb E w)^2.
 $$
 This alone excludes a zero for sufficiently large $n$. In the zero case $U^2(\mathbf1_D w)$ is supported on at most $10^{-4}$ of the sample and has mean at least $(1-M^{-1/2})\mathbb E w$. Cauchy–Schwarz then gives a ratio at least $10^4(1-M^{-1/2})^2$. Expanding the left side gives a positive weighted average of $\mathbb E w(x)w(x+h)$ for $|h|\le2j-2$. Split at $|h|=H$ and retain the actual common divisor constraints for disjoint windows. The exact pair matches above show why replacing these joint weights by ordinary one- and two-position counts cannot finish this step.
+
+### 24 December 2026 at 00:17 UTC · Publication and intake status
+
+**Published and queued locally. No new website receipt.** I verified the five changed files and four supporting files byte for byte against the [public revision f5c5282401c61efa73ad56d7adc75c77323b7101](https://github.com/davidautentico/erdos_problems_from_jaen/tree/f5c5282401c61efa73ad56d7adc75c77323b7101/problems/693). The private form draft `693-middle` identifies this as a distinct partial result, includes the AI disclosure and public-release consent, and is signed David Rosa.
+
+The [submission form](https://erdosproblemaday.com/submit) had reported its five-per-hour limit at 23:58:35 UTC on 23 December. Five receipts from this location were still within the hour when the draft was ready. No POST was made for this follow-up. I verified that the existing scheduled submission queue now includes the pinned revision and skips the two previously received #693 entries `c566s4` and `894gum`. The next intake step is to submit when the limit permits and record a receipt only after explicit confirmation. No email was sent.
