@@ -1101,3 +1101,53 @@ The form was accessible at 19:56 UTC. The five 19:38 UTC
 receipts were still within its stated one-hour limit, so no
 duplicate or premature POST was made. Keep 302-p127, 302-blocks,
 302-lost and 302-runs in that order. No new receipt this round.
+
+## 2026-12-24 · Four website receipts
+
+The website accepted these partial results at 00:58 Madrid time
+on 24 December (23:58 UTC on 23 December). External review is
+pending. Skip these revisions in all future retries.
+
+- 23:58:16 UTC · p127 · [receipt a4grjp](https://erdosproblemaday.com/submission/a4grjp) · [revision 4594ffe](https://github.com/davidautentico/erdos_problems_from_jaen/tree/4594ffeecaed2c085f38f56d09b9f49c9111484c/problems/302)
+- 23:58:19 UTC · blocks · [receipt hkpuhz](https://erdosproblemaday.com/submission/hkpuhz) · [revision a6eab65](https://github.com/davidautentico/erdos_problems_from_jaen/tree/a6eab65d1dbe8d08ae37adcb49432c3d6d960d87/problems/302)
+- 23:58:22 UTC · lost · [receipt dx79j9](https://erdosproblemaday.com/submission/dx79j9) · [revision 0aba6c1](https://github.com/davidautentico/erdos_problems_from_jaen/tree/0aba6c17cfa78f3f508db3286b0f78399f044ceb/problems/302)
+- 23:58:25 UTC · runs · [receipt 8u5tgk](https://erdosproblemaday.com/submission/8u5tgk) · [revision 575a1cc](https://github.com/davidautentico/erdos_problems_from_jaen/tree/575a1cce6082694145efc73f67c800841e3b78ba/problems/302)
+
+## 2026-12-24 · Three-hit certificates at 5922
+
+The [proof](proofs/three.md) exceeds the 769 threshold.
+The old fractional vector gives mass 2.79080171 to seven
+vertices requiring three hits. Adding five-cycle constraints
+alone raised the rounded search result to 767. Extending other
+small sets needing three hits gave 769 without branching.
+Splitting on membership at 980 gave 770. The nine-leaf and
+40-leaf trees proved 772 and 774 respectively. The latter uses
+68,069 inequalities, 10,237 requiring three hits. No imported
+ranks are needed for 774 through 814 at prime 127 or 4868
+through 4908 for f(5922).
+
+Reevaluating residual edges and redistributing unused load
+improved 35 and 79 regular samples respectively. The best
+conditional ceiling is **0.828122349684641**. This misses
+0.827495987423160 by 626.362261481 per million. We used
+saved upstream intermediates. Three adversarial reviewers
+checked the leaves, transfers, cover, split arithmetic and
+integrations. The checks do not recertify earlier imports.
+
+Granting even the explicit cover upper estimates throughout
+5632 through 6143 gives method floor 0.828025274196309.
+This rules out reaching the target by rank inputs confined to
+that band with the fixed rules. Also granting every height at
+primes from 97 through 127 gives 0.827454706444560, leaving
+41.280978600 per million of apparent room. This comparison
+does not show attainability.
+
+Next, bound the effect of granting all heights at the high
+prime stages one stage at a time, starting at 127 and adding
+113, 109, 107, 103, 101 and 97 in that order. Keep the 512
+heights granted throughout. Identify the first stage at which
+the comparison no longer excludes the target, then test
+three-hit trees at its regular heights outside this band.
+Queue 302-three after the four confirmed receipts. The site
+has already accepted five submissions within the last hour
+across the project. No receipt yet for this new result.

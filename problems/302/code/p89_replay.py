@@ -26,7 +26,7 @@ def extend(w,run,forward,reverse,*,next_band=False):
             assert not (w/'reverse89').stat().st_size
             if next_band:
                 from p127_replay import extend as replay_next
-                replay_next(w,run,forward,reverse,blocks=next_band if next_band in ('blocks','lost','runs') else False)
+                replay_next(w,run,forward,reverse,blocks=next_band if next_band in ('blocks','lost','runs','three') else False)
 
 
 def compare():

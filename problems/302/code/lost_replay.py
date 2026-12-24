@@ -33,7 +33,7 @@ def extend(w,run,forward,*,runs=False):
         assert jp.records(w/'integrallost')==jp.records(HERE/f'lost_{label}.tsv')
     if runs:
         from runs_replay import extend as replay_runs
-        replay_runs(w,run,forward)
+        replay_runs(w,run,forward,three=runs=='three')
 
 
 def compare():

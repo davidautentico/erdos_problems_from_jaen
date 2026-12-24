@@ -28,12 +28,15 @@ def checks(w,full=False):
     actual(C,w/'actualruns')
 
 
-def extend(w,run,forward):
+def extend(w,run,forward,*,three=False):
     checks(w,True)
     for label in labels:
         merge([w/'lostmerged',w/('actualruns' if label=='actual' else 'rr'+label)],w/'runmerged')
         run('integralrun',[forward,w/'trace',HERE/'carry.tsv',w/'runmerged',w/'samplerun','3'])
         assert jp.records(w/'integralrun')==jp.records(HERE/f'runs_{label}.tsv')
+    if three:
+        from three_replay import extend as replay_three
+        replay_three(w,run,forward)
 
 
 def compare():
